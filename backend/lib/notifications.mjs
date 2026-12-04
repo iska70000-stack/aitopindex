@@ -5,6 +5,8 @@ import { createHmacSignature } from './security.mjs';
 
 const execFileAsync = promisify(execFile);
 
+const SITE_TAG = '🟣 [AITopIndex]';
+
 /**
  * Formats a concise, PII-safe Telegram message for Hermes Agent.
  */
@@ -12,6 +14,7 @@ export function formatHermesMessage(eventType, envelope) {
   const d = envelope.data || {};
   if (eventType === 'listing.submitted') {
     return [
+      SITE_TAG,
       'New AITopIndex Listing',
       '',
       `Company: ${d.organization_name || ''}`,
@@ -29,6 +32,7 @@ export function formatHermesMessage(eventType, envelope) {
 
   if (eventType === 'lead.created') {
     return [
+      SITE_TAG,
       'New AITopIndex Client Lead',
       '',
       `Client Company: ${d.company_name || ''}`,
@@ -44,6 +48,7 @@ export function formatHermesMessage(eventType, envelope) {
 
   if (eventType === 'contact.created') {
     return [
+      SITE_TAG,
       'New AITopIndex Contact Message',
       '',
       `Subject: ${d.subject || ''}`,
@@ -55,7 +60,7 @@ export function formatHermesMessage(eventType, envelope) {
     ].join('\n');
   }
 
-  return `AITopIndex Event: ${eventType} (${envelope.event_id})`;
+  return `${SITE_TAG}\nAITopIndex Event: ${eventType} (${envelope.event_id})`;
 }
 
 /**
@@ -310,6 +315,7 @@ export async function sendPendingReminders(db, { force = false } = {}) {
   }
 
   const lines = [
+    SITE_TAG,
     `⏰ Напоминание: ${overdue.length} заявок ожидают модерации более 24 часов`,
     '',
     ...overdue.slice(0, 10).map(

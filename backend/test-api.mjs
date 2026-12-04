@@ -68,6 +68,25 @@ try {
   });
   assert.equal(invalidCase.status, 400);
 
+  const urlInTools = await fetch(`${baseUrl}/api/submissions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...application, tech_stack: 'https://testneuralsystems.io/' }),
+  });
+  assert.equal(urlInTools.status, 400);
+
+  const homepageDupCase = await fetch(`${baseUrl}/api/submissions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...application, case_study_url: 'https://testneuralsystems.io/' }),
+  });
+  assert.equal(homepageDupCase.status, 400);
+
+  const { formatHermesMessage } = await import('./lib/notifications.mjs');
+  const previewMsg = formatHermesMessage('listing.submitted', { data: { organization_name: 'Test' } });
+  assert.ok(previewMsg.startsWith('🟣 [AITopIndex]\n'));
+  console.log('[PASS] 2b. Tools URL check, homepage case check & 🟣 [AITopIndex] tag');
+
   // 3. Valid Get Listed submission (RU) even when Hermes/Email unreachable
   const validSub = await fetch(`${baseUrl}/api/submissions`, {
     method: 'POST',

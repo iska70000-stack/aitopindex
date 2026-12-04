@@ -121,6 +121,11 @@ const alternatePaths = {
             placeholder={lang === 'ru' ? 'например: n8n, OpenAI API, Vapi, AmoCRM, LangGraph' : 'e.g. LangChain, CrewAI, Make, HubSpot, Anthropic'}
             class="field"
           />
+          <p class="mt-1.5 text-[11px] text-slate-400 font-mono">
+            {lang === 'ru'
+              ? 'Укажите названия технологий и платформ текстом через запятую (без ссылок).'
+              : 'List tool and technology names as comma-separated text (no URLs).'}
+          </p>
         </div>
 
         <!-- 5. Case Study or Portfolio Link -->
@@ -138,6 +143,11 @@ const alternatePaths = {
             placeholder="https://youragency.com/case-studies"
             class="field"
           />
+          <p class="mt-1.5 text-[11px] text-slate-400 font-mono">
+            {lang === 'ru'
+              ? 'Прямая ссылка на страницу кейсов, портфолио или продукта (например, /cases или /portfolio), а не дубль главной.'
+              : 'Direct link to a case study, portfolio, or product page (e.g. /case-studies or /work) — not just your homepage.'}
+          </p>
         </div>
 
         <!-- Work email -->
@@ -210,6 +220,39 @@ const alternatePaths = {
         const data = new FormData(form);
         const fallback = isRu ? 'Не удалось отправить заявку. Попробуйте ещё раз.' : 'The application could not be sent. Please try again.';
         error.classList.add('hidden');
+
+        const rawWebsite = String(data.get('website') || '').trim();
+        const rawStack = String(data.get('stack') || '').trim();
+        const rawCase = String(data.get('caseStudy') || '').trim();
+
+        let siteHost = '';
+        try {
+          siteHost = new URL(rawWebsite).hostname.toLowerCase().replace(/^www\./, '');
+        } catch {}
+
+        if (/(?:https?:\/\/|\bwww\.)/i.test(rawStack) || (siteHost && rawStack.toLowerCase().includes(siteHost))) {
+          error.textContent = isRu
+            ? 'Не вставляйте ссылки в поле «Инструменты». Укажите названия инструментов и технологий текстом через запятую (например: OpenAI API, n8n, HubSpot).'
+            : 'Do not enter URLs in the Tools field. List tool or technology names separated by commas (e.g. OpenAI API, n8n, HubSpot).';
+          error.classList.remove('hidden');
+          document.getElementById('agency-stack')?.focus();
+          return;
+        }
+
+        try {
+          const parsedCase = new URL(rawCase);
+          const caseHost = parsedCase.hostname.toLowerCase().replace(/^www\./, '');
+          const casePath = (parsedCase.pathname || '/').replace(/\/+$/, '');
+          if (siteHost && caseHost === siteHost && casePath === '' && !parsedCase.search && !parsedCase.hash) {
+            error.textContent = isRu
+              ? 'Укажите прямую ссылку на страницу кейсов, портфолио или услуг (например, /cases или /portfolio), а не дубль главной страницы.'
+              : 'Please provide a direct link to a case study, portfolio, or services page (e.g. /case-studies or /work) rather than duplicating your homepage.';
+            error.classList.remove('hidden');
+            document.getElementById('agency-case')?.focus();
+            return;
+          }
+        } catch {}
+
         button.disabled = true;
         form.setAttribute('aria-busy', 'true');
 
@@ -219,11 +262,11 @@ const alternatePaths = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               organization_name: data.get('name'),
-              website_url: data.get('website'),
+              website_url: rawWebsite,
               category_id: data.get('category'),
               description: data.get('description'),
-              tech_stack: data.get('stack'),
-              case_study_url: data.get('caseStudy'),
+              tech_stack: rawStack,
+              case_study_url: rawCase,
               work_email: data.get('workEmail'),
               website_hp: data.get('website_hp'),
               lang: isRu ? 'ru' : 'en',

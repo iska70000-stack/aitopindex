@@ -82,12 +82,15 @@ async def handle_ati_callback(query, bot, caller_id: str, parse_mode_html) -> No
     }
     status_line = suffix_map[action]
 
+    SITE_TAG = "🟣 [AITopIndex]"
     orig_text = getattr(query.message, "text", None) or getattr(query.message, "caption", None) or ""
     # Strip any previous status line if retried
     clean_lines = [
         ln for ln in orig_text.splitlines()
         if ln.strip() not in suffix_map.values()
     ]
+    if not clean_lines or clean_lines[0].strip() != SITE_TAG:
+        clean_lines.insert(0, SITE_TAG)
     new_text = "\n".join(clean_lines).rstrip() + f"\n\n{status_line}"
 
     try:

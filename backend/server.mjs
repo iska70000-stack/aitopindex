@@ -305,6 +305,7 @@ export const server = http.createServer(async (req, res) => {
       if (!categoryId || categoryId.length > 80) {
         return sendJson(res, 400, { error: lang === 'ru' ? 'Выберите основную категорию.' : 'Please select a primary category.' });
       }
+      const canonicalCategoryId = normalizeCategoryId(categoryId);
 
       if (description.length < 15 || description.length > 1500) {
         return sendJson(res, 400, { error: lang === 'ru' ? 'Опишите услуги компании (от 15 до 1500 символов).' : 'Please describe your services (15 to 1500 characters).' });
@@ -314,10 +315,30 @@ export const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: lang === 'ru' ? 'Укажите инструменты компании (до 300 символов).' : 'Enter the tools your company uses (up to 300 characters).' });
       }
 
+      if (
+        techStack &&
+        (/(?:https?:\/\/|\bwww\.)/i.test(techStack) || techStack.toLowerCase().includes(normDomain))
+      ) {
+        return sendJson(res, 400, {
+          error: lang === 'ru'
+            ? 'Не вставляйте ссылки в поле «Инструменты». Укажите названия инструментов и технологий текстом через запятую (например: OpenAI API, n8n, HubSpot).'
+            : 'Do not enter URLs in the Tools field. List tool or technology names separated by commas (e.g. OpenAI API, n8n, HubSpot).',
+        });
+      }
+
       if (caseStudyUrl || source === 'web_listing_form') {
         const url = URL.parse(caseStudyUrl);
         if (caseStudyUrl.length > 500 || !url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
           return sendJson(res, 400, { error: lang === 'ru' ? 'Укажите действительную ссылку на опубликованный пример работы.' : 'Enter a valid link to a published example of your work.' });
+        }
+        const caseHost = url.hostname.toLowerCase().replace(/^www\./, '');
+        const casePath = (url.pathname || '/').replace(/\/+$/, '');
+        if (caseHost === normDomain && casePath === '' && !url.search && !url.hash) {
+          return sendJson(res, 400, {
+            error: lang === 'ru'
+              ? 'Укажите прямую ссылку на страницу кейсов, портфолио или услуг (например, /cases или /portfolio), а не дубль главной страницы.'
+              : 'Please provide a direct link to a case study, portfolio, or services page (e.g. /case-studies or /work) rather than duplicating your homepage.',
+          });
         }
       }
 
@@ -355,14 +376,14 @@ export const server = http.createServer(async (req, res) => {
           submission_uid, organization_name, normalized_domain, website_url,
           category_id, description, tech_stack, case_study_url, work_email, lang, source, status
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
-      `).run(submissionUid, orgName, normDomain, websiteUrl, categoryId, description, techStack, caseStudyUrl, workEmail, lang, source);
+      `).run(submissionUid, orgName, normDomain, websiteUrl, canonicalCategoryId, description, techStack, caseStudyUrl, workEmail, lang, source);
 
       logAudit(db, {
         actor: 'public_form',
         action: 'submission.created',
         entityType: 'submission',
         entityId: submissionUid,
-        details: { domain: normDomain, category: categoryId, ip },
+        details: { domain: normDomain, category: canonicalCategoryId, ip },
       });
 
       // Enqueue Admin Email (resilient if SMTP/API is unconfigured)
@@ -372,7 +393,7 @@ export const server = http.createServer(async (req, res) => {
           `Type: Get Listed Submission`,
           `Company: ${orgName}`,
           `Domain: ${normDomain}`,
-          `Category: ${categoryId}`,
+          `Category: ${canonicalCategoryId}`,
           `Tools: ${techStack || '—'}`,
           `Example of work: ${caseStudyUrl || '—'}`,
           `Contact Email: ${workEmail}`,
@@ -387,7 +408,7 @@ export const server = http.createServer(async (req, res) => {
         submission_id: submissionUid,
         organization_name: orgName,
         normalized_domain: normDomain,
-        category_id: categoryId,
+        category_id: canonicalCategoryId,
         tech_stack: techStack,
         case_study_url: caseStudyUrl,
         status: 'pending',
