@@ -95,14 +95,18 @@ export function syncCatalogSafely({
     }
 
     const previousProdUrl = getCurrentVercelProdUrl(vercelToken);
+    let vercelDeployAttempted = false;
 
     try {
       execSync('git add src/data/agencies.json', { cwd: PROJECT_ROOT, stdio: 'pipe' });
       const staged = execSync('git diff --cached --name-only', { cwd: PROJECT_ROOT, encoding: 'utf8' }).trim();
       if (staged) {
         execSync('git commit -m "chore(catalog): sync published organizations from admin DB"', { cwd: PROJECT_ROOT, stdio: 'pipe' });
-        execSync('git push origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
       }
+      execSync('git pull --rebase --autostash origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
+      execSync('git push origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
+
+      vercelDeployAttempted = true;
       execSync(`npx vercel --prod --token "${vercelToken}" --yes`, { cwd: PROJECT_ROOT, stdio: 'pipe' });
 
       // Post-deploy smoke verification
@@ -115,14 +119,14 @@ export function syncCatalogSafely({
         fs.copyFileSync(BACKUP_PATH, AGENCIES_PATH);
         fs.unlinkSync(BACKUP_PATH);
       }
-      if (previousProdUrl) {
+      if (vercelDeployAttempted && previousProdUrl) {
         try {
           rollbackVercelProduction(previousProdUrl, vercelToken);
         } catch (rbErr) {
           throw new Error(`Deploy failed (${deployErr.message}) AND Vercel rollback failed (${rbErr.message})`);
         }
       }
-      throw new Error(`Deployment failed; rolled back agencies.json and Vercel production to ${previousProdUrl || 'previous'}. Details: ${deployErr.message}`);
+      throw new Error(`Deployment failed; rolled back agencies.json${vercelDeployAttempted ? ` and Vercel production to ${previousProdUrl || 'previous'}` : ''}. Details: ${deployErr.message}`);
     }
   }
 

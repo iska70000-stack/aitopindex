@@ -101,318 +101,6 @@
     "status": "verified"
   },
   {
-    "id": "ashmanov",
-    "name": "Ашманов и партнёры (Ashmanov & Partners)",
-    "website": "https://www.ashmanov.com",
-    "type": "agency",
-    "categories": [
-      "geo",
-      "enterprise"
-    ],
-    "markets": [
-      "ru-cis"
-    ],
-    "hq": {
-      "en": "Moscow, Russia",
-      "ru": "Москва, Россия"
-    },
-    "minProjectBudget": {
-      "en": "$2,000+/mo",
-      "ru": "от 150 000 ₽/мес"
-    },
-    "avgRoiTime": {
-      "en": "3-6 Months",
-      "ru": "3-6 месяцев"
-    },
-    "deployedAgents": {
-      "en": [
-        "SEO & AI Search Promotion",
-        "Reputation Monitoring",
-        "NLP / Chatbot Solutions"
-      ],
-      "ru": [
-        "SEO и продвижение в ИИ-поиске",
-        "Мониторинг репутации",
-        "NLP и чат-боты"
-      ]
-    },
-    "techStack": [
-      "GEO",
-      "Yandex",
-      "SEO",
-      "NLP"
-    ],
-    "description": {
-      "en": "One of Russia's oldest search marketing agencies with its own AI/NLP lab, reputation management and AI-search promotion.",
-      "ru": "Одно из старейших агентств поискового маркетинга в России с собственной ИИ/NLP-лабораторией, ORM и продвижением в ИИ-поиске."
-    },
-    "score": 87,
-    "verifiedDate": "2026-11-01",
-    "status": "verified",
-    "entityType": "integrator",
-    "region": "cis-mena"
-  },
-  {
-    "id": "zvonobot",
-    "name": "Звонобот (Zvonobot)",
-    "website": "https://zvonobot.ru",
-    "type": "platform",
-    "categories": [
-      "voice"
-    ],
-    "markets": [
-      "ru-cis"
-    ],
-    "hq": {
-      "en": "Russia",
-      "ru": "Россия"
-    },
-    "minProjectBudget": {
-      "en": "$1,500+ (Turnkey Bot)",
-      "ru": "от 80 000 ₽"
-    },
-    "avgRoiTime": {
-      "en": "1-2 Months",
-      "ru": "1-2 месяца"
-    },
-    "deployedAgents": {
-      "en": [
-        "Mass Voice Notifications",
-        "Interactive Voice Surveys",
-        "Lead Re-activation Calls"
-      ],
-      "ru": [
-        "Массовые голосовые оповещения",
-        "Интерактивные опросы",
-        "Реактивация базы звонками"
-      ]
-    },
-    "techStack": [
-      "Voice robot",
-      "AmoCRM",
-      "Bitrix24",
-      "API"
-    ],
-    "description": {
-      "en": "Russian service for automated voice calls and interactive voice robots used for notifications, surveys and base re-activation.",
-      "ru": "Российский сервис голосовых обзвонов и интерактивных роботов для оповещений, опросов и реактивации клиентской базы."
-    },
-    "score": 79,
-    "verifiedDate": "2026-10-17",
-    "status": "verified",
-    "entityType": "platform",
-    "region": "cis-mena"
-  },
-  {
-    "id": "intervolga",
-    "name": "ИНТЕРВОЛГА (Intervolga)",
-    "website": "https://www.intervolga.ru",
-    "type": "agency",
-    "categories": [
-      "sales",
-      "ecommerce"
-    ],
-    "markets": [
-      "ru-cis"
-    ],
-    "hq": {
-      "en": "Moscow & Volgograd, Russia",
-      "ru": "Москва и Волгоград, Россия"
-    },
-    "minProjectBudget": {
-      "en": "$3,000+",
-      "ru": "от 250 000 ₽"
-    },
-    "avgRoiTime": {
-      "en": "3-6 Months",
-      "ru": "3-6 месяцев"
-    },
-    "deployedAgents": {
-      "en": [
-        "Bitrix24 Process Automation",
-        "E-commerce CRM Integration",
-        "AI Content Assistant"
-      ],
-      "ru": [
-        "Автоматизация процессов Bitrix24",
-        "Интеграция e-commerce и CRM",
-        "ИИ-ассистент для контента"
-      ]
-    },
-    "techStack": [
-      "Bitrix24",
-      "1C-Bitrix",
-      "1C",
-      "OpenAI API"
-    ],
-    "description": {
-      "en": "Veteran Bitrix24 and 1C-Bitrix integrator building CRM, portals and e-commerce automation for mid-size and enterprise clients.",
-      "ru": "Опытный интегратор Bitrix24 и 1С-Битрикс: CRM, корпоративные порталы и автоматизация e-commerce для среднего и крупного бизнеса."
-    },
-    "score": 80,
-    "verifiedDate": "2026-10-25",
-    "status": "verified",
-    "entityType": "integrator",
-    "region": "cis-mena"
-  },
-  {
-    "id": "croc",
-    "name": "КРОК (CROC AI Systems)",
-    "website": "https://www.croc.ru",
-    "type": "agency",
-    "categories": [
-      "workflow",
-      "enterprise"
-    ],
-    "markets": [
-      "ru-cis",
-      "global"
-    ],
-    "hq": {
-      "en": "Moscow, Russia",
-      "ru": "Москва, Россия"
-    },
-    "minProjectBudget": {
-      "en": "$15,000+",
-      "ru": "от 1 200 000 ₽"
-    },
-    "avgRoiTime": {
-      "en": "3-6 Months",
-      "ru": "3-6 месяцев"
-    },
-    "deployedAgents": {
-      "en": [
-        "Multi-agent LangGraph Orchestration",
-        "Enterprise RAG Copilot",
-        "Process Automation Agents"
-      ],
-      "ru": [
-        "Мультиагентные системы на LangGraph",
-        "Корпоративный RAG-копилот",
-        "Автоматизация сквозных процессов"
-      ]
-    },
-    "techStack": [
-      "LangGraph",
-      "n8n",
-      "Python",
-      "RAG",
-      "PostgreSQL",
-      "On-premise"
-    ],
-    "description": {
-      "en": "Major enterprise systems integrator implementing production multi-agent workflows, LangGraph pipelines, and on-premise AI assistants.",
-      "ru": "Крупный системный интегратор: внедрение мультиагентных систем на базе LangGraph, защищённых RAG-архитектур и автоматизация корпоративных процессов."
-    },
-    "score": 93,
-    "verifiedDate": "2026-10-24",
-    "status": "verified",
-    "entityType": "integrator",
-    "region": "cis-mena"
-  },
-  {
-    "id": "first-bit",
-    "name": "Первый Бит (1C-Bit)",
-    "website": "https://www.1cbit.ru",
-    "type": "agency",
-    "categories": [
-      "sales",
-      "workflow"
-    ],
-    "markets": [
-      "ru-cis"
-    ],
-    "hq": {
-      "en": "Moscow, Russia",
-      "ru": "Москва, Россия"
-    },
-    "minProjectBudget": {
-      "en": "$2,000+",
-      "ru": "от 150 000 ₽"
-    },
-    "avgRoiTime": {
-      "en": "2-4 Months",
-      "ru": "2-4 месяца"
-    },
-    "deployedAgents": {
-      "en": [
-        "Bitrix24 CoPilot Setup",
-        "Sales Pipeline Automation",
-        "1C ↔ CRM Integration"
-      ],
-      "ru": [
-        "Настройка CoPilot в Bitrix24",
-        "Автоматизация воронки продаж",
-        "Интеграция 1С ↔ CRM"
-      ]
-    },
-    "techStack": [
-      "Bitrix24",
-      "1C",
-      "AmoCRM",
-      "CoPilot"
-    ],
-    "description": {
-      "en": "One of Russia's largest 1C and Bitrix24 integrators with offices across the country, implementing CRM automation including Bitrix24 CoPilot AI.",
-      "ru": "Один из крупнейших интеграторов 1С и Bitrix24 с офисами по всей России; внедряет автоматизацию CRM, включая ИИ-помощника CoPilot."
-    },
-    "score": 83,
-    "verifiedDate": "2026-10-21",
-    "status": "verified",
-    "entityType": "integrator",
-    "region": "cis-mena"
-  },
-  {
-    "id": "third-opinion",
-    "name": "Третье Мнение (Third Opinion)",
-    "website": "https://thirdopinion.ai",
-    "type": "platform",
-    "categories": [
-      "healthcare"
-    ],
-    "markets": [
-      "ru-cis"
-    ],
-    "hq": {
-      "en": "Moscow, Russia",
-      "ru": "Москва, Россия"
-    },
-    "minProjectBudget": {
-      "en": "Enterprise · by quote",
-      "ru": "Enterprise · по запросу"
-    },
-    "avgRoiTime": {
-      "en": "4-8 Months",
-      "ru": "4-8 месяцев"
-    },
-    "deployedAgents": {
-      "en": [
-        "AI Radiology (CT/X-ray) Analysis",
-        "Screening Triage",
-        "Video Analytics for Clinics"
-      ],
-      "ru": [
-        "ИИ-анализ КТ и рентгена",
-        "Триаж скрининга",
-        "Видеоаналитика для клиник"
-      ]
-    },
-    "techStack": [
-      "Computer vision",
-      "PACS",
-      "DICOM"
-    ],
-    "description": {
-      "en": "Russian computer-vision company analyzing medical images (CT, X-ray, mammography) to support radiologists and screening programs.",
-      "ru": "Российская компания компьютерного зрения: анализ медицинских изображений (КТ, рентген, маммография) в помощь рентгенологам."
-    },
-    "score": 82,
-    "verifiedDate": "2026-11-03",
-    "status": "verified",
-    "entityType": "integrator",
-    "region": "cis-mena"
-  },
-  {
     "id": "abridge",
     "name": "Abridge",
     "website": "https://www.abridge.com",
@@ -722,6 +410,58 @@
     "status": "verified",
     "entityType": "platform",
     "region": "global"
+  },
+  {
+    "id": "capslock-agency",
+    "name": "Capslock Agency",
+    "website": "https://capslockagency.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "usa-eu",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "Yuba City, CA, USA",
+      "ru": "???-????, ???"
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "1?3 months",
+      "ru": "1?3 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "SMB Workflow Automation (n8n / Make)",
+        "Custom AI Agents & WhatsApp Flows"
+      ],
+      "ru": [
+        "????????????? ????????? ??? (n8n / Make)",
+        "??-?????? ? ???????? WhatsApp"
+      ]
+    },
+    "techStack": [
+      "n8n",
+      "Make",
+      "Zapier",
+      "OpenAI",
+      "Anthropic",
+      "WhatsApp API"
+    ],
+    "description": {
+      "en": "Capslock Agency in Yuba City, CA builds AI automation and AI agents for US small and mid-size businesses, plus SEO, ads, websites, and custom apps.",
+      "ru": "Capslock Agency ?? ?????????? (???) ????????????? ??-????????????? ? ??-??????? ??? ?????? ? ???????? ???????, ? ????? ???-?????, ??????????, SEO ? ???????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-02",
+    "status": "verified"
   },
   {
     "id": "cohere",
@@ -1697,6 +1437,60 @@
     "region": "usa-eu"
   },
   {
+    "id": "impact-relay",
+    "name": "Impact Relay",
+    "website": "https://impact-relay.com",
+    "type": "platform",
+    "entityType": "platform",
+    "region": "global",
+    "categories": [
+      "enterprise"
+    ],
+    "markets": [
+      "global",
+      "en",
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Global / Remote",
+      "ru": "?????????????"
+    },
+    "minProjectBudget": {
+      "en": "Pay-as-you-go",
+      "ru": "?????? ?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "Immediate",
+      "ru": "? 1-?? ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "Unified Multi-LLM API Gateway",
+        "Smart Model Routing & BYOK",
+        "Agent Integrations (Claude Code, Cursor)"
+      ],
+      "ru": [
+        "?????? OpenAI-??????????? LLM-????",
+        "????? ????????????? ??????? ? BYOK",
+        "?????????? ? Claude Code ? Cursor"
+      ]
+    },
+    "techStack": [
+      "OpenAI API",
+      "Anthropic Claude",
+      "Gemini",
+      "LLM Gateway",
+      "BYOK"
+    ],
+    "description": {
+      "en": "Impact Relay is a unified OpenAI-compatible LLM API gateway (Claude, GPT, Gemini, Anthropic Messages & Gemini formats) with smart routing, BYOK, and pay-as-you-go token pricing for AI agents and apps.",
+      "ru": "Impact Relay ? ???? ? ?????????? ?????????? LLM (Claude, GPT, Gemini ? ??.) ????? ?????? OpenAI-??????????? API ? ????? ??????????????, BYOK ? ??????? ?? ??????? ??? ??-??????? ? ??????????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-03",
+    "status": "verified"
+  },
+  {
     "id": "indata-labs",
     "name": "InData Labs",
     "website": "https://indatalabs.com",
@@ -2477,6 +2271,62 @@
     "region": "global"
   },
   {
+    "id": "mavii",
+    "name": "MAVII (?????)",
+    "website": "https://mavii.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "cis-mena",
+    "categories": [
+      "enterprise"
+    ],
+    "markets": [
+      "ru-cis",
+      "en"
+    ],
+    "hq": {
+      "en": "Russia",
+      "ru": "??????"
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "1?3 months",
+      "ru": "1?3 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "Enterprise Workflow AI Agents (152-FZ)",
+        "Bitrix24, amoCRM & 1C Integrations",
+        "On-Premise Corporate LLMs"
+      ],
+      "ru": [
+        "????????????? ??-?????? (152-??)",
+        "?????????? ? Bitrix24, amoCRM ? 1C",
+        "On-premise LLM ? ??????? ????????"
+      ]
+    },
+    "techStack": [
+      "OpenAI GPT",
+      "Anthropic Claude",
+      "Google Gemini",
+      "YandexGPT",
+      "GigaChat",
+      "DeepSeek",
+      "Bitrix24",
+      "amoCRM"
+    ],
+    "description": {
+      "en": "MAVII deploys AI agents into company workflows integrated with Bitrix24, amoCRM, 1C, and 60+ services, supporting 152-FZ compliance and on-premise LLMs across retail, legal, and construction.",
+      "ru": "MAVII (?????) ???????? ??-??????? ? ??????-???????? ? ??????????? Bitrix24, amoCRM, 1C ? 60+ ????????, ?????????? 152-?? ? on-premise LLM ? ?????????????? ????? ? ???????, ????? ? ?????????????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-02",
+    "status": "verified"
+  },
+  {
     "id": "medesk",
     "name": "Medesk",
     "website": "https://www.medesk.ru",
@@ -2785,6 +2635,59 @@
     "region": "cis-mena"
   },
   {
+    "id": "nora-digital",
+    "name": "NORA Digital",
+    "website": "https://noradigital.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "usa-eu",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "Vienna, Austria / Belgrade, Serbia",
+      "ru": "????, ??????? / ???????, ??????"
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "1?3 months",
+      "ru": "1?3 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "Sales Enquiry Routing Agent",
+        "Policy-Based Support Reply Agent",
+        "WhatsApp Booking & HubSpot Automation"
+      ],
+      "ru": [
+        "??-????? ????????????? ??????",
+        "??-????? ????????? ?? ???????????",
+        "?????? ? WhatsApp ? ????????????? HubSpot"
+      ]
+    },
+    "techStack": [
+      "HubSpot CMS",
+      "HubL",
+      "Microsoft Word",
+      "WhatsApp",
+      "CRM Automation"
+    ],
+    "description": {
+      "en": "NORA Digital is an independent AI agent studio in Vienna and Belgrade building agents that connect inboxes, CRMs, and internal systems for sales, support, and operations teams, with human-in-the-loop approvals.",
+      "ru": "NORA Digital ? ??????????? ?????? ??-??????? ? ???? ? ????????: ?????? ??? ??????, ????????? ? ???????? ? ??????????? ?????, CRM, WhatsApp ? ????????? ???????????? ?????????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-05",
+    "status": "verified"
+  },
+  {
     "id": "notable",
     "name": "Notable",
     "website": "https://www.notablehealth.com",
@@ -3040,6 +2943,60 @@
     "status": "verified",
     "entityType": "integrator",
     "region": "usa-eu"
+  },
+  {
+    "id": "ponte-consulting-ai",
+    "name": "Ponte Consulting AI",
+    "website": "https://ponteconsultingai.tech",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "Mendoza, Argentina",
+      "ru": "???????, ?????????"
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "1?3 months",
+      "ru": "1?3 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "24/7 WhatsApp Sales & Booking Agent",
+        "CRM & Funnel Automation"
+      ],
+      "ru": [
+        "??-????? ?????? ? ?????? ? WhatsApp 24/7",
+        "????????????? CRM ? ???????"
+      ]
+    },
+    "techStack": [
+      "OpenAI",
+      "Anthropic",
+      "WhatsApp Business API",
+      "n8n",
+      "Make",
+      "Google Ads",
+      "Meta Ads",
+      "HubSpot"
+    ],
+    "description": {
+      "en": "Ponte Consulting AI is an AI and digital marketing agency in Mendoza, Argentina building 24/7 WhatsApp AI sales & booking agents, workflow automation, CRM systems, and paid lead-gen funnels.",
+      "ru": "Ponte Consulting AI ? ????????? ?? ? digital-?????????? ?? ??????? (?????????): ?????????????? ??-?????? ?????? ? ?????? ? WhatsApp, ????????????? ?????????, CRM ? ?????????????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-11-28",
+    "status": "verified"
   },
   {
     "id": "profitbase",
@@ -3816,6 +3773,56 @@
     "region": "usa-eu"
   },
   {
+    "id": "si-rebels",
+    "name": "SI Rebels",
+    "website": "https://si-rebels.github.io",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "usa-eu",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "Somerset, UK",
+      "ru": "????????, ??????????????"
+    },
+    "minProjectBudget": {
+      "en": "Fixed-price micro-jobs",
+      "ru": "????????????? ????"
+    },
+    "avgRoiTime": {
+      "en": "< 1 month",
+      "ru": "?? 1 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "Spreadsheet Automation & Summaries",
+        "One-Page Calculators & PDF Templates"
+      ],
+      "ru": [
+        "????????????? ? ?????? ??????",
+        "???-???????????? ? PDF-???????"
+      ]
+    },
+    "techStack": [
+      "AI assistant (Instinct)",
+      "Google Sheets",
+      "Excel",
+      "HTML/JavaScript"
+    ],
+    "description": {
+      "en": "Boutique Somerset, UK studio combining an AI assistant for first drafts and builds with human owner review on every delivery: spreadsheet clean-ups, one-page calculators, PDF templates, and copy.",
+      "ru": "????????? ?????? ?? ????????? (??????????????): ??-????????? ? ???????????? ????????? ????????? ??? ????????????? ??????, ???-?????????????, PDF-???????? ? ????? ? ????????????? ?????."
+    },
+    "score": 0,
+    "verifiedDate": "2026-11-30",
+    "status": "verified"
+  },
+  {
     "id": "siege-media",
     "name": "Siege Media",
     "website": "https://www.siegemedia.com",
@@ -4489,6 +4496,61 @@
     "region": "cis-mena"
   },
   {
+    "id": "webtech-mechanics",
+    "name": "Webtech Mechanics",
+    "website": "https://webtechmechanics.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "enterprise"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "Noida, India",
+      "ru": "?????, ?????"
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "?? ???????"
+    },
+    "avgRoiTime": {
+      "en": "2?4 months",
+      "ru": "2?4 ??????"
+    },
+    "deployedAgents": {
+      "en": [
+        "AI Chatbots & Conversational Agents",
+        "AI Analytics Dashboards",
+        "Custom Web & Mobile AI Apps"
+      ],
+      "ru": [
+        "??-???-???? ? ?????????? ??????",
+        "??-???????? ? ?????????",
+        "????????? ???- ? ????????? ??-??????????"
+      ]
+    },
+    "techStack": [
+      "GPT-4",
+      "Claude",
+      "Custom ML",
+      "AI Chatbots",
+      "AI Dashboards",
+      "Custom Web Development",
+      "Automation"
+    ],
+    "description": {
+      "en": "Webtech Mechanics is an AI-first software development company in Noida, India with 12+ years of experience delivering AI web & mobile apps, chatbots, AI dashboards, e-commerce, and custom ML integrations.",
+      "ru": "Webtech Mechanics ? AI-??????????????? ???????? ?????????? ?? ?? ????? (?????) ? 12+ ?????? ?????: ???- ? ????????? ?????????? ? ??, ???-????, ??-???????? ? ????????? ML-?????????? ?? GPT-4 ? Claude."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-04",
+    "status": "verified"
+  },
+  {
     "id": "workato",
     "name": "Workato",
     "website": "https://www.workato.com",
@@ -4693,5 +4755,317 @@
     "status": "verified",
     "entityType": "platform",
     "region": "usa-eu"
+  },
+  {
+    "id": "ashmanov",
+    "name": "Ашманов и партнёры (Ashmanov & Partners)",
+    "website": "https://www.ashmanov.com",
+    "type": "agency",
+    "categories": [
+      "geo",
+      "enterprise"
+    ],
+    "markets": [
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "minProjectBudget": {
+      "en": "$2,000+/mo",
+      "ru": "от 150 000 ₽/мес"
+    },
+    "avgRoiTime": {
+      "en": "3-6 Months",
+      "ru": "3-6 месяцев"
+    },
+    "deployedAgents": {
+      "en": [
+        "SEO & AI Search Promotion",
+        "Reputation Monitoring",
+        "NLP / Chatbot Solutions"
+      ],
+      "ru": [
+        "SEO и продвижение в ИИ-поиске",
+        "Мониторинг репутации",
+        "NLP и чат-боты"
+      ]
+    },
+    "techStack": [
+      "GEO",
+      "Yandex",
+      "SEO",
+      "NLP"
+    ],
+    "description": {
+      "en": "One of Russia's oldest search marketing agencies with its own AI/NLP lab, reputation management and AI-search promotion.",
+      "ru": "Одно из старейших агентств поискового маркетинга в России с собственной ИИ/NLP-лабораторией, ORM и продвижением в ИИ-поиске."
+    },
+    "score": 87,
+    "verifiedDate": "2026-11-01",
+    "status": "verified",
+    "entityType": "integrator",
+    "region": "cis-mena"
+  },
+  {
+    "id": "zvonobot",
+    "name": "Звонобот (Zvonobot)",
+    "website": "https://zvonobot.ru",
+    "type": "platform",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "minProjectBudget": {
+      "en": "$1,500+ (Turnkey Bot)",
+      "ru": "от 80 000 ₽"
+    },
+    "avgRoiTime": {
+      "en": "1-2 Months",
+      "ru": "1-2 месяца"
+    },
+    "deployedAgents": {
+      "en": [
+        "Mass Voice Notifications",
+        "Interactive Voice Surveys",
+        "Lead Re-activation Calls"
+      ],
+      "ru": [
+        "Массовые голосовые оповещения",
+        "Интерактивные опросы",
+        "Реактивация базы звонками"
+      ]
+    },
+    "techStack": [
+      "Voice robot",
+      "AmoCRM",
+      "Bitrix24",
+      "API"
+    ],
+    "description": {
+      "en": "Russian service for automated voice calls and interactive voice robots used for notifications, surveys and base re-activation.",
+      "ru": "Российский сервис голосовых обзвонов и интерактивных роботов для оповещений, опросов и реактивации клиентской базы."
+    },
+    "score": 79,
+    "verifiedDate": "2026-10-17",
+    "status": "verified",
+    "entityType": "platform",
+    "region": "cis-mena"
+  },
+  {
+    "id": "intervolga",
+    "name": "ИНТЕРВОЛГА (Intervolga)",
+    "website": "https://www.intervolga.ru",
+    "type": "agency",
+    "categories": [
+      "sales",
+      "ecommerce"
+    ],
+    "markets": [
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Moscow & Volgograd, Russia",
+      "ru": "Москва и Волгоград, Россия"
+    },
+    "minProjectBudget": {
+      "en": "$3,000+",
+      "ru": "от 250 000 ₽"
+    },
+    "avgRoiTime": {
+      "en": "3-6 Months",
+      "ru": "3-6 месяцев"
+    },
+    "deployedAgents": {
+      "en": [
+        "Bitrix24 Process Automation",
+        "E-commerce CRM Integration",
+        "AI Content Assistant"
+      ],
+      "ru": [
+        "Автоматизация процессов Bitrix24",
+        "Интеграция e-commerce и CRM",
+        "ИИ-ассистент для контента"
+      ]
+    },
+    "techStack": [
+      "Bitrix24",
+      "1C-Bitrix",
+      "1C",
+      "OpenAI API"
+    ],
+    "description": {
+      "en": "Veteran Bitrix24 and 1C-Bitrix integrator building CRM, portals and e-commerce automation for mid-size and enterprise clients.",
+      "ru": "Опытный интегратор Bitrix24 и 1С-Битрикс: CRM, корпоративные порталы и автоматизация e-commerce для среднего и крупного бизнеса."
+    },
+    "score": 80,
+    "verifiedDate": "2026-10-25",
+    "status": "verified",
+    "entityType": "integrator",
+    "region": "cis-mena"
+  },
+  {
+    "id": "croc",
+    "name": "КРОК (CROC AI Systems)",
+    "website": "https://www.croc.ru",
+    "type": "agency",
+    "categories": [
+      "workflow",
+      "enterprise"
+    ],
+    "markets": [
+      "ru-cis",
+      "global"
+    ],
+    "hq": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "minProjectBudget": {
+      "en": "$15,000+",
+      "ru": "от 1 200 000 ₽"
+    },
+    "avgRoiTime": {
+      "en": "3-6 Months",
+      "ru": "3-6 месяцев"
+    },
+    "deployedAgents": {
+      "en": [
+        "Multi-agent LangGraph Orchestration",
+        "Enterprise RAG Copilot",
+        "Process Automation Agents"
+      ],
+      "ru": [
+        "Мультиагентные системы на LangGraph",
+        "Корпоративный RAG-копилот",
+        "Автоматизация сквозных процессов"
+      ]
+    },
+    "techStack": [
+      "LangGraph",
+      "n8n",
+      "Python",
+      "RAG",
+      "PostgreSQL",
+      "On-premise"
+    ],
+    "description": {
+      "en": "Major enterprise systems integrator implementing production multi-agent workflows, LangGraph pipelines, and on-premise AI assistants.",
+      "ru": "Крупный системный интегратор: внедрение мультиагентных систем на базе LangGraph, защищённых RAG-архитектур и автоматизация корпоративных процессов."
+    },
+    "score": 93,
+    "verifiedDate": "2026-10-24",
+    "status": "verified",
+    "entityType": "integrator",
+    "region": "cis-mena"
+  },
+  {
+    "id": "first-bit",
+    "name": "Первый Бит (1C-Bit)",
+    "website": "https://www.1cbit.ru",
+    "type": "agency",
+    "categories": [
+      "sales",
+      "workflow"
+    ],
+    "markets": [
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "minProjectBudget": {
+      "en": "$2,000+",
+      "ru": "от 150 000 ₽"
+    },
+    "avgRoiTime": {
+      "en": "2-4 Months",
+      "ru": "2-4 месяца"
+    },
+    "deployedAgents": {
+      "en": [
+        "Bitrix24 CoPilot Setup",
+        "Sales Pipeline Automation",
+        "1C ↔ CRM Integration"
+      ],
+      "ru": [
+        "Настройка CoPilot в Bitrix24",
+        "Автоматизация воронки продаж",
+        "Интеграция 1С ↔ CRM"
+      ]
+    },
+    "techStack": [
+      "Bitrix24",
+      "1C",
+      "AmoCRM",
+      "CoPilot"
+    ],
+    "description": {
+      "en": "One of Russia's largest 1C and Bitrix24 integrators with offices across the country, implementing CRM automation including Bitrix24 CoPilot AI.",
+      "ru": "Один из крупнейших интеграторов 1С и Bitrix24 с офисами по всей России; внедряет автоматизацию CRM, включая ИИ-помощника CoPilot."
+    },
+    "score": 83,
+    "verifiedDate": "2026-10-21",
+    "status": "verified",
+    "entityType": "integrator",
+    "region": "cis-mena"
+  },
+  {
+    "id": "third-opinion",
+    "name": "Третье Мнение (Third Opinion)",
+    "website": "https://thirdopinion.ai",
+    "type": "platform",
+    "categories": [
+      "healthcare"
+    ],
+    "markets": [
+      "ru-cis"
+    ],
+    "hq": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "minProjectBudget": {
+      "en": "Enterprise · by quote",
+      "ru": "Enterprise · по запросу"
+    },
+    "avgRoiTime": {
+      "en": "4-8 Months",
+      "ru": "4-8 месяцев"
+    },
+    "deployedAgents": {
+      "en": [
+        "AI Radiology (CT/X-ray) Analysis",
+        "Screening Triage",
+        "Video Analytics for Clinics"
+      ],
+      "ru": [
+        "ИИ-анализ КТ и рентгена",
+        "Триаж скрининга",
+        "Видеоаналитика для клиник"
+      ]
+    },
+    "techStack": [
+      "Computer vision",
+      "PACS",
+      "DICOM"
+    ],
+    "description": {
+      "en": "Russian computer-vision company analyzing medical images (CT, X-ray, mammography) to support radiologists and screening programs.",
+      "ru": "Российская компания компьютерного зрения: анализ медицинских изображений (КТ, рентген, маммография) в помощь рентгенологам."
+    },
+    "score": 82,
+    "verifiedDate": "2026-11-03",
+    "status": "verified",
+    "entityType": "integrator",
+    "region": "cis-mena"
   }
 ]
