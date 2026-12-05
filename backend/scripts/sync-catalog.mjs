@@ -49,6 +49,15 @@ export function syncCatalogSafely({
     }
   }
 
+  // 1b. When deploying, sync with origin/main BEFORE exporting agencies.json to avoid push rejections & merge conflicts
+  if (deploy) {
+    try {
+      execSync('git pull --rebase --autostash origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
+    } catch (pullErr) {
+      throw new Error(`Failed to sync git with origin/main before export: ${pullErr.message}`);
+    }
+  }
+
   // 2. Snapshot current agencies.json for instant rollback
   const originalContent = fs.existsSync(AGENCIES_PATH) ? fs.readFileSync(AGENCIES_PATH, 'utf8') : null;
   if (originalContent !== null) {
@@ -102,9 +111,8 @@ export function syncCatalogSafely({
       const staged = execSync('git diff --cached --name-only', { cwd: PROJECT_ROOT, encoding: 'utf8' }).trim();
       if (staged) {
         execSync('git commit -m "chore(catalog): sync published organizations from admin DB"', { cwd: PROJECT_ROOT, stdio: 'pipe' });
+        execSync('git push origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
       }
-      execSync('git pull --rebase --autostash origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
-      execSync('git push origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
 
       vercelDeployAttempted = true;
       execSync(`npx vercel --prod --token "${vercelToken}" --yes`, { cwd: PROJECT_ROOT, stdio: 'pipe' });

@@ -783,6 +783,26 @@ export const server = http.createServer(async (req, res) => {
               });
             } catch (syncErr) {
               console.error('[Telegram Auto-Sync Error]', syncErr.message);
+              const tgToken = process.env.TELEGRAM_BOT_TOKEN;
+              const tgChatId = process.env.TELEGRAM_CHAT_ID || process.env.TELEGRAM_HOME_CHANNEL;
+              if (tgToken && tgChatId) {
+                fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    chat_id: tgChatId,
+                    text: [
+                      '🟣 [AITopIndex]',
+                      `⚠️ Ошибка автопубликации для ${sub.organization_name} (${targetId})`,
+                      '',
+                      `Компания сохранена в базе, но деплой на сайт не завершился:`,
+                      String(syncErr.message || syncErr).slice(0, 400),
+                    ].join('\n'),
+                    disable_web_page_preview: true,
+                  }),
+                  signal: AbortSignal.timeout(10000),
+                }).catch(() => {});
+              }
             }
           });
         }
