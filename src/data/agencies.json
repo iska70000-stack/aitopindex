@@ -4181,6 +4181,49 @@
     "status": "verified"
   },
   {
+    "id": "thomas-howcroft",
+    "name": "Thomas Howcroft",
+    "website": "https://thomashowcroft.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Python",
+      "Personal OS",
+      "Hermes"
+    ],
+    "description": {
+      "en": "I help UK small businesses choose one workflow to automate and test it in a four-to-eight-week pilot. We measure time, errors and running costs before deciding whether to roll it out. In my own email workflow, AI prepares drafts and I review the wording and recipient before sending.",
+      "ru": "I help UK small businesses choose one workflow to automate and test it in a four-to-eight-week pilot. We measure time, errors and running costs before deciding whether to roll it out. In my own email workflow, AI prepares drafts and I review the wording and recipient before sending."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-06",
+    "status": "verified"
+  },
+  {
     "id": "vapi",
     "name": "Vapi",
     "website": "https://vapi.ai",
