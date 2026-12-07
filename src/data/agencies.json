@@ -349,6 +349,54 @@
     "status": "verified"
   },
   {
+    "id": "biglobster",
+    "name": "BigLobster",
+    "website": "https://biglobster.top",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Make",
+      "Zapier",
+      "OpenAI",
+      "Anthropic Claude",
+      "Gemini",
+      "WhatsApp Cloud API",
+      "Python"
+    ],
+    "description": {
+      "en": "BigLobster builds and rents AI agents and automations for small and medium businesses. Services: WhatsApp and web chatbots, workflow automation across CRM and ERP tools, AI-assisted SEO and GEO, and custom integrations. Delivery runs through our own multi-agent system (Delegation OS), with published subscription pricing, no lock-in and start in under 24 bus",
+      "ru": "BigLobster builds and rents AI agents and automations for small and medium businesses. Services: WhatsApp and web chatbots, workflow automation across CRM and ERP tools, AI-assisted SEO and GEO, and custom integrations. Delivery runs through our own multi-agent system (Delegation OS), with published subscription pricing, no lock-in and start in under 24 bus"
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-07",
+    "status": "verified"
+  },
+  {
     "id": "bland-ai",
     "name": "Bland AI",
     "website": "https://www.bland.ai",
