@@ -16,6 +16,7 @@ import {
 } from './lib/security.mjs';
 import { enqueueAdminEmail, enqueueHermesEvent, dispatchHermesEvents, processEmailQueue, sendPendingReminders } from './lib/notifications.mjs';
 import { syncCatalogSafely } from './scripts/sync-catalog.mjs';
+import { handleMcpHttpRequest } from './lib/mcp.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
@@ -239,6 +240,10 @@ export const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = url.pathname;
   const method = req.method || 'GET';
+
+  if (await handleMcpHttpRequest({ req, res, method, pathname, db, readJsonBody })) {
+    return;
+  }
 
   if (method === 'OPTIONS') {
     res.writeHead(204, {

@@ -28,6 +28,18 @@
     {
       "source": "/admin/:path*",
       "destination": "https://api.aitopindex.com/admin/:path*"
+    },
+    {
+      "source": "/mcp",
+      "destination": "https://api.aitopindex.com/mcp"
+    },
+    {
+      "source": "/mcp/",
+      "destination": "https://api.aitopindex.com/mcp"
+    },
+    {
+      "source": "/.well-known/mcp.json",
+      "destination": "https://api.aitopindex.com/.well-known/mcp.json"
     }
   ]
 }

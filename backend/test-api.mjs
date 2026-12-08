@@ -192,6 +192,98 @@ try {
   assert.equal(backupRes.counts.submissions, 1);
   assert.equal(backupRes.counts.leads, 1);
   console.log('[PASS] 9. Online SQLite Backup & Restore integrity verified:', backupRes.counts);
+
+  // 10. Public MCP Server & Manifest Checks
+  const manifestRes = await fetch(`${baseUrl}/.well-known/mcp.json`);
+  assert.equal(manifestRes.status, 200);
+  assert.equal(manifestRes.headers.get('access-control-allow-origin'), '*');
+  const manifest = await manifestRes.json();
+  assert.equal(manifest.name, 'aitopindex');
+  assert.equal(manifest.tools.length, 3);
+
+  const optRes = await fetch(`${baseUrl}/mcp`, { method: 'OPTIONS' });
+  assert.equal(optRes.status, 204);
+  assert.equal(optRes.headers.get('access-control-allow-origin'), '*');
+
+  const getMcpRes = await fetch(`${baseUrl}/mcp`);
+  assert.equal(getMcpRes.status, 200);
+
+  const initRes = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } },
+    }),
+  });
+  assert.equal(initRes.status, 200);
+  const initJson = await initRes.json();
+  assert.equal(initJson.result.serverInfo.name, 'aitopindex-mcp');
+
+  const toolsListRes = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
+  });
+  const toolsListJson = await toolsListRes.json();
+  assert.equal(toolsListJson.result.tools.length, 3);
+
+  const searchRes = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: { name: 'search_ai_tools', arguments: { query: 'video', category: 'video', limit: 5 } },
+    }),
+  });
+  const searchPayload = JSON.parse((await searchRes.json()).result.content[0].text);
+  assert.ok(searchPayload.returned >= 1);
+
+  const detailsRes = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'tools/call',
+      params: { name: 'get_ai_tool_details', arguments: { identifier: 'the-agency' } },
+    }),
+  });
+  const detailsPayload = JSON.parse((await detailsRes.json()).result.content[0].text);
+  assert.equal(detailsPayload.found, true);
+  assert.equal(detailsPayload.tool.name, 'The Agency');
+
+  const inquiryRes = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'tools/call',
+      params: {
+        name: 'submit_ai_tool_or_ad_inquiry',
+        arguments: { inquiry_type: 'advertising', company_name: 'MCP Test AI', website: 'https://mcptest.example.com' },
+      },
+    }),
+  });
+  const inquiryPayload = JSON.parse((await inquiryRes.json()).result.content[0].text);
+  assert.equal(inquiryPayload.ok, true);
+  assert.equal(inquiryPayload.direct_contacts.phone_whatsapp, '+994704024102');
+  assert.equal(inquiryPayload.direct_contacts.telegram_url, 'https://t.me/AzerbaijanIsmail');
+
+  const resRead = await fetch(`${baseUrl}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 6, method: 'resources/read', params: { uri: 'aitopindex://catalog-guide' } }),
+  });
+  const resReadJson = await resRead.json();
+  assert.ok(resReadJson.result.contents[0].text.includes('+994704024102'));
+  assert.ok(resReadJson.result.contents[0].text.includes('https://t.me/AzerbaijanIsmail'));
+  console.log('[PASS] 10. MCP Streamable HTTP (/mcp), /.well-known/mcp.json, 3 tools & catalog-guide resource verified');
 } finally {
   server.close();
   try { getDb().close(); } catch {}
