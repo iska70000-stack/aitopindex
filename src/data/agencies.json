@@ -2912,6 +2912,53 @@
     "status": "verified"
   },
   {
+    "id": "onetech-solutions",
+    "name": "OneTech Solutions",
+    "website": "https://onetech-site.onrender.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WhatsApp Business API",
+      "Telegram Bot API",
+      "n8n",
+      "OpenAI",
+      "Node.js",
+      "React",
+      "Render"
+    ],
+    "description": {
+      "en": "OneTech Solutions is an Aleppo-based agency building Arabic-first AI agents and automations for businesses in Syria and the Gulf. We design customer-service chatbots, workflow automation, and custom AI integrations, delivered fully in Arabic, from discovery to launch and ongoing improvement.",
+      "ru": "OneTech Solutions is an Aleppo-based agency building Arabic-first AI agents and automations for businesses in Syria and the Gulf. We design customer-service chatbots, workflow automation, and custom AI integrations, delivered fully in Arabic, from discovery to launch and ongoing improvement."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-09",
+    "status": "verified"
+  },
+  {
     "id": "petrick",
     "name": "Petrick Studio",
     "website": "https://petrick.co",
