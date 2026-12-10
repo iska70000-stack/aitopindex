@@ -212,8 +212,8 @@
       "en"
     ],
     "hq": {
-      "en": "",
-      "ru": ""
+      "en": "Melbourne, Australia",
+      "ru": "Мельбурн, Австралия"
     },
     "minProjectBudget": {
       "en": "Upon request",
@@ -4312,7 +4312,7 @@
     "website": "https://tangibletactics.com",
     "type": "agency",
     "entityType": "integrator",
-    "region": "global",
+    "region": "usa-eu",
     "categories": [
       "workflow"
     ],
@@ -4321,8 +4321,8 @@
       "en"
     ],
     "hq": {
-      "en": "",
-      "ru": ""
+      "en": "West Des Moines, IA, USA",
+      "ru": "Уэст-Де-Мойн, США"
     },
     "minProjectBudget": {
       "en": "Upon request",
@@ -5343,19 +5343,19 @@
     "id": "org-1796882626774",
     "name": "Отклик",
     "website": "https://otklick.pro",
-    "type": "agency",
-    "entityType": "integrator",
-    "region": "global",
+    "type": "platform",
+    "entityType": "platform",
+    "region": "cis-mena",
     "categories": [
       "enterprise"
     ],
     "markets": [
-      "global",
+      "ru",
       "en"
     ],
     "hq": {
-      "en": "",
-      "ru": ""
+      "en": "Russia",
+      "ru": "Россия"
     },
     "minProjectBudget": {
       "en": "Upon request",
@@ -5376,7 +5376,7 @@
       "MAX Mini App"
     ],
     "description": {
-      "en": "«Отклик» — ИИ-платформа для ЖКХ. Диспетчер управляющей компании получает обращения из домовых чатов в одном окне. ИИ Audentes распознаёт вопросы жителей, находит ответ в базе знаний УК и передаёт сложные случаи сотруднику. «Градусник» показывает дома, где одна проблема повторяется и растёт напряжение. «Медиа» помогает выпустить объявление, а «Лиды» выделяют запросы на услуги. Жителям доступны сервисы УК в MAX. УК «Терра» расширила внедрение с трёх пилотных домов до 400.",
+      "en": "Otklick is an AI platform for residential property management companies (HOA/UK). Its Audentes AI recognizes resident requests across building chats, answers from the HOA knowledge base, escalates complex tickets, tracks building sentiment, and automates paid service leads — scaled to 400 buildings.",
       "ru": "«Отклик» — ИИ-платформа для ЖКХ. Диспетчер управляющей компании получает обращения из домовых чатов в одном окне. ИИ Audentes распознаёт вопросы жителей, находит ответ в базе знаний УК и передаёт сложные случаи сотруднику. «Градусник» показывает дома, где одна проблема повторяется и растёт напряжение. «Медиа» помогает выпустить объявление, а «Лиды» выделяют запросы на услуги. Жителям доступны сервисы УК в MAX. УК «Терра» расширила внедрение с трёх пилотных домов до 400."
     },
     "score": 0,
