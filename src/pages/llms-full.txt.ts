@@ -42,6 +42,7 @@ All listings on AITopIndex are verified according to our open framework:
 ## TopIndex Network (Sister Directories)
 - Baku Top Index (https://bakutopindex.com) — Verified business & service directory of Baku, Azerbaijan.
 - Cyprus Top Index (https://cyprustopindex.com) — Verified business & service directory of Cyprus (Limassol, Nicosia, Larnaca, Paphos).
+- Almaty Top Index (https://almatytopindex.com) — Verified business & service directory of Almaty, Kazakhstan.
 - AI Top Index (https://aitopindex.com) — Curated directory of AI tools and services.
 `;
 
