@@ -4263,6 +4263,48 @@
     "status": "verified"
   },
   {
+    "id": "tangible-tactics",
+    "name": "Tangible Tactics",
+    "website": "https://tangibletactics.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI",
+      "Claude"
+    ],
+    "description": {
+      "en": "Tangible Tactics is a West Des Moines AI and automation consultancy for mid-sized manufacturers, distributors and B2B firms across Iowa and the Midwest. We find the workflows costing your team time or margin, build practical AI tools on the systems you already run, and hand them over with training and a written runbook. Engagements start with a fixed-fee AI Diagnostic or a 30-day AI Pilot Build.",
+      "ru": "Tangible Tactics is a West Des Moines AI and automation consultancy for mid-sized manufacturers, distributors and B2B firms across Iowa and the Midwest. We find the workflows costing your team time or margin, build practical AI tools on the systems you already run, and hand them over with training and a written runbook. Engagements start with a fixed-fee AI Diagnostic or a 30-day AI Pilot Build."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-10",
+    "status": "verified"
+  },
+  {
     "id": "the-agency",
     "name": "The Agency",
     "website": "https://theagency.io",
