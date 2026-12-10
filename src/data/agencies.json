@@ -601,6 +601,50 @@
     "status": "verified"
   },
   {
+    "id": "clipcraft",
+    "name": "ClipCraft",
+    "website": "https://clipcraft-chat.pages.dev",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "LLM chat API",
+      "FAQ knowledge base",
+      "website chat widget",
+      "Telegram bot"
+    ],
+    "description": {
+      "en": "I set up AI customer service chatbots for small businesses. The bot answers common questions about prices, hours and services in English, French or Arabic, takes a name and email when it cannot answer, and goes live on a website or Telegram. Packages from $20. Solo freelancer based in Tangier, Morocco, working since September 2024.",
+      "ru": "I set up AI customer service chatbots for small businesses. The bot answers common questions about prices, hours and services in English, French or Arabic, takes a name and email when it cannot answer, and goes live on a website or Telegram. Packages from $20. Solo freelancer based in Tangier, Morocco, working since September 2024."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-10",
+    "status": "verified"
+  },
+  {
     "id": "cohere",
     "name": "Cohere",
     "website": "https://cohere.com",
