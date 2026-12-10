@@ -27,6 +27,24 @@ const brandmarkStyles = [
   'bg-gradient-to-br from-[#10b981]/15 to-[#059669]/20 text-[#047857] border-[#a7f3d0]',
 ];
 
+const getInitials = (name: string): string => {
+  const clean = String(name || '').replace(/[«»"'()]/g, '').trim();
+  const words = clean.split(/[\s\-|]+/).filter(Boolean);
+  if (words.length >= 2) {
+    return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+  }
+  return clean.slice(0, 2).toUpperCase() || 'AI';
+};
+
+const getFaviconUrl = (website: string): string => {
+  try {
+    const host = new URL(website.startsWith('http') ? website : `https://${website}`).hostname.replace(/^www\./, '');
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+  } catch {
+    return '';
+  }
+};
+
 // Sort alphabetically or by verifiedDate so there is no misleading artificial "score" ranking
 const sortedAgencies = [...agencies].sort((a, b) => a.name.localeCompare(b.name, lang));
 const totalPages = Math.max(1, Math.ceil(sortedAgencies.length / PAGE_SIZE));
@@ -94,7 +112,7 @@ const platformPct = 100 - integratorPct;
             </a>
             <a
               href={submitUrl}
-              class="cta secondary cursor-pointer"
+              class="cta secondary cursor-pointer !hidden sm:!inline-flex"
             >
               <span>+</span>
               <span>{lang === 'ru' ? 'Добавить компанию' : 'Get Listed'}</span>
@@ -169,10 +187,22 @@ const platformPct = 100 - integratorPct;
 
         <!-- Filter Row with Icon Chips -->
         <div class="filter-row">
-          <span class="filter-title">
-            <svg class="icon" style="width:15px"><use href="#i-filter"/></svg>
-            <span>{lang === 'ru' ? 'Фильтры' : 'Filters'}</span>
-          </span>
+          <div class="filter-title">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="icon" style="width:15px"><use href="#i-filter"/></svg>
+              <span>{lang === 'ru' ? 'Фильтры' : 'Filters'}</span>
+            </span>
+            <button
+              type="button"
+              id="toggle-extra-filters"
+              onclick="window.toggleExtraFilters?.()"
+              aria-expanded="false"
+              class="sm:hidden inline-flex items-center gap-1 text-[11.5px] font-bold text-[#6336ed] bg-[#f0edff] border border-[#ded6ff] rounded-md px-2.5 py-1 cursor-pointer"
+            >
+              <span id="toggle-extra-filters-label">{lang === 'ru' ? 'Ещё фильтры' : 'More Filters'}</span>
+              <span id="toggle-extra-filters-chev">▾</span>
+            </button>
+          </div>
 
           <!-- Country Filter (Populated dynamically from real DB) -->
           <label class="filter-chip">
@@ -200,44 +230,46 @@ const platformPct = 100 - integratorPct;
             </select>
           </label>
 
-          <!-- Company Type Filter -->
-          <label class="filter-chip">
-            <span class="shrink-0">🏢</span>
-            <select id="industry-filter" aria-label={lang === 'ru' ? 'Тип компании' : 'Company Type'} onchange="window.applyAppFilters()">
-              <option value="">{lang === 'ru' ? 'Тип: Все' : 'Type: All'}</option>
-              <option value="integrator">{lang === 'ru' ? 'B2B Интегратор / Агентство' : 'B2B Integrator / Agency'}</option>
-              <option value="platform">{lang === 'ru' ? 'Enterprise AI-Платформа' : 'Enterprise AI Platform'}</option>
-            </select>
-          </label>
+          <div class="extra-filters" id="extra-filters-group">
+            <!-- Company Type Filter -->
+            <label class="filter-chip">
+              <span class="shrink-0">🏢</span>
+              <select id="industry-filter" aria-label={lang === 'ru' ? 'Тип компании' : 'Company Type'} onchange="window.applyAppFilters()">
+                <option value="">{lang === 'ru' ? 'Тип: Все' : 'Type: All'}</option>
+                <option value="integrator">{lang === 'ru' ? 'B2B Интегратор / Агентство' : 'B2B Integrator / Agency'}</option>
+                <option value="platform">{lang === 'ru' ? 'Enterprise AI-Платформа' : 'Enterprise AI Platform'}</option>
+              </select>
+            </label>
 
-          <!-- Technology Stack Filter -->
-          <label class="filter-chip">
-            <span class="shrink-0">⌘</span>
-            <select id="expertise-filter" aria-label={lang === 'ru' ? 'Технология' : 'Technology'} onchange="window.applyAppFilters()">
-              <option value="">{lang === 'ru' ? 'Стек: Любой' : 'Stack: All'}</option>
-              <option value="openai">OpenAI / GPT</option>
-              <option value="rag">RAG / Vector DB</option>
-              <option value="voice">Voice AI / Vapi / Retell</option>
-              <option value="n8n">n8n / Make</option>
-              <option value="langchain">LangChain / LangGraph</option>
-              <option value="python">Python / PyTorch</option>
-              <option value="anthropic">Anthropic Claude</option>
-            </select>
-          </label>
+            <!-- Technology Stack Filter -->
+            <label class="filter-chip">
+              <span class="shrink-0">⌘</span>
+              <select id="expertise-filter" aria-label={lang === 'ru' ? 'Технология' : 'Technology'} onchange="window.applyAppFilters()">
+                <option value="">{lang === 'ru' ? 'Стек: Любой' : 'Stack: All'}</option>
+                <option value="openai">OpenAI / GPT</option>
+                <option value="rag">RAG / Vector DB</option>
+                <option value="voice">Voice AI / Vapi / Retell</option>
+                <option value="n8n">n8n / Make</option>
+                <option value="langchain">LangChain / LangGraph</option>
+                <option value="python">Python / PyTorch</option>
+                <option value="anthropic">Anthropic Claude</option>
+              </select>
+            </label>
 
-          <!-- Sort Order (Neutral, no fake scores) -->
-          <label class="filter-chip">
-            <span class="shrink-0">⇅</span>
-            <select id="sort-filter" aria-label={lang === 'ru' ? 'Сортировка' : 'Sort'} onchange="window.applyAppFilters()">
-              <option value="alpha">{lang === 'ru' ? 'Сортировка: По алфавиту (A–Z)' : 'Sort: Alphabetical (A–Z)'}</option>
-              <option value="recent">{lang === 'ru' ? 'Сортировка: Недавно проверенные' : 'Sort: Recently Audited'}</option>
-            </select>
-          </label>
+            <!-- Sort Order (Neutral, concise labels) -->
+            <label class="filter-chip">
+              <span class="shrink-0">⇅</span>
+              <select id="sort-filter" aria-label={lang === 'ru' ? 'Сортировка' : 'Sort'} onchange="window.applyAppFilters()">
+                <option value="alpha">{lang === 'ru' ? 'Сорт.: А–Я' : 'Sort: A–Z'}</option>
+                <option value="recent">{lang === 'ru' ? 'Сорт.: Новые' : 'Sort: Newest'}</option>
+              </select>
+            </label>
 
-          <!-- Reset Filter Button -->
-          <button type="button" class="clear" id="reset-filters-btn" onclick="window.resetAllFilters()">
-            {lang === 'ru' ? 'Сбросить всё' : 'Clear All'}
-          </button>
+            <!-- Reset Filter Button -->
+            <button type="button" class="clear" id="reset-filters-btn" onclick="window.resetAllFilters()">
+              {lang === 'ru' ? 'Сбросить' : 'Reset'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -255,12 +287,11 @@ const platformPct = 100 - integratorPct;
             <svg class="icon heading-icon"><use href="#i-building"/></svg>
             <div>
               <h2>{lang === 'ru' ? 'Каталог проверенных ИИ-организаций' : 'Verified AI Directory'}</h2>
-              <p>
-                {lang === 'ru'
-                  ? `Показано организаций: `
-                  : `Showing organizations: `}
+              <p id="directory-count-line">
+                {lang === 'ru' ? 'Показано ' : 'Showing '}
+                <strong id="filtered-range" class="text-[#17172c]">1–{Math.min(PAGE_SIZE, sortedAgencies.length)}</strong>
+                {lang === 'ru' ? ' из ' : ' of '}
                 <strong id="filtered-count" class="text-[#17172c]">{sortedAgencies.length}</strong>
-                {lang === 'ru' ? ` из ${stats.companiesCount}` : ` of ${stats.companiesCount}`}
               </p>
             </div>
           </div>
@@ -291,6 +322,8 @@ const platformPct = 100 - integratorPct;
                 ? (lang === 'ru' ? 'Платформа' : 'Platform')
                 : (lang === 'ru' ? 'Интегратор' : 'Integrator');
               const profileUrl = agencyPath(lang, agency.id);
+              const initials = getInitials(agency.name);
+              const faviconUrl = getFaviconUrl(agency.website);
 
               return (
                 <div
@@ -299,8 +332,22 @@ const platformPct = 100 - integratorPct;
                   data-agency-row={agency.id}
                 >
                   <div class="flex items-start gap-3 min-w-0">
-                    <div class={`w-9 h-9 rounded-lg ${gradClass} border flex items-center justify-center shrink-0 font-bold text-sm mt-0.5`}>
-                      {agency.name.charAt(0).toUpperCase()}
+                    <div class={`w-9 h-9 rounded-lg ${gradClass} border flex items-center justify-center shrink-0 font-bold text-[12px] tracking-tight mt-0.5 overflow-hidden bg-white`}>
+                      <span>{initials}</span>
+                      {faviconUrl && (
+                        <img
+                          src={faviconUrl}
+                          alt=""
+                          width="22"
+                          height="22"
+                          loading="lazy"
+                          decoding="async"
+                          class="w-5 h-5 rounded-sm object-contain"
+                          style="display:none"
+                          onload="if(this.naturalWidth>16){this.previousElementSibling.style.display='none';this.style.display='block';this.parentElement.style.background='#ffffff';}"
+                          onerror="this.remove()"
+                        />
+                      )}
                     </div>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
@@ -331,15 +378,17 @@ const platformPct = 100 - integratorPct;
                         </div>
                       )}
                       <!-- Mobile compact metadata -->
-                      <div class="flex flex-wrap items-center gap-2 mt-2 md:hidden">
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f5f6fa] border border-[#e5e7f3] text-[#49506c]">
-                          {entityLabel}
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-[11.5px] text-[#59617e]">
-                          <Fragment set:html={getFlagSvg(cInfo.code)} />
-                          <span>{cInfo.name[lang]}</span>
-                        </span>
-                        <span class="text-[11.5px] font-semibold text-[#17172c]">{budgetParts.main}</span>
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 mt-2 border-t border-[#f3f4fa] md:hidden">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f5f6fa] border border-[#e5e7f3] text-[#49506c]">
+                            {entityLabel}
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 text-[11.5px] text-[#59617e]">
+                            <Fragment set:html={getFlagSvg(cInfo.code)} />
+                            <span>{cInfo.name[lang]}</span>
+                          </span>
+                        </div>
+                        <span class="text-[11.5px] font-bold text-[#17172c] shrink-0">{budgetParts.main}</span>
                       </div>
                     </div>
                   </div>
@@ -758,6 +807,36 @@ const platformPct = 100 - integratorPct;
 
   const getFlagHtml = (code) => FLAG_SVGS[code] || FLAG_SVGS.GLOBAL;
 
+  const getInitialsClient = (name) => {
+    const clean = String(name || '').replace(/[«»"'()]/g, '').trim();
+    const words = clean.split(/[\s\-|]+/).filter(Boolean);
+    if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    return clean.slice(0, 2).toUpperCase() || 'AI';
+  };
+
+  const getFaviconUrlClient = (website) => {
+    try {
+      const host = new URL(website.startsWith('http') ? website : `https://${website}`).hostname.replace(/^www\./, '');
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+    } catch {
+      return '';
+    }
+  };
+
+  window.toggleExtraFilters = function() {
+    const grp = document.getElementById('extra-filters-group');
+    const btn = document.getElementById('toggle-extra-filters');
+    const lbl = document.getElementById('toggle-extra-filters-label');
+    const chev = document.getElementById('toggle-extra-filters-chev');
+    if (!grp) return;
+    const open = grp.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (lbl) lbl.textContent = open
+      ? (window.__APP_LANG === 'ru' ? 'Скрыть' : 'Less')
+      : (window.__APP_LANG === 'ru' ? 'Ещё фильтры' : 'More Filters');
+    if (chev) chev.textContent = open ? '▴' : '▾';
+  };
+
   const splitBudgetClient = (raw) => {
     const trimmed = String(raw || '').trim();
     const paren = trimmed.match(/^([^(]+?)\s*\(([^)]+)\)$/);
@@ -844,8 +923,10 @@ const platformPct = 100 - integratorPct;
     }
 
     if (countEl) countEl.textContent = String(filtered.length);
+    const rangeEl = document.getElementById('filtered-range');
 
     if (filtered.length === 0) {
+      if (rangeEl) rangeEl.textContent = '0';
       listContainer.innerHTML = '';
       if (emptyState) {
         emptyState.classList.remove('hidden');
@@ -873,6 +954,7 @@ const platformPct = 100 - integratorPct;
     const startIdx = (page - 1) * PAGE_SIZE;
     const endIdx = Math.min(startIdx + PAGE_SIZE, filtered.length);
     const toRender = filtered.slice(startIdx, endIdx);
+    if (rangeEl) rangeEl.textContent = `${startIdx + 1}–${endIdx}`;
 
     if (paginationBar) {
       if (totalPages <= 1) {
@@ -914,6 +996,8 @@ const platformPct = 100 - integratorPct;
       const verifiedTitle = lang === 'ru' ? 'Домен подтверждён' : 'Verified domain';
       const budgetParts = splitBudgetClient(c.budget);
       const flagSvg = getFlagHtml(c.countryCode);
+      const initials = getInitialsClient(c.name);
+      const faviconUrl = getFaviconUrlClient(c.website || '');
 
       return `
         <div
@@ -922,8 +1006,9 @@ const platformPct = 100 - integratorPct;
           data-agency-row="${c.id}"
         >
           <div class="flex items-start gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-lg ${grad} border flex items-center justify-center shrink-0 font-bold text-sm mt-0.5">
-              ${escapeHTML(c.name.charAt(0).toUpperCase())}
+            <div class="w-9 h-9 rounded-lg ${grad} border flex items-center justify-center shrink-0 font-bold text-[12px] tracking-tight mt-0.5 overflow-hidden">
+              <span>${escapeHTML(initials)}</span>
+              ${faviconUrl ? `<img src="${faviconUrl}" alt="" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-sm object-contain" style="display:none" onload="if(this.naturalWidth>16){this.previousElementSibling.style.display='none';this.style.display='block';this.parentElement.style.background='#ffffff';}" onerror="this.remove()" />` : ''}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 min-w-0">
@@ -940,15 +1025,17 @@ const platformPct = 100 - integratorPct;
                 ${escapeHTML(c.description)}
               </p>
               ${stackHtml ? `<div class="flex flex-wrap items-center gap-1 mt-1.5">${stackHtml}</div>` : ''}
-              <div class="flex flex-wrap items-center gap-2 mt-2 md:hidden">
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f5f6fa] border border-[#e5e7f3] text-[#49506c]">
-                  ${escapeHTML(mobileLabel)}
-                </span>
-                <span class="inline-flex items-center gap-1.5 text-[11.5px] text-[#59617e]">
-                  ${flagSvg}
-                  <span>${escapeHTML(c.country)}</span>
-                </span>
-                <span class="text-[11.5px] font-semibold text-[#17172c]">${escapeHTML(budgetParts.main)}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 mt-2 border-t border-[#f3f4fa] md:hidden">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f5f6fa] border border-[#e5e7f3] text-[#49506c]">
+                    ${escapeHTML(mobileLabel)}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-[11.5px] text-[#59617e]">
+                    ${flagSvg}
+                    <span>${escapeHTML(c.country)}</span>
+                  </span>
+                </div>
+                <span class="text-[11.5px] font-bold text-[#17172c] shrink-0">${escapeHTML(budgetParts.main)}</span>
               </div>
             </div>
           </div>

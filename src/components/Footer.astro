@@ -31,8 +31,8 @@ const ruPath = alternatePaths?.ru || '/ru/';
       <div>
         <h4>{lang === 'ru' ? 'Навигация' : 'Explore'}</h4>
         <a href={langPath(lang, '/#rankings')}>{lang === 'ru' ? 'Каталог компаний' : 'Directory'}</a>
-        <a href={langPath(lang, '/#specialists')}>{lang === 'ru' ? 'ИИ-Специалисты' : 'Specialists'}</a>
         <a href={langPath(lang, '/#categories-section')}>{lang === 'ru' ? 'Сферы внедрения' : 'Categories'}</a>
+        <a href={langPath(lang, '/#calculator')}>{lang === 'ru' ? 'Калькулятор ИИ' : 'AI Cost Calculator'}</a>
         <a href={langPath(lang, '/methodology/')}>{lang === 'ru' ? 'Методология аудита' : 'Methodology'}</a>
       </div>
 
@@ -44,6 +44,9 @@ const ruPath = alternatePaths?.ru || '/ru/';
             {cat.title[lang]}
           </a>
         ))}
+        <a href={langPath(lang, '/#categories-section')} class="!font-bold !text-[#6336ed]">
+          {lang === 'ru' ? `Все ${categories.length} категорий →` : `All ${categories.length} Categories →`}
+        </a>
       </div>
 
       <!-- Col 4: Resources & AI Crawlers -->
@@ -51,6 +54,7 @@ const ruPath = alternatePaths?.ru || '/ru/';
         <h4>{lang === 'ru' ? 'Ресурсы и AI' : 'Resources & AI'}</h4>
         <a href={langPath(lang, '/#insights')}>{lang === 'ru' ? 'Аналитика и тренды' : 'Insights & Trends'}</a>
         <a href={langPath(lang, '/about/')}>{lang === 'ru' ? 'О платформе' : 'About Platform'}</a>
+        <a href="/.well-known/mcp.json" target="_blank">/mcp (MCP Server)</a>
         <a href="/llms.txt" target="_blank">/llms.txt (LLM Summary)</a>
         <a href="/llms-full.txt" target="_blank">/llms-full.txt (Full)</a>
         <a href="/sitemap.xml" target="_blank">/sitemap.xml</a>
