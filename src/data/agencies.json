@@ -1117,6 +1117,54 @@
     "status": "verified"
   },
   {
+    "id": "eteya-consulting-ab",
+    "name": "Eteya Consulting AB",
+    "website": "https://eteya.ai",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Make",
+      "n8n",
+      "OpenAI",
+      "Claude",
+      "Python",
+      "TypeScript",
+      "Google Cloud",
+      "Fortnox"
+    ],
+    "description": {
+      "en": "Eteya helps businesses use AI in their daily work, automates routine tasks and builds custom software that connects to the systems they already use. Based in Karlskoga, Sweden, we work directly with the people who do the job. We start by following one task from start to finish. Where does someone enter the same details twice? Which decisions need a person’s approval?\n\nFor teams getting started with AI, we help choose a tool, set access permissions and test it on a real task. For recurring work, we connect existing systems using Make, n8n or custom code. When the team needs its own software, we build tools such as customer portals and booking systems.\n\nFor Telestore, we automated order confirmations and shipping labels. Order handling went from 10 minutes to 2 minutes per order. Another example is Eteya Review Assistant. It drafts replies to Google reviews so staff can edit, approve or discard them before publication.",
+      "ru": "Eteya helps businesses use AI in their daily work, automates routine tasks and builds custom software that connects to the systems they already use. Based in Karlskoga, Sweden, we work directly with the people who do the job. We start by following one task from start to finish. Where does someone enter the same details twice? Which decisions need a person’s approval?\n\nFor teams getting started with AI, we help choose a tool, set access permissions and test it on a real task. For recurring work, we connect existing systems using Make, n8n or custom code. When the team needs its own software, we build tools such as customer portals and booking systems.\n\nFor Telestore, we automated order confirmations and shipping labels. Order handling went from 10 minutes to 2 minutes per order. Another example is Eteya Review Assistant. It drafts replies to Google reviews so staff can edit, approve or discard them before publication."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-10",
+    "status": "verified"
+  },
+  {
     "id": "first-page-sage",
     "name": "First Page Sage",
     "website": "https://firstpagesage.com",
