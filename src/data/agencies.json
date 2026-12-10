@@ -5228,6 +5228,49 @@
     "status": "verified"
   },
   {
+    "id": "gk-red-tech",
+    "name": "ГК RED TECH",
+    "website": "https://redtech.digital",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "REDstream STT API",
+      "SIP",
+      "API CRM"
+    ],
+    "description": {
+      "en": "ГК RED TECH разрабатывает и внедряет голосовых ИИ-агентов и системы распознавания речи для контакт-центров, ритейла и операторов связи. Голосовые агенты работают с входящими и исходящими звонками, подключаются к телефонии по SIP и передают результат в CRM. REDstream расшифровывает звонки и аудиопотоки по STT API, в частном облаке или в контуре заказчика.",
+      "ru": "ГК RED TECH разрабатывает и внедряет голосовых ИИ-агентов и системы распознавания речи для контакт-центров, ритейла и операторов связи. Голосовые агенты работают с входящими и исходящими звонками, подключаются к телефонии по SIP и передают результат в CRM. REDstream расшифровывает звонки и аудиопотоки по STT API, в частном облаке или в контуре заказчика."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-10",
+    "status": "verified"
+  },
+  {
     "id": "zvonobot",
     "name": "Звонобот (Zvonobot)",
     "website": "https://zvonobot.ru",
