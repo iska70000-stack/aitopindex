@@ -198,6 +198,52 @@
     "status": "verified"
   },
   {
+    "id": "amtec-ai",
+    "name": "Amtec AI",
+    "website": "https://amtecai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Claude",
+      "ChatGPT",
+      "Vercel",
+      "Shopify",
+      "Xero",
+      "Outlook"
+    ],
+    "description": {
+      "en": "Amtec AI is a Melbourne team that builds custom AI agents, automations and internal software for Australian businesses, then keeps them running. Each engagement starts with one job the team repeats each week; we map how it really happens, agree what success looks like, and connect what we build to the tools a business already uses. A person approves anything that carries weight before it goes out. At Glow Saunas, the CRM now chases every order, which cut 5 days from the average order lead time. At EVAL Agencies, the inventory platform removed an estimated 100 hours a week of manual admin. After handover, clients can operate and change what we build, with no royalties.",
+      "ru": "Amtec AI is a Melbourne team that builds custom AI agents, automations and internal software for Australian businesses, then keeps them running. Each engagement starts with one job the team repeats each week; we map how it really happens, agree what success looks like, and connect what we build to the tools a business already uses. A person approves anything that carries weight before it goes out. At Glow Saunas, the CRM now chases every order, which cut 5 days from the average order lead time. At EVAL Agencies, the inventory platform removed an estimated 100 hours a week of manual admin. After handover, clients can operate and change what we build, with no royalties."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-10",
+    "status": "verified"
+  },
+  {
     "id": "artisan",
     "name": "Artisan AI",
     "website": "https://www.artisan.co",
