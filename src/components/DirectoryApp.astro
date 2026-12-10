@@ -619,47 +619,6 @@ const platformPct = 100 - integratorPct;
     </section>
 
     <!-- ============================================================ -->
-    <!-- AI SPECIALISTS DIRECTORY (Honest Empty / Open Call State)    -->
-    <!-- ============================================================ -->
-    <section class="experts-section" id="specialists">
-      <div class="section-head">
-        <div class="heading-title">
-          <svg class="icon heading-icon"><use href="#i-user"/></svg>
-          <div>
-            <h2>{lang === 'ru' ? 'Каталог AI-специалистов' : 'AI Specialists Directory'}</h2>
-            <p>{lang === 'ru' ? 'Подтверждённые инженеры, исследователи и системные архитекторы (открыт приём заявок).' : 'Verified AI engineers, researchers, and solutions architects (open for applications).'}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card p-6 sm:p-8 bg-gradient-to-r from-[#fbfcff] to-[#f4f3ff] border border-[#e4e2ff] flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#6336ed] bg-[#f0edff] border border-[#ded6ff] px-2.5 py-0.5 rounded-full mb-2">
-            {lang === 'ru' ? 'Формирование реестра специалистов' : 'Specialist Registry Opening'}
-          </span>
-          <h3 class="text-lg font-extrabold text-[#17172c]">
-            {lang === 'ru'
-              ? 'Раздел верифицированных специалистов находится на стадии наполнения'
-              : 'Verified AI Specialists Registry is Currently Open for Onboarding'}
-          </h3>
-          <p class="text-xs sm:text-sm text-[#59617e] mt-1.5 leading-relaxed">
-            {lang === 'ru'
-              ? 'Мы не публикуем вымышленные профили, чужие фотографии или сгенерированные оценки. Если вы AI-архитектор, ML-инженер или руководитель внедрения с подтверждёнными проектами — подайте заявку на прохождение проверки и включение в каталог.'
-              : 'We do not publish synthetic expert profiles, placeholder photos, or fabricated ratings. If you are an AI architect, ML engineer, or implementation lead with verifiable case studies, apply to join our verified directory.'}
-          </p>
-        </div>
-        <div class="shrink-0">
-          <a
-            href="mailto:hello@aitopindex.com?subject=AI%20Specialist%20Profile"
-            class="cta text-xs py-3 px-5"
-          >
-            {lang === 'ru' ? 'Написать о профиле специалиста →' : 'Contact Us About a Specialist Profile →'}
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
     <!-- AI SPECIALIZATION CATEGORIES GRID                            -->
     <!-- ============================================================ -->
     <section class="mt-10" id="categories-section">
@@ -1070,4 +1029,13 @@ const platformPct = 100 - integratorPct;
     document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === 'all'));
     window.applyAppFilters(false);
   };
+
+  // Support deep-linked ?q=... queries (matches Schema.org SearchAction)
+  try {
+    const initQ = new URLSearchParams(window.location.search).get('q');
+    if (initQ && document.getElementById('search')) {
+      document.getElementById('search').value = initQ;
+      window.applyAppFilters(false);
+    }
+  } catch {}
 </script>

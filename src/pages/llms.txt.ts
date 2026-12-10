@@ -28,6 +28,12 @@ ${agenciesFor(c.id)
   )
   .join('\n\n')}
 
+## Live MCP Server (Model Context Protocol)
+- **Streamable HTTP Endpoint**: ${SITE}/mcp (public, CORS \`*\`, no auth required for read tools)
+- **Discovery Manifest**: ${SITE}/.well-known/mcp.json
+- **Tools**: \`search_ai_tools\`, \`get_ai_tool_details\`, \`submit_ai_tool_or_ad_inquiry\`
+- **Resource**: \`aitopindex://catalog-guide\`
+
 ## Autonomous Verification Protocol
 - No synthetic phone numbers are permitted.
 - Agencies are verified by official corporate domains, published case studies, multi-agent stack depth, and public client deliverables.
