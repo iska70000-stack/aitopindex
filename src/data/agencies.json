@@ -4196,6 +4196,54 @@
     "status": "verified"
   },
   {
+    "id": "sympane-pty-ltd",
+    "name": "Sympane Pty Ltd",
+    "website": "https://sympane.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Make",
+      "Zapier",
+      "Microsoft 365",
+      "Google Workspace",
+      "OpenAI",
+      "Claude",
+      "HubSpot"
+    ],
+    "description": {
+      "en": "Sympane sets up AI, automation, systems and reporting inside small and medium companies, then trains your team to run them. Based in Melbourne, working online or in Melbourne.",
+      "ru": "Sympane sets up AI, automation, systems and reporting inside small and medium companies, then trains your team to run them. Based in Melbourne, working online or in Melbourne."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-11",
+    "status": "verified"
+  },
+  {
     "id": "synthesia",
     "name": "Synthesia",
     "website": "https://www.synthesia.io",
