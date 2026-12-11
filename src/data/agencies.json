@@ -1374,6 +1374,48 @@
     "status": "verified"
   },
   {
+    "id": "hk-build-gmbh",
+    "name": "HK-BUILD GmbH",
+    "website": "https://hk-build.de",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Google Search Console",
+      "Ahrefs"
+    ],
+    "description": {
+      "en": "HK-BUILD GmbH is a digital agency in Ingolstadt, Germany, founded in 2026. We develop websites, online shops and custom software, and provide technical SEO, local search and generative engine optimization (GEO). We structure service content around customer questions, verifiable project evidence and accessible pages, and use search-query and competitor research to prioritize improvements. The linked SEO/GEO service page explains our process and contains references. We also offer AI workflow automation and integration.",
+      "ru": "HK-BUILD GmbH is a digital agency in Ingolstadt, Germany, founded in 2026. We develop websites, online shops and custom software, and provide technical SEO, local search and generative engine optimization (GEO). We structure service content around customer questions, verifiable project evidence and accessible pages, and use search-query and competitor research to prioritize improvements. The linked SEO/GEO service page explains our process and contains references. We also offer AI workflow automation and integration."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-11",
+    "status": "verified"
+  },
+  {
     "id": "hand-on-web",
     "name": "Hand On Web",
     "website": "https://handonweb.com",
