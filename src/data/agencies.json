@@ -1614,6 +1614,54 @@
     "status": "verified"
   },
   {
+    "id": "heyneuron",
+    "name": "HeyNeuron",
+    "website": "https://heyneuron.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "OpenAI",
+      "ElevenLabs",
+      "Zapier",
+      "HubSpot"
+    ],
+    "description": {
+      "en": "HeyNeuron is an AI-first software house from Kraków, Poland. We build websites, e-commerce stores, web and mobile apps, integrations, process automations and AI agents (chatbots, voicebots) for small and medium businesses in Poland and the EU.",
+      "ru": "HeyNeuron is an AI-first software house from Kraków, Poland. We build websites, e-commerce stores, web and mobile apps, integrations, process automations and AI agents (chatbots, voicebots) for small and medium businesses in Poland and the EU."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-12",
+    "status": "verified"
+  },
+  {
     "id": "hippocratic-ai",
     "name": "Hippocratic AI",
     "website": "https://www.hippocraticai.com",
