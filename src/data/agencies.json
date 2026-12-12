@@ -3455,6 +3455,54 @@
     "status": "verified"
   },
   {
+    "id": "ratawa-technologies",
+    "name": "Ratawa Technologies",
+    "website": "https://ratawatechnologies.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Make",
+      "OpenAI",
+      "Anthropic Claude",
+      "WhatsApp Business API",
+      "Twilio voice",
+      "Google Sheets",
+      "HubSpot"
+    ],
+    "description": {
+      "en": "We build custom AI agents and the workflow automation around them for small and mid-sized businesses: voice agents that answer and make calls, chat agents for websites, WhatsApp and Instagram, lead qualification that writes into a CRM, support agents that answer only from a company's own documents, and automations on n8n and Make.",
+      "ru": "We build custom AI agents and the workflow automation around them for small and mid-sized businesses: voice agents that answer and make calls, chat agents for websites, WhatsApp and Instagram, lead qualification that writes into a CRM, support agents that answer only from a company's own documents, and automations on n8n and Make."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-12",
+    "status": "verified"
+  },
+  {
     "id": "rechat",
     "name": "Rechat",
     "website": "https://rechat.com",
