@@ -4728,6 +4728,51 @@
     "status": "verified"
   },
   {
+    "id": "utlyze",
+    "name": "Utlyze",
+    "website": "https://utlyze.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OfONE OS",
+      "ServiceTitan",
+      "Jobber",
+      "Procore",
+      "QuickBooks"
+    ],
+    "description": {
+      "en": "Utlyze builds and runs custom AI workflows for service businesses. For example, when an HVAC company misses a call, the system can capture the request, assign follow-up and flag estimates that still need a reply. Staff review the customer message before it goes out.",
+      "ru": "Utlyze builds and runs custom AI workflows for service businesses. For example, when an HVAC company misses a call, the system can capture the request, assign follow-up and flag estimates that still need a reply. Staff review the customer message before it goes out."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-13",
+    "status": "verified"
+  },
+  {
     "id": "vapi",
     "name": "Vapi",
     "website": "https://vapi.ai",
