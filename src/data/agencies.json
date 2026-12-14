@@ -4667,6 +4667,50 @@
     "countryCode": "CA"
   },
   {
+    "id": "stillmore",
+    "name": "Stillmore",
+    "website": "https://stillmore.studio",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Stillmore Library",
+      "Stillmore Inspiration",
+      "AI-assisted image-to-video production",
+      "Stillmore My Creations"
+    ],
+    "description": {
+      "en": "Stillmore produces short-form videos for independent businesses from existing product, venue, or team photos. Upload your shots and sit back — no comparing apps or learning editors. Beyond repetitive templates, our team brings diverse visual styles and angles so the same photos keep generating fresh videos. We match the right production tools to your product, keep output running with automatic creation enabled, and review every video and caption before delivery for you to publish.",
+      "ru": "Stillmore produces short-form videos for independent businesses from existing product, venue, or team photos. Upload your shots and sit back — no comparing apps or learning editors. Beyond repetitive templates, our team brings diverse visual styles and angles so the same photos keep generating fresh videos. We match the right production tools to your product, keep output running with automatic creation enabled, and review every video and caption before delivery for you to publish."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "structurely",
     "name": "Structurely",
     "website": "https://www.structurely.com",
