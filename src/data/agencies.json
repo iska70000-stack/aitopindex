@@ -50,7 +50,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-30",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "8bitconcepts",
@@ -140,7 +141,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-23",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "albato",
@@ -195,7 +197,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-23",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "amtec-ai",
@@ -241,7 +244,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-10",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "AU"
   },
   {
     "id": "artisan",
@@ -294,7 +298,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "asteria",
@@ -346,7 +351,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-02",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "atlas-performance",
@@ -494,7 +500,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-29",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "bloomreach",
@@ -546,7 +553,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "capslock-ai-agents",
@@ -641,7 +649,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-02",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "clipcraft",
@@ -738,7 +747,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "CA"
   },
   {
     "id": "crewai",
@@ -791,7 +801,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-04",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "cuebric",
@@ -843,7 +854,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-23",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "curious-refuge",
@@ -896,7 +908,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-29",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "d-id",
@@ -948,7 +961,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-25",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "IL"
   },
   {
     "id": "daily-needs-association",
@@ -1046,7 +1060,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "doczilla",
@@ -1097,7 +1112,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-22",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "elevenlabs",
@@ -1150,7 +1166,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "eliseai",
@@ -1203,7 +1220,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-25",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "eteya-consulting-ab",
@@ -1251,7 +1269,9 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-10",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "SE",
+    "customRegionLabel": "Small & Medium Businesses (Sweden)"
   },
   {
     "id": "first-page-sage",
@@ -1303,7 +1323,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "glean",
@@ -1356,7 +1377,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-01",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "go-fish-digital",
@@ -1408,7 +1430,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "gorgias",
@@ -1460,7 +1483,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "hk-build-gmbh",
@@ -1595,7 +1619,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-20",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "hatchworks",
@@ -1648,7 +1673,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-27",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "hebbia",
@@ -1700,7 +1726,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "heyneuron",
@@ -1799,7 +1826,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "hyro",
@@ -1852,7 +1880,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "impact-relay",
@@ -1959,7 +1988,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "CY"
   },
   {
     "id": "infermedica",
@@ -2010,7 +2040,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-23",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "PL"
   },
   {
     "id": "ingate",
@@ -2062,7 +2093,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-20",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "juegotech",
@@ -2116,7 +2148,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-23",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "IN"
   },
   {
     "id": "just-ai",
@@ -2170,7 +2203,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-28",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "kt-team",
@@ -2224,7 +2258,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-01",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "klevu",
@@ -2276,7 +2311,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "leaduno",
@@ -2374,7 +2410,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-17",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "lofty",
@@ -2426,7 +2463,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-04",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "luminance",
@@ -2478,7 +2516,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "mavii",
@@ -2534,7 +2573,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-02",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "mpstats",
@@ -2586,7 +2626,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "mts-ai",
@@ -2639,7 +2680,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-17",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "macrocrm",
@@ -2691,7 +2733,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "main-road-post",
@@ -2743,7 +2786,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "markovate",
@@ -2797,7 +2841,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "master-of-code",
@@ -2904,7 +2949,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "metaphysic",
@@ -2955,7 +3001,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-20",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "nora-digital",
@@ -3008,7 +3055,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-05",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "AT"
   },
   {
     "id": "norra-digital",
@@ -3103,7 +3151,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-19",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "napoleon-it",
@@ -3156,7 +3205,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-02",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "naumen",
@@ -3209,7 +3259,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "nexstair-ai",
@@ -3355,7 +3406,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "nubes",
@@ -3449,7 +3501,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "onetech-solutions",
@@ -3549,7 +3602,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-17",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "polyai",
@@ -3601,7 +3655,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-16",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "ponte-consulting-ai",
@@ -3655,7 +3710,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-28",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "AR"
   },
   {
     "id": "profitbase",
@@ -3707,7 +3763,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "profound",
@@ -3760,7 +3817,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-28",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "qualified",
@@ -3812,7 +3870,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-19",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "ratawa-technologies",
@@ -3912,7 +3971,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "relevance-ai",
@@ -3966,7 +4026,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "rep-ai",
@@ -4017,7 +4078,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "retell-ai",
@@ -4071,7 +4133,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "roistat",
@@ -4123,7 +4186,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "rubbles",
@@ -4176,7 +4240,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-29",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "rush-agency",
@@ -4228,7 +4293,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "si-rebels",
@@ -4278,7 +4344,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-30",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "salebot",
@@ -4332,7 +4399,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-15",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "secret-level",
@@ -4384,7 +4452,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "selsup",
@@ -4436,7 +4505,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-16",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "siege-media",
@@ -4488,7 +4558,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "sipuni",
@@ -4540,7 +4611,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-25",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "spellbook",
@@ -4591,7 +4663,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-30",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "CA"
   },
   {
     "id": "structurely",
@@ -4643,7 +4716,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "sympane-pty-ltd",
@@ -4743,7 +4817,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-25",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "synthflow",
@@ -4796,7 +4871,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "DE"
   },
   {
     "id": "twin24",
@@ -4850,7 +4926,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-30",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "tangible-tactics",
@@ -4892,7 +4969,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-10",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "the-agency",
@@ -4951,7 +5029,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "UK"
   },
   {
     "id": "thomas-howcroft",
@@ -5039,7 +5118,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-13",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "vapi",
@@ -5094,7 +5174,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-18",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "virtual-staging-ai",
@@ -5145,7 +5226,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "voicefleet",
@@ -5241,7 +5323,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-29",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "webiomed",
@@ -5292,7 +5375,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-17",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "webtech-mechanics",
@@ -5347,7 +5431,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-04",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "IN"
   },
   {
     "id": "workato",
@@ -5400,7 +5485,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-26",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "writer",
@@ -5452,7 +5538,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-20",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "xray-tech",
@@ -5505,7 +5592,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-29",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "ylopo",
@@ -5557,7 +5645,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-30",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "ipullrank",
@@ -5609,7 +5698,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-02",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "US"
   },
   {
     "id": "red-mad-robot",
@@ -5663,7 +5753,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-19",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "shy-kids",
@@ -5715,7 +5806,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "CA"
   },
   {
     "id": "ashmanov",
@@ -5768,7 +5860,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-01",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "gk-red-tech",
@@ -5863,7 +5956,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-17",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "intervolga",
@@ -5916,7 +6010,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-25",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "croc",
@@ -5971,7 +6066,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-24",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "otklik",
@@ -6015,7 +6111,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-12-10",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "first-bit",
@@ -6068,7 +6165,8 @@
     },
     "score": 0,
     "verifiedDate": "2026-10-21",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   },
   {
     "id": "third-opinion",
@@ -6119,6 +6217,7 @@
     },
     "score": 0,
     "verifiedDate": "2026-11-03",
-    "status": "verified"
+    "status": "verified",
+    "countryCode": "RU"
   }
 ]
