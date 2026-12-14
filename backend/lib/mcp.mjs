@@ -62,6 +62,7 @@ function formatCompanySummary(row) {
     name: row.name,
     entity_type: row.entity_type,
     categories,
+    country_code: row.country_code || null,
     hq: row.hq_en || row.hq_ru || 'Global',
     pricing_model: pricingModel,
     pricing_label: row.min_budget_en || 'Upon request',

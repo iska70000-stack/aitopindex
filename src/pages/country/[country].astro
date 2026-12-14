@@ -1,0 +1,19 @@
+---
+import CountryPage from '../../views/CountryPage.astro';
+import { getCountryPages, type CountryConfig } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getCountryPages().map(({ country }) => ({
+    params: { country: country.slug },
+    props: { country },
+  }));
+}
+
+interface Props {
+  country: CountryConfig;
+}
+
+const { country } = Astro.props;
+---
+
+<CountryPage lang="en" country={country} />

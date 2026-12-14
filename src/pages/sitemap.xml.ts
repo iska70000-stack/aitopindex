@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { agencies, categories, SITE } from '../lib/data';
+import { agencies, categories, getCountryPages, getMatrixPages, SITE } from '../lib/data';
 
 export const GET: APIRoute = async () => {
   const today = new Date().toISOString().slice(0, 10);
@@ -86,7 +86,23 @@ export const GET: APIRoute = async () => {
     });
   }
 
-  // 4. Verified Agencies (86 agencies x 2 langs)
+  // 3b. Indexed Country Pages (>= MIN_INDEX_COUNT or active sponsor)
+  for (const { country } of getCountryPages().filter((x) => x.indexable)) {
+    const enUrl = `${SITE}/country/${country.slug}/`;
+    const ruUrl = `${SITE}/ru/country/${country.slug}/`;
+    entries.push({ loc: enUrl, en: enUrl, ru: ruUrl, priority: '0.85', changefreq: 'weekly', lastmod: today });
+    entries.push({ loc: ruUrl, en: enUrl, ru: ruUrl, priority: '0.85', changefreq: 'weekly', lastmod: today });
+  }
+
+  // 3c. Indexed Skill × Country Matrix Pages (>= MIN_INDEX_COUNT or active sponsor)
+  for (const { category, country } of getMatrixPages().filter((x) => x.indexable)) {
+    const enUrl = `${SITE}/${category.slug.en}/${country.slug}/`;
+    const ruUrl = `${SITE}/ru/${category.slug.ru}/${country.slug}/`;
+    entries.push({ loc: enUrl, en: enUrl, ru: ruUrl, priority: '0.8', changefreq: 'weekly', lastmod: today });
+    entries.push({ loc: ruUrl, en: enUrl, ru: ruUrl, priority: '0.8', changefreq: 'weekly', lastmod: today });
+  }
+
+  // 4. Verified Agencies (all published agencies x 2 langs)
   for (const a of agencies) {
     const enUrl = `${SITE}/agency/${a.id}/`;
     const ruUrl = `${SITE}/ru/agency/${a.id}/`;

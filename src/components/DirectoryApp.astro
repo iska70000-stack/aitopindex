@@ -1,8 +1,18 @@
 ---
-import { agencyPath, langPath, type Agency, type Category, type Lang } from '../lib/data';
+import {
+  agencyPath,
+  countryPath,
+  getCountryPages,
+  getHomepageSpotlights,
+  langPath,
+  type Agency,
+  type Category,
+  type Lang,
+} from '../lib/data';
 import { getPlatformStats, extractCountry } from '../lib/stats';
 import { FLAG_SVGS, getFlagSvg, splitBudget } from '../lib/flags';
 import CategoryIcon from './CategoryIcon.astro';
+import SponsoredShowcase from './SponsoredShowcase.astro';
 
 interface Props {
   agencies: Agency[];
@@ -15,6 +25,8 @@ interface Props {
 const { agencies, categories, lang, initialCategory = 'all' } = Astro.props;
 
 const stats = getPlatformStats();
+const homepageSpotlights = getHomepageSpotlights().map((x) => x.agency);
+const indexedCountryPages = getCountryPages().filter((x) => x.indexable);
 const PAGE_SIZE = 20;
 const submitUrl = langPath(lang, '/submit/');
 
@@ -279,6 +291,7 @@ const platformPct = 100 - integratorPct;
   <!-- MAIN CONTENT: DIRECTORY & GLOBAL LANDSCAPE                   -->
   <!-- ============================================================ -->
   <div class="wrap content">
+    <SponsoredShowcase lang={lang} mode="homepage" homepageItems={homepageSpotlights} />
     <section class="dashboard" id="rankings">
       <!-- Left Column: Verified Directory List -->
       <div>
@@ -562,6 +575,26 @@ const platformPct = 100 - integratorPct;
                   </button>
                 ))}
               </div>
+
+              {indexedCountryPages.length > 0 && (
+                <div class="mt-3 pt-2.5 border-t border-[#f0f1f8]">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#49506c] mb-1.5">
+                    {lang === 'ru' ? 'Каталоги по странам:' : 'Country Directories:'}
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {indexedCountryPages.map(({ country: c, count }) => (
+                      <a
+                        href={countryPath(lang, c.slug)}
+                        class="inline-flex items-center gap-1 rounded-md border border-[#e5e7f3] bg-white px-2 py-1 text-[10.5px] font-semibold text-[#3d4460] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+                      >
+                        <Fragment set:html={getFlagSvg(c.code)} />
+                        <span>{c.name[lang]}</span>
+                        <span class="text-[#7e86a4]">({count})</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

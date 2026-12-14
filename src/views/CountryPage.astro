@@ -1,0 +1,287 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AgencyCard from '../components/AgencyCard.astro';
+import SponsoredShowcase from '../components/SponsoredShowcase.astro';
+import {
+  agenciesForCountry,
+  agenciesForMatrix,
+  categories,
+  getScopedPlacements,
+  getCountryPages,
+  countryPath,
+  matrixPath,
+  langPath,
+  latestVerified,
+  formatMonthYear,
+  plural,
+  MIN_INDEX_COUNT,
+  SITE,
+  YEAR,
+  type CountryConfig,
+  type Lang,
+} from '../lib/data';
+import { getFlagSvg } from '../lib/flags';
+
+interface Props {
+  lang: Lang;
+  country: CountryConfig;
+}
+
+const { lang, country } = Astro.props;
+
+const countryAgencies = agenciesForCountry(country.code, lang);
+const { spotlight, top3, regular } = getScopedPlacements(countryAgencies, {
+  scopeType: 'country',
+  countryCode: country.code,
+});
+const hasSponsor = Boolean(spotlight || top3.length > 0);
+const isIndexable = countryAgencies.length >= MIN_INDEX_COUNT || hasSponsor;
+
+const verifiedStamp = formatMonthYear(latestVerified(), lang);
+const flagSvg = getFlagSvg(country.code);
+
+// Categories in this country that meet index threshold (for clean internal linking)
+const categoryPills = categories
+  .map((cat) => {
+    const items = agenciesForMatrix(cat.id, country.code, lang);
+    const scoped = getScopedPlacements(items, {
+      scopeType: 'category_country',
+      categoryId: cat.id,
+      countryCode: country.code,
+    });
+    const catHasSponsor = Boolean(scoped.spotlight || scoped.top3.length > 0);
+    return {
+      cat,
+      count: items.length,
+      indexable: items.length >= MIN_INDEX_COUNT || catHasSponsor,
+    };
+  })
+  .filter((x) => x.indexable)
+  .sort((a, b) => b.count - a.count);
+
+const otherCountries = getCountryPages()
+  .filter((c) => c.indexable && c.country.code !== country.code)
+  .slice(0, 8);
+
+const canonicalPath = countryPath(lang, country.slug);
+const alternatePaths = {
+  en: countryPath('en', country.slug),
+  ru: countryPath('ru', country.slug),
+};
+
+const countLabel = plural(
+  lang,
+  countryAgencies.length,
+  ['Verified AI Company', 'Verified AI Companies'],
+  ['проверенная ИИ-компания', 'проверенные ИИ-компании', 'проверенных ИИ-компаний']
+);
+
+const title = lang === 'ru'
+  ? `Лучшие ИИ-агентства и платформы в ${country.name.ru} (${YEAR}) | Top Index`
+  : `Top AI Agencies & Implementation Companies in ${country.name.en} (${YEAR}) | Top Index`;
+
+const description = lang === 'ru'
+  ? `Каталог из ${countryAgencies.length} проверенных ИИ-агентств, интеграторов и платформ в ${country.name.ru}. Сравните специализации, технологический стек и ориентиры по бюджету.`
+  : `Directory of ${countryAgencies.length} verified AI implementation agencies, integrators, and platforms in ${country.name.en}. Compare specialties, tech stacks, and indicative budgets.`;
+
+const orderedForSchema = [...(spotlight ? [spotlight] : []), ...top3, ...regular];
+
+const collectionPageJsonLd = {
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${SITE}${canonicalPath}`,
+  about: {
+    '@type': 'Country',
+    name: country.name[lang],
+  },
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'ru' ? 'Главная' : 'Home', item: `${SITE}${langPath(lang, '/')}` },
+    { '@type': 'ListItem', position: 2, name: country.name[lang], item: `${SITE}${canonicalPath}` },
+  ],
+};
+
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  name: lang === 'ru' ? `ИИ-компании — ${country.name.ru}` : `AI Agencies in ${country.name.en}`,
+  numberOfItems: orderedForSchema.length,
+  itemListElement: orderedForSchema.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': a.type === 'platform' ? 'SoftwareApplication' : 'ProfessionalService',
+      name: a.name,
+      url: a.website,
+      sameAs: [a.website],
+      priceRange: a.minProjectBudget[lang],
+      areaServed: country.name.en,
+      knowsAbout: a.techStack,
+      description: a.description[lang],
+    },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  noindex={!isIndexable}
+  jsonLd={[collectionPageJsonLd, breadcrumbJsonLd, itemListJsonLd]}
+>
+  <div class="wrap pt-6 pb-14">
+    <!-- Breadcrumbs -->
+    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#59617e] mb-5">
+      <a href={langPath(lang, '/')} class="hover:text-[#6336ed] transition">
+        {lang === 'ru' ? 'Главная' : 'Home'}
+      </a>
+      <span>/</span>
+      <span class="text-[#59617e]">{lang === 'ru' ? 'Страны' : 'Countries'}</span>
+      <span>/</span>
+      <span class="text-[#17172c] font-bold">{country.name[lang]}</span>
+    </nav>
+
+    <!-- Country Hero -->
+    <section class="pb-8 border-b border-[#e9ebf4]">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#ded6ff] bg-[#f0edff] px-3.5 py-1 text-xs font-semibold text-[#6336ed] mb-4">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#009e54]"></span>
+        <span>{countryAgencies.length} {countLabel}</span>
+        <span class="text-[#cbd1e2]">•</span>
+        <span class="text-[#59617e]">{lang === 'ru' ? 'Обновлено' : 'Updated'} {verifiedStamp}</span>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#e5e7f3] bg-white shadow-sm">
+          <span class="scale-150 inline-flex" set:html={flagSvg} />
+        </div>
+        <div class="max-w-3xl">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#17172c]">
+            {lang === 'ru'
+              ? `ИИ-агентства и платформы — ${country.name.ru}`
+              : `Top AI Agencies & Platforms in ${country.name.en}`}
+          </h1>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#59617e]">
+            {lang === 'ru'
+              ? `Независимый B2B-каталог проверенных команд по внедрению искусственного интеллекта, автоматизации и корпоративных ИИ-платформ с офисами в ${country.name.ru}.`
+              : `Independent B2B directory of verified AI implementation agencies, workflow automation studios, and enterprise AI platforms operating in ${country.name.en}.`}
+          </p>
+        </div>
+      </div>
+
+      <!-- Matrix Quick Pills: Filter this Country by AI Vertical -->
+      {categoryPills.length > 0 && (
+        <div class="mt-6">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#59617e] mb-2.5">
+            {lang === 'ru' ? `Направления ИИ в ${country.name.ru}:` : `Explore AI Verticals in ${country.name.en}:`}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {categoryPills.map(({ cat, count }) => (
+              <a
+                href={matrixPath(lang, cat.id, country.slug)}
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2e5f2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#17172c] hover:border-[#6336ed] hover:text-[#6336ed] transition shadow-2xs"
+              >
+                <span>{cat.short[lang]}</span>
+                <span class="rounded-full bg-[#f0edff] px-1.5 py-0.5 text-[10px] font-bold text-[#6336ed]">{count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Sponsored Slots (#1 Spotlight + Featured Top 3) -->
+    <div class="pt-7">
+      <SponsoredShowcase
+        lang={lang}
+        mode="scoped"
+        spotlight={spotlight}
+        top3={top3}
+        scopeLabel={country.name[lang]}
+      />
+    </div>
+
+    <!-- Organic Verified Organizations -->
+    <section class="py-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-[#17172c]">
+          {hasSponsor
+            ? (lang === 'ru' ? `Все проверенные компании — ${country.name.ru}` : `All Verified Organizations in ${country.name.en}`)
+            : (lang === 'ru' ? `Проверенные ИИ-компании — ${country.name.ru}` : `Verified AI Companies in ${country.name.en}`)}
+        </h2>
+        <span class="text-xs text-[#59617e]">
+          {regular.length} {plural(lang, regular.length, ['listing', 'listings'], ['компания', 'компании', 'компаний'])} · {lang === 'ru' ? 'По алфавиту' : 'Alphabetical'}
+        </span>
+      </div>
+
+      {regular.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {regular.map((agency) => (
+            <AgencyCard agency={agency} lang={lang} />
+          ))}
+        </div>
+      ) : !hasSponsor && (
+        <div class="card p-8 text-center text-sm text-[#59617e]">
+          {lang === 'ru' ? 'В этой стране пока нет опубликованных компаний.' : 'No published organizations in this country yet.'}
+        </div>
+      )}
+    </section>
+
+    <!-- Subtle B2B Sponsorship CTA -->
+    <section class="mt-10 rounded-2xl border border-[#e5e7f3] bg-[#f8f9fe] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="text-sm font-bold text-[#17172c]">
+          {lang === 'ru'
+            ? `Ваша ИИ-компания работает в ${country.name.ru}?`
+            : `Run an AI agency or platform in ${country.name.en}?`}
+        </div>
+        <p class="mt-1 text-xs text-[#59617e]">
+          {lang === 'ru'
+            ? 'Подайте бесплатную заявку на размещение или забронируйте #1 Spotlight / Featured Top 3 для этой страны.'
+            : 'Submit your domain for free listing or reserve #1 Spotlight / Featured Top 3 visibility in this country.'}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a
+          href={langPath(lang, '/submit/')}
+          class="btn-ghost px-4 py-2 text-xs font-semibold"
+        >
+          {lang === 'ru' ? '+ Добавить компанию' : '+ Get Listed Free'}
+        </a>
+        <button
+          type="button"
+          onclick={`window.openContactUsModal && window.openContactUsModal('Country Sponsorship: ${country.name.en}')`}
+          class="btn-primary px-4 py-2 text-xs font-bold"
+        >
+          {lang === 'ru' ? '★ Забронировать Spotlight' : '★ Sponsor This Page'}
+        </button>
+      </div>
+    </section>
+
+    <!-- Other Indexed Countries -->
+    {otherCountries.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-[#e9ebf4]">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#59617e] mb-3">
+          {lang === 'ru' ? 'Другие страны в каталоге' : 'Explore Other Countries'}
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {otherCountries.map(({ country: c, count }) => (
+            <a
+              href={countryPath(lang, c.slug)}
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7f3] bg-white px-3 py-1.5 text-xs font-medium text-[#17172c] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+            >
+              <span class="inline-flex shrink-0" set:html={getFlagSvg(c.code)} />
+              <span>{c.name[lang]}</span>
+              <span class="text-[11px] text-[#7e86a4]">({count})</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>

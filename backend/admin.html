@@ -23,12 +23,19 @@
     .badge { display:inline-block; padding:3px 8px; border-radius:99px; font-size:10px; font-weight:700; }
     .badge.pending, .badge.new { background:#fef3c7; color:#b45309; }
     .badge.approved, .badge.published, .badge.qualified { background:#d1fae5; color:#047857; }
-    .badge.rejected, .badge.spam { background:#fee2e2; color:#b91c1c; }
-    .badge.draft { background:#e0e7ff; color:#4338ca; }
+    .badge.rejected, .badge.spam, .badge.expired { background:#fee2e2; color:#b91c1c; }
+    .badge.draft, .badge.paused { background:#e0e7ff; color:#4338ca; }
+    .badge.active, .badge.spotlight { background:#f0edff; color:#6336ed; }
+    .badge.homepage { background:#fef3c7; color:#92400e; }
+    .badge.top3 { background:#dbeafe; color:#1d4ed8; }
     .btn { padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:11px; font-weight:600; }
     .btn.primary { background:var(--purple); color:#fff; border-color:var(--purple); }
     .btn.approve { background:#059669; color:#fff; border-color:#059669; }
     .btn.reject { background:#dc2626; color:#fff; border-color:#dc2626; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px,1fr)); gap:10px; align-items:end; background:#f8f9fe; padding:14px; border-radius:10px; border:1px solid var(--line); margin-bottom:16px; }
+    .form-grid label { display:block; font-size:11px; font-weight:700; color:var(--sub); margin-bottom:4px; }
+    .modal-bg { position:fixed; inset:0; background:rgba(23,23,44,0.45); display:flex; align-items:center; justify-content:center; z-index:100; padding:16px; }
+    .modal-box { background:#fff; border-radius:14px; padding:20px; width:100%; max-width:520px; box-shadow:0 20px 50px rgba(23,23,44,0.2); }
     input, select { padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:13px; width:100%; }
     .login-box { max-width:360px; margin:80px auto; }
     .hidden { display:none !important; }
@@ -38,7 +45,8 @@
   <header class="topbar">
     <div class="brand">Top Index Admin</div>
     <div id="user-controls" class="hidden" style="display:flex;gap:10px;align-items:center;">
-      <button class="btn primary" onclick="syncJson()">Sync Published to agencies.json</button>
+      <button class="btn primary" onclick="syncAndDeploy()">Sync &amp; Deploy Live</button>
+      <button class="btn" onclick="syncJson()">Sync JSON Only</button>
       <span id="admin-user-label" style="color:var(--sub);font-weight:600;"></span>
       <button class="btn" onclick="logout()">Logout</button>
     </div>
@@ -68,6 +76,7 @@
 
       <div class="tabs">
         <button class="tab active" onclick="switchTab('submissions', this)">Listing Submissions</button>
+        <button class="tab" onclick="switchTab('sponsorships', this)">★ Sponsorships</button>
         <button class="tab" onclick="switchTab('leads', this)">Client Leads (Find Partner)</button>
         <button class="tab" onclick="switchTab('companies', this)">Companies &amp; Drafts</button>
         <button class="tab" onclick="switchTab('duplicates', this)">Duplicates</button>
@@ -76,6 +85,68 @@
       </div>
 
       <div class="card" id="panel-content">Loading...</div>
+    </div>
+
+    <!-- Quick Edit Company Modal -->
+    <div id="edit-company-modal" class="modal-bg hidden" onclick="if(event.target===this) closeCompanyModal()">
+      <div class="modal-box">
+        <h3 style="margin-top:0" id="edit-comp-title">Edit Company</h3>
+        <form onsubmit="saveCompanyEdit(event)" style="display:grid;gap:10px;">
+          <input type="hidden" id="edit-comp-id" />
+          <div>
+            <label style="font-size:11px;font-weight:700;">HQ Location (EN)</label>
+            <input type="text" id="edit-comp-hq-en" placeholder="e.g. Lehi, Utah, United States" />
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;">HQ Location (RU)</label>
+            <input type="text" id="edit-comp-hq-ru" placeholder="e.g. Лихай, Юта, США" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label style="font-size:11px;font-weight:700;">Country Code</label>
+              <select id="edit-comp-country">
+                <option value="">— Auto / Empty —</option>
+                <option value="US">US — United States</option>
+                <option value="UK">UK — United Kingdom</option>
+                <option value="RU">RU — Russia</option>
+                <option value="CA">CA — Canada</option>
+                <option value="SE">SE — Sweden</option>
+                <option value="DE">DE — Germany</option>
+                <option value="AE">AE — UAE</option>
+                <option value="AU">AU — Australia</option>
+                <option value="IN">IN — India</option>
+                <option value="PL">PL — Poland</option>
+                <option value="IE">IE — Ireland</option>
+                <option value="AT">AT — Austria</option>
+                <option value="IL">IL — Israel</option>
+                <option value="CY">CY — Cyprus</option>
+                <option value="FR">FR — France</option>
+                <option value="NL">NL — Netherlands</option>
+                <option value="ES">ES — Spain</option>
+                <option value="SG">SG — Singapore</option>
+                <option value="AR">AR — Argentina</option>
+                <option value="BR">BR — Brazil</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:700;">Region</label>
+              <select id="edit-comp-region">
+                <option value="global">global</option>
+                <option value="usa-eu">usa-eu</option>
+                <option value="cis-mena">cis-mena</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;">Custom Region Badge Label (optional)</label>
+            <input type="text" id="edit-comp-custom-label" placeholder="e.g. Small & Medium Businesses (Sweden)" />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+            <button type="button" class="btn" onclick="closeCompanyModal()">Cancel</button>
+            <button type="submit" class="btn primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
     </div>
   </main>
 
@@ -135,7 +206,7 @@
       const d = await r.json();
       document.getElementById('stats-grid').innerHTML = `
         <div class="card"><div>Published Companies</div><div class="stat-num">${d.publishedCompanies}</div></div>
-        <div class="card"><div>Draft Candidates</div><div class="stat-num">${d.draftCompanies}</div></div>
+        <div class="card"><div>Active Sponsorships</div><div class="stat-num">${d.activeSponsorships || 0} <span style="font-size:13px;color:#059669;">($${d.monthlyRevenueUsd || 0}/mo)</span></div></div>
         <div class="card"><div>Pending Submissions</div><div class="stat-num">${d.pendingSubmissions}</div></div>
         <div class="card"><div>Active Client Leads</div><div class="stat-num">${d.newLeads}</div></div>
       `;
@@ -195,18 +266,133 @@
             </tr>
           `).join('')}</tbody>
         </table>`;
+      } else if (activeTab === 'sponsorships') {
+        const [spRes, compRes] = await Promise.all([
+          fetch('/api/admin/sponsorships').then(r => r.json()),
+          fetch('/api/admin/companies?publication_status=published').then(r => r.json()),
+        ]);
+        const comps = compRes.companies || [];
+        const list = spRes.sponsorships || [];
+        el.innerHTML = `
+          <h3 style="margin-top:0">Assign Paid Placement (#1 Spotlight / Top 3 / Homepage)</h3>
+          <form class="form-grid" onsubmit="createSponsorship(event)">
+            <div>
+              <label>Company</label>
+              <select id="sp-company" required>
+                <option value="">Select published company...</option>
+                ${comps.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.country_code || 'GLOBAL')})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>Tier</label>
+              <select id="sp-tier" onchange="autoFillSpPrice()">
+                <option value="spotlight">★ #1 Spotlight ($99/mo)</option>
+                <option value="top3">Featured Top 3 ($49/mo)</option>
+                <option value="homepage">Homepage Spotlight ($199/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label>Scope</label>
+              <select id="sp-scope" onchange="toggleSpScopeFields()">
+                <option value="category_country">Skill × Country</option>
+                <option value="category">Skill (Category)</option>
+                <option value="country">Country</option>
+                <option value="homepage">Homepage Showcase</option>
+                <option value="global">Global (All Pages)</option>
+              </select>
+            </div>
+            <div id="sp-cat-wrap">
+              <label>Category</label>
+              <select id="sp-category">
+                <option value="sales">AI Sales &amp; CRM</option>
+                <option value="video">AI Video &amp; Film</option>
+                <option value="voice">AI Voice &amp; Call</option>
+                <option value="workflow">n8n, Make &amp; Workflows</option>
+                <option value="enterprise">Enterprise RAG &amp; LLMs</option>
+                <option value="geo">GEO &amp; AI Web</option>
+                <option value="realestate">AI Real Estate</option>
+                <option value="healthcare">AI Clinics &amp; Healthcare</option>
+                <option value="ecommerce">AI E-commerce</option>
+              </select>
+            </div>
+            <div id="sp-country-wrap">
+              <label>Country</label>
+              <select id="sp-country">
+                <option value="US">US — United States</option>
+                <option value="UK">UK — United Kingdom</option>
+                <option value="RU">RU — Russia</option>
+                <option value="CA">CA — Canada</option>
+                <option value="SE">SE — Sweden</option>
+                <option value="DE">DE — Germany</option>
+                <option value="AE">AE — UAE</option>
+                <option value="AU">AU — Australia</option>
+                <option value="IN">IN — India</option>
+                <option value="PL">PL — Poland</option>
+                <option value="IE">IE — Ireland</option>
+                <option value="AT">AT — Austria</option>
+                <option value="IL">IL — Israel</option>
+                <option value="CY">CY — Cyprus</option>
+                <option value="FR">FR — France</option>
+                <option value="NL">NL — Netherlands</option>
+                <option value="ES">ES — Spain</option>
+                <option value="SG">SG — Singapore</option>
+              </select>
+            </div>
+            <div>
+              <label>Price ($/mo)</label>
+              <input type="number" id="sp-price" value="99" min="0" />
+            </div>
+            <div>
+              <label>Duration (days)</label>
+              <input type="number" id="sp-days" value="30" min="1" max="730" />
+            </div>
+            <div>
+              <label>Notes (optional)</label>
+              <input type="text" id="sp-notes" placeholder="Invoice / contact" />
+            </div>
+            <div>
+              <button type="submit" class="btn primary" style="width:100%;padding:9px;">+ Assign Slot</button>
+            </div>
+          </form>
+          <div id="sp-error" style="color:#dc2626;margin-bottom:10px;font-weight:600;" class="hidden"></div>
+
+          <h3 style="margin-top:8px">Active &amp; Past Sponsorships (${list.length})</h3>
+          ${!list.length ? '<p style="color:var(--sub)">No sponsorship slots assigned yet. After assigning a slot, click <strong>Sync &amp; Deploy Live</strong> to publish it to the site.</p>' : `
+          <table>
+            <thead><tr><th>Company</th><th>Tier</th><th>Scope</th><th>Price</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>${list.map(s => `
+              <tr>
+                <td><strong>${esc(s.company_name)}</strong><br><small>${esc(s.company_domain)}</small></td>
+                <td><span class="badge ${esc(s.tier)}">${esc(s.tier)}</span></td>
+                <td><strong>${esc(s.scope_type)}</strong>${s.category_id ? ` · ${esc(s.category_id)}` : ''}${s.country_code ? ` · ${esc(s.country_code)}` : ''}${s.notes ? `<br><small>${esc(s.notes)}</small>` : ''}</td>
+                <td>$${Number(s.monthly_price_usd || 0)}/mo</td>
+                <td>${esc(String(s.expires_at).slice(0, 10))}</td>
+                <td><span class="badge ${esc(s.status)}">${esc(s.status)}</span></td>
+                <td style="display:flex;gap:4px;flex-wrap:wrap;">
+                  ${s.status === 'active'
+                    ? `<button class="btn" onclick="setSpStatus(${s.id}, 'paused')">Pause</button>`
+                    : `<button class="btn approve" onclick="setSpStatus(${s.id}, 'active')">Activate</button>`}
+                  <button class="btn reject" onclick="deleteSp(${s.id})">Delete</button>
+                </td>
+              </tr>
+            `).join('')}</tbody>
+          </table>`}
+        `;
+        toggleSpScopeFields();
       } else if (activeTab === 'companies') {
         const d = await (await fetch('/api/admin/companies')).json();
+        window._companiesCache = d.companies || [];
         el.innerHTML = `<p style="margin-top:0">Total records in DB: <strong>${d.companies.length}</strong></p>
         <table>
-          <thead><tr><th>Name</th><th>Domain</th><th>Type</th><th>Verification</th><th>Publication</th></tr></thead>
-          <tbody>${d.companies.slice(0, 150).map(c => `
+          <thead><tr><th>Name</th><th>Domain</th><th>HQ / Country</th><th>Region</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>${d.companies.slice(0, 200).map(c => `
             <tr>
-              <td><strong>${esc(c.name)}</strong></td>
+              <td><strong>${esc(c.name)}</strong><br><small>${esc(c.entity_type)}</small></td>
               <td>${esc(c.normalized_domain)}</td>
-              <td>${esc(c.entity_type)}</td>
-              <td>${esc(c.verification_status)}</td>
+              <td>${esc(c.hq_en || '—')} ${c.country_code ? `<span class="badge active">${esc(c.country_code)}</span>` : ''}</td>
+              <td>${esc(c.custom_region_label || c.region)}</td>
               <td><span class="badge ${esc(c.publication_status)}">${esc(c.publication_status)}</span></td>
+              <td><button class="btn" onclick="openCompanyModal('${esc(c.id)}')">Edit</button></td>
             </tr>
           `).join('')}</tbody>
         </table>`;
@@ -258,10 +444,132 @@
       loadDashboard();
     }
 
+    function autoFillSpPrice() {
+      const t = document.getElementById('sp-tier').value;
+      const p = document.getElementById('sp-price');
+      if (t === 'spotlight') p.value = 99;
+      else if (t === 'top3') p.value = 49;
+      else if (t === 'homepage') {
+        p.value = 199;
+        document.getElementById('sp-scope').value = 'homepage';
+        toggleSpScopeFields();
+      }
+    }
+
+    function toggleSpScopeFields() {
+      const sc = document.getElementById('sp-scope')?.value;
+      const cw = document.getElementById('sp-cat-wrap');
+      const nw = document.getElementById('sp-country-wrap');
+      if (!cw || !nw) return;
+      cw.style.display = (sc === 'category' || sc === 'category_country') ? '' : 'none';
+      nw.style.display = (sc === 'country' || sc === 'category_country') ? '' : 'none';
+    }
+
+    async function createSponsorship(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('sp-error');
+      errEl.classList.add('hidden');
+      const scope = document.getElementById('sp-scope').value;
+      const payload = {
+        company_id: document.getElementById('sp-company').value,
+        tier: document.getElementById('sp-tier').value,
+        scope_type: scope,
+        category_id: (scope === 'category' || scope === 'category_country') ? document.getElementById('sp-category').value : '',
+        country_code: (scope === 'country' || scope === 'category_country') ? document.getElementById('sp-country').value : '',
+        monthly_price_usd: Number(document.getElementById('sp-price').value || 0),
+        duration_days: Number(document.getElementById('sp-days').value || 30),
+        notes: document.getElementById('sp-notes').value,
+      };
+      const r = await fetch('/api/admin/sponsorships', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+        body: JSON.stringify(payload),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        errEl.textContent = d.error || 'Failed to assign sponsorship';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      loadDashboard();
+      loadTab();
+    }
+
+    async function setSpStatus(id, status) {
+      await fetch(`/api/admin/sponsorships/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+        body: JSON.stringify({ status }),
+      });
+      loadDashboard();
+      loadTab();
+    }
+
+    async function deleteSp(id) {
+      if (!confirm('Delete this sponsorship slot?')) return;
+      await fetch(`/api/admin/sponsorships/${id}`, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-Token': csrfToken },
+      });
+      loadDashboard();
+      loadTab();
+    }
+
+    function openCompanyModal(id) {
+      const c = (window._companiesCache || []).find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('edit-comp-id').value = c.id;
+      document.getElementById('edit-comp-title').textContent = `Edit: ${c.name}`;
+      document.getElementById('edit-comp-hq-en').value = c.hq_en || '';
+      document.getElementById('edit-comp-hq-ru').value = c.hq_ru || '';
+      document.getElementById('edit-comp-country').value = c.country_code || '';
+      document.getElementById('edit-comp-region').value = c.region || 'global';
+      document.getElementById('edit-comp-custom-label').value = c.custom_region_label || '';
+      document.getElementById('edit-company-modal').classList.remove('hidden');
+    }
+
+    function closeCompanyModal() {
+      document.getElementById('edit-company-modal').classList.add('hidden');
+    }
+
+    async function saveCompanyEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-comp-id').value;
+      const r = await fetch(`/api/admin/companies/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+        body: JSON.stringify({
+          hq_en: document.getElementById('edit-comp-hq-en').value,
+          hq_ru: document.getElementById('edit-comp-hq-ru').value,
+          country_code: document.getElementById('edit-comp-country').value,
+          region: document.getElementById('edit-comp-region').value,
+          custom_region_label: document.getElementById('edit-comp-custom-label').value,
+        }),
+      });
+      if (r.ok) {
+        closeCompanyModal();
+        loadTab();
+      } else {
+        alert('Failed to update company');
+      }
+    }
+
     async function syncJson() {
       const r = await fetch('/api/admin/sync-json', { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
       const d = await r.json();
       alert(d.ok ? `Synced ${d.exportedCount} published companies to src/data/agencies.json` : 'Sync failed');
+    }
+
+    async function syncAndDeploy() {
+      const r = await fetch('/api/admin/sync-deploy', { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+      const d = await r.json();
+      if (d.ok) {
+        alert(d.deployTriggered
+          ? `Synced ${d.exportedCount} companies and triggered live Vercel rebuild (takes ~1–2 min).`
+          : `Synced ${d.exportedCount} companies to agencies.json (VERCEL_TOKEN not set in this env).`);
+      } else {
+        alert('Sync & Deploy failed');
+      }
     }
 
     checkAuth();

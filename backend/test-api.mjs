@@ -284,6 +284,53 @@ try {
   assert.ok(resReadJson.result.contents[0].text.includes('+994704024102'));
   assert.ok(resReadJson.result.contents[0].text.includes('https://t.me/AzerbaijanIsmail'));
   console.log('[PASS] 10. MCP Streamable HTTP (/mcp), /.well-known/mcp.json, 3 tools & catalog-guide resource verified');
+
+  // 11. Sponsorship CRUD + #1 Spotlight conflict guard + Company quick-edit
+  const compEditRes = await fetch(`${baseUrl}/api/admin/companies/the-agency`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': loginBody.csrfToken },
+    body: JSON.stringify({ hq_en: 'London, United Kingdom', country_code: 'UK' }),
+  });
+  assert.equal(compEditRes.status, 200);
+
+  const spCreate1 = await fetch(`${baseUrl}/api/admin/sponsorships`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': loginBody.csrfToken },
+    body: JSON.stringify({
+      company_id: 'the-agency',
+      tier: 'spotlight',
+      scope_type: 'category_country',
+      category_id: 'sales',
+      country_code: 'UK',
+      monthly_price_usd: 99,
+      duration_days: 30,
+    }),
+  });
+  assert.equal(spCreate1.status, 201);
+  const sp1Data = await spCreate1.json();
+
+  // Second #1 spotlight in same exact scope must be rejected with 409
+  const spConflict = await fetch(`${baseUrl}/api/admin/sponsorships`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': loginBody.csrfToken },
+    body: JSON.stringify({
+      company_id: 'the-agency',
+      tier: 'spotlight',
+      scope_type: 'category_country',
+      category_id: 'sales',
+      country_code: 'UK',
+      monthly_price_usd: 99,
+    }),
+  });
+  assert.equal(spConflict.status, 409);
+
+  // Clean up test sponsorship
+  const spDel = await fetch(`${baseUrl}/api/admin/sponsorships/${sp1Data.id}`, {
+    method: 'DELETE',
+    headers: { Cookie: cookie, 'X-CSRF-Token': loginBody.csrfToken },
+  });
+  assert.equal(spDel.status, 200);
+  console.log('[PASS] 11. Sponsorship CRUD, #1 Spotlight conflict guard (409) & company quick-edit verified');
 } finally {
   server.close();
   try { getDb().close(); } catch {}

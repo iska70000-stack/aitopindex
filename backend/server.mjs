@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getDb, logAudit, exportPublishedAgenciesJson } from './db/database.mjs';
+import { getDb, logAudit, exportPublishedAgenciesJson, detectCountryCodeFromHq } from './db/database.mjs';
 import {
   normalizeDomain,
   slugifyId,
@@ -14,7 +14,7 @@ import {
   verifySessionToken,
   RateLimiter,
 } from './lib/security.mjs';
-import { enqueueAdminEmail, enqueueHermesEvent, dispatchHermesEvents, processEmailQueue, sendPendingReminders } from './lib/notifications.mjs';
+import { enqueueAdminEmail, enqueueHermesEvent, dispatchHermesEvents, processEmailQueue, sendPendingReminders, checkSponsorshipExpirations } from './lib/notifications.mjs';
 import { syncCatalogSafely } from './scripts/sync-catalog.mjs';
 import { handleMcpHttpRequest } from './lib/mcp.mjs';
 
@@ -653,11 +653,19 @@ export const server = http.createServer(async (req, res) => {
       }
 
       if (method === 'GET' && pathname === '/api/admin/dashboard') {
+        const nowIso = new Date().toISOString();
+        const spStats = db.prepare(`
+          SELECT COUNT(*) AS cnt, COALESCE(SUM(monthly_price_usd), 0) AS mrr
+          FROM sponsorships
+          WHERE status = 'active' AND datetime(expires_at) > datetime(?)
+        `).get(nowIso);
         const stats = {
           publishedCompanies: db.prepare("SELECT COUNT(*) AS c FROM companies WHERE publication_status = 'published'").get().c,
           draftCompanies: db.prepare("SELECT COUNT(*) AS c FROM companies WHERE publication_status = 'draft'").get().c,
           pendingSubmissions: db.prepare("SELECT COUNT(*) AS c FROM submissions WHERE status IN ('pending', 'under_review')").get().c,
           newLeads: db.prepare("SELECT COUNT(*) AS c FROM leads WHERE status IN ('new', 'qualified')").get().c,
+          activeSponsorships: spStats?.cnt || 0,
+          monthlyRevenueUsd: spStats?.mrr || 0,
           emailPending: db.prepare("SELECT COUNT(*) AS c FROM email_queue WHERE status = 'pending'").get().c,
           hermesPending: db.prepare("SELECT COUNT(*) AS c FROM hermes_events WHERE status = 'pending'").get().c,
         };
@@ -718,6 +726,200 @@ export const server = http.createServer(async (req, res) => {
           ? db.prepare('SELECT * FROM companies WHERE publication_status = ? ORDER BY name ASC').all(pubStatus)
           : db.prepare('SELECT * FROM companies ORDER BY publication_status DESC, name ASC').all();
         return sendJson(res, 200, { companies: rows });
+      }
+
+      const compMatch = pathname.match(/^\/api\/admin\/companies\/([^/]+)$/);
+      if (method === 'PATCH' && compMatch) {
+        const compId = decodeURIComponent(compMatch[1]);
+        const existing = db.prepare('SELECT * FROM companies WHERE id = ?').get(compId);
+        if (!existing) return sendJson(res, 404, { error: 'Company not found' });
+
+        const body = await readJsonBody(req);
+        const hqEn = body.hq_en !== undefined ? String(body.hq_en).trim() : existing.hq_en;
+        const hqRu = body.hq_ru !== undefined ? String(body.hq_ru).trim() : existing.hq_ru;
+        let countryCode = body.country_code !== undefined ? String(body.country_code).trim().toUpperCase() : existing.country_code;
+        if (!countryCode && hqEn) {
+          countryCode = detectCountryCodeFromHq(hqEn);
+        }
+        const region = body.region !== undefined && ['usa-eu', 'cis-mena', 'global'].includes(body.region) ? body.region : existing.region;
+        const customRegionLabel = body.custom_region_label !== undefined ? String(body.custom_region_label).trim() : existing.custom_region_label;
+        const pubStatus = body.publication_status !== undefined && ['published', 'draft', 'archived'].includes(body.publication_status)
+          ? body.publication_status
+          : existing.publication_status;
+        const categoriesJson = Array.isArray(body.categories)
+          ? JSON.stringify(body.categories.filter((c) => typeof c === 'string'))
+          : existing.categories_json;
+
+        db.prepare(`
+          UPDATE companies
+          SET hq_en = ?, hq_ru = ?, country_code = ?, region = ?, custom_region_label = ?,
+              categories_json = ?, publication_status = ?, updated_at = datetime('now')
+          WHERE id = ?
+        `).run(hqEn, hqRu, countryCode, region, customRegionLabel, categoriesJson, pubStatus, compId);
+
+        logAudit(db, {
+          actor: admin.username,
+          action: 'company.update',
+          entityType: 'company',
+          entityId: compId,
+          details: { hq_en: hqEn, country_code: countryCode, region, custom_region_label: customRegionLabel, publication_status: pubStatus },
+        });
+        return sendJson(res, 200, { ok: true, id: compId, country_code: countryCode });
+      }
+
+      // Sponsorships CRUD
+      if (method === 'GET' && pathname === '/api/admin/sponsorships') {
+        const rows = db.prepare(`
+          SELECT s.*, c.name AS company_name, c.normalized_domain AS company_domain, c.country_code AS company_country
+          FROM sponsorships s
+          JOIN companies c ON c.id = s.company_id
+          ORDER BY
+            CASE s.status WHEN 'active' THEN 1 WHEN 'paused' THEN 2 ELSE 3 END ASC,
+            CASE s.tier WHEN 'homepage' THEN 1 WHEN 'spotlight' THEN 2 ELSE 3 END ASC,
+            s.priority ASC,
+            s.id DESC
+        `).all();
+        return sendJson(res, 200, { sponsorships: rows });
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/sponsorships') {
+        const body = await readJsonBody(req);
+        const companyId = String(body.company_id || '').trim();
+        const tier = String(body.tier || '').trim();
+        const scopeType = String(body.scope_type || '').trim();
+        const categoryId = String(body.category_id || '').trim();
+        const countryCode = String(body.country_code || '').trim().toUpperCase();
+        const priority = Number.isFinite(Number(body.priority)) ? Number(body.priority) : 10;
+        const monthlyPrice = Number.isFinite(Number(body.monthly_price_usd)) ? Number(body.monthly_price_usd) : 0;
+        const durationDays = Math.max(1, Math.min(730, Number(body.duration_days || 30)));
+        const notes = String(body.notes || '').trim().slice(0, 400);
+
+        const validTiers = ['spotlight', 'top3', 'homepage'];
+        const validScopes = ['homepage', 'global', 'category', 'country', 'category_country'];
+        if (!companyId || !validTiers.includes(tier) || !validScopes.includes(scopeType)) {
+          return sendJson(res, 400, { error: 'Invalid company_id, tier, or scope_type' });
+        }
+        const comp = db.prepare('SELECT id, name FROM companies WHERE id = ?').get(companyId);
+        if (!comp) return sendJson(res, 404, { error: 'Company not found' });
+
+        if ((scopeType === 'category' || scopeType === 'category_country') && !categoryId) {
+          return sendJson(res, 400, { error: 'category_id is required for this scope' });
+        }
+        if ((scopeType === 'country' || scopeType === 'category_country') && !countryCode) {
+          return sendJson(res, 400, { error: 'country_code is required for this scope' });
+        }
+
+        const now = new Date();
+        const startsAt = body.starts_at ? new Date(body.starts_at).toISOString() : now.toISOString();
+        const expiresAt = body.expires_at
+          ? new Date(body.expires_at).toISOString()
+          : new Date(now.getTime() + durationDays * 86400 * 1000).toISOString();
+
+        // Guard: only one active #1 Spotlight per exact scope
+        if (tier === 'spotlight') {
+          const conflict = db.prepare(`
+            SELECT s.id, c.name AS company_name FROM sponsorships s
+            JOIN companies c ON c.id = s.company_id
+            WHERE s.status = 'active'
+              AND s.tier = 'spotlight'
+              AND s.scope_type = ?
+              AND s.category_id = ?
+              AND s.country_code = ?
+              AND datetime(s.expires_at) > datetime(?)
+          `).get(scopeType, categoryId, countryCode, now.toISOString());
+          if (conflict) {
+            return sendJson(res, 409, {
+              error: `#1 Spotlight for this scope is already held by ${conflict.company_name} (slot #${conflict.id}). Pause or delete it first.`,
+            });
+          }
+        }
+
+        const result = db.prepare(`
+          INSERT INTO sponsorships (
+            company_id, tier, scope_type, category_id, country_code,
+            priority, monthly_price_usd, starts_at, expires_at, status, notes
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)
+        `).run(companyId, tier, scopeType, categoryId, countryCode, priority, monthlyPrice, startsAt, expiresAt, notes);
+
+        logAudit(db, {
+          actor: admin.username,
+          action: 'sponsorship.create',
+          entityType: 'sponsorship',
+          entityId: result.lastInsertRowid,
+          details: { company_id: companyId, tier, scope_type: scopeType, category_id: categoryId, country_code: countryCode, monthly_price_usd: monthlyPrice, expires_at: expiresAt },
+        });
+        return sendJson(res, 201, { ok: true, id: Number(result.lastInsertRowid), expires_at: expiresAt });
+      }
+
+      const spMatch = pathname.match(/^\/api\/admin\/sponsorships\/(\d+)$/);
+      if (method === 'PATCH' && spMatch) {
+        const spId = Number(spMatch[1]);
+        const existing = db.prepare('SELECT * FROM sponsorships WHERE id = ?').get(spId);
+        if (!existing) return sendJson(res, 404, { error: 'Sponsorship not found' });
+
+        const body = await readJsonBody(req);
+        const newStatus = body.status && ['active', 'paused', 'expired'].includes(body.status) ? body.status : existing.status;
+        const newPriority = Number.isFinite(Number(body.priority)) ? Number(body.priority) : existing.priority;
+        const newPrice = Number.isFinite(Number(body.monthly_price_usd)) ? Number(body.monthly_price_usd) : existing.monthly_price_usd;
+        const newExpires = body.expires_at ? new Date(body.expires_at).toISOString() : existing.expires_at;
+        const newNotes = body.notes !== undefined ? String(body.notes).trim().slice(0, 400) : existing.notes;
+
+        db.prepare(`
+          UPDATE sponsorships
+          SET status = ?, priority = ?, monthly_price_usd = ?, expires_at = ?, notes = ?,
+              expiry_notified = CASE WHEN expires_at != ? THEN 0 ELSE expiry_notified END,
+              updated_at = datetime('now')
+          WHERE id = ?
+        `).run(newStatus, newPriority, newPrice, newExpires, newNotes, newExpires, spId);
+
+        logAudit(db, {
+          actor: admin.username,
+          action: 'sponsorship.update',
+          entityType: 'sponsorship',
+          entityId: spId,
+          details: { status: newStatus, priority: newPriority, expires_at: newExpires },
+        });
+        return sendJson(res, 200, { ok: true, id: spId, status: newStatus });
+      }
+
+      if (method === 'DELETE' && spMatch) {
+        const spId = Number(spMatch[1]);
+        const existing = db.prepare('SELECT * FROM sponsorships WHERE id = ?').get(spId);
+        if (!existing) return sendJson(res, 404, { error: 'Sponsorship not found' });
+
+        db.prepare('DELETE FROM sponsorships WHERE id = ?').run(spId);
+        logAudit(db, {
+          actor: admin.username,
+          action: 'sponsorship.delete',
+          entityType: 'sponsorship',
+          entityId: spId,
+          details: { company_id: existing.company_id, tier: existing.tier, scope_type: existing.scope_type },
+        });
+        return sendJson(res, 200, { ok: true });
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/sync-deploy') {
+        const exported = exportPublishedAgenciesJson(db);
+        const targetPath = path.join(PROJECT_ROOT, 'src/data/agencies.json');
+        fs.writeFileSync(targetPath, JSON.stringify(exported, null, 2), 'utf8');
+        logAudit(db, {
+          actor: admin.username,
+          action: 'catalog.sync_deploy',
+          entityType: 'system',
+          entityId: 'agencies.json',
+          details: { exportedCount: exported.length },
+        });
+        const willDeploy = Boolean(process.env.VERCEL_TOKEN);
+        if (willDeploy) {
+          setImmediate(() => {
+            try {
+              syncCatalogSafely({ force: true, actor: admin.username, verifyBuild: true, deploy: true });
+            } catch (err) {
+              console.error('[Admin Sync-Deploy Error]', err.message);
+            }
+          });
+        }
+        return sendJson(res, 200, { ok: true, exportedCount: exported.length, deployTriggered: willDeploy });
       }
 
       if (method === 'POST' && pathname === '/api/admin/sync-json') {
@@ -852,12 +1054,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       processEmailQueue(db).catch((err) => console.error('[Email Retry Loop Error]', err));
     }, 60 * 1000).unref();
 
-    // Check every hour for unreviewed pending submissions > 24h (sends at most once per 24h)
+    // Check every hour for unreviewed pending submissions > 24h & expiring sponsorships
     setTimeout(() => {
       sendPendingReminders(db).catch((err) => console.error('[Pending Reminder Error]', err));
+      checkSponsorshipExpirations(db).catch((err) => console.error('[Sponsorship Expiry Error]', err));
     }, 15 * 1000).unref();
     setInterval(() => {
       sendPendingReminders(db).catch((err) => console.error('[Pending Reminder Error]', err));
+      checkSponsorshipExpirations(db).catch((err) => console.error('[Sponsorship Expiry Error]', err));
     }, 60 * 60 * 1000).unref();
   });
 }

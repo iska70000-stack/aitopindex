@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS companies (
   region TEXT NOT NULL DEFAULT 'global',          -- 'usa-eu' | 'cis-mena' | 'global'
   hq_en TEXT NOT NULL DEFAULT '',
   hq_ru TEXT NOT NULL DEFAULT '',
+  country_code TEXT NOT NULL DEFAULT '',          -- ISO/canonical code e.g. 'US','UK','SE','RU' (empty = unconfirmed)
+  custom_region_label TEXT NOT NULL DEFAULT '',   -- Optional override for region badge (e.g. 'Small & Medium Businesses (Sweden)')
   categories_json TEXT NOT NULL DEFAULT '[]',     -- JSON array of CategoryId
   tech_stack_json TEXT NOT NULL DEFAULT '[]',     -- JSON array of tech tags
   description_en TEXT NOT NULL DEFAULT '',
@@ -156,3 +158,26 @@ CREATE TABLE IF NOT EXISTS admin_users (
   role TEXT NOT NULL DEFAULT 'admin',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Paid Sponsorship Slots (#1 Spotlight, Featured Top 3, Homepage Spotlight)
+CREATE TABLE IF NOT EXISTS sponsorships (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  company_id TEXT NOT NULL,
+  tier TEXT NOT NULL,                             -- 'spotlight' | 'top3' | 'homepage'
+  scope_type TEXT NOT NULL,                       -- 'homepage' | 'global' | 'category' | 'country' | 'category_country'
+  category_id TEXT NOT NULL DEFAULT '',           -- CategoryId or ''
+  country_code TEXT NOT NULL DEFAULT '',          -- 'US','SE','UK',... or ''
+  priority INTEGER NOT NULL DEFAULT 10,           -- lower = higher position inside top3 / homepage
+  monthly_price_usd INTEGER NOT NULL DEFAULT 0,
+  starts_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active',          -- 'active' | 'paused' | 'expired'
+  notes TEXT NOT NULL DEFAULT '',
+  expiry_notified INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_sponsorships_company ON sponsorships(company_id);
+CREATE INDEX IF NOT EXISTS idx_sponsorships_active ON sponsorships(status, scope_type, category_id, country_code);

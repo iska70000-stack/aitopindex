@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
-import { agencies, categories, SITE, YEAR } from '../lib/data';
-import { agenciesFor } from '../lib/data';
+import { agencies, agenciesFor, categories, getCountryPages, getMatrixPages, SITE, YEAR } from '../lib/data';
 
 export const GET: APIRoute = async () => {
+  const indexedCountries = getCountryPages().filter((x) => x.indexable);
+  const indexedMatrix = getMatrixPages().filter((x) => x.indexable);
   const content = `# AITopIndex — Global Directory of AI Companies and Platforms
 > Updated: ${YEAR} | Directory listings: ${agencies.length}
 
@@ -27,6 +28,16 @@ ${agenciesFor(c.id)
   .join('\n')}`
   )
   .join('\n\n')}
+
+## Country AI Directories (Indexed)
+${indexedCountries
+  .map((c) => `- **${c.country.name.en}** (${c.count} verified companies): ${SITE}/country/${c.country.slug}/ | RU: ${SITE}/ru/country/${c.country.slug}/`)
+  .join('\n')}
+
+## Skill × Country Matrix Pages (Indexed)
+${indexedMatrix
+  .map((m) => `- **${m.category.short.en} in ${m.country.name.en}** (${m.count}): ${SITE}/${m.category.slug.en}/${m.country.slug}/`)
+  .join('\n')}
 
 ## Live MCP Server (Model Context Protocol)
 - **Streamable HTTP Endpoint**: ${SITE}/mcp (public, CORS \`*\`, no auth required for read tools)

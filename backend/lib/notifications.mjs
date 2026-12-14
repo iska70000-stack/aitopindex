@@ -356,3 +356,68 @@ export async function sendPendingReminders(db, { force = false } = {}) {
 
   return { reminded: overdue.length, pendingCount: overdue.length };
 }
+
+/**
+ * Auto-expire elapsed sponsorships and notify admin in Telegram 3 days before a paid slot expires.
+ */
+export async function checkSponsorshipExpirations(db) {
+  const nowIso = new Date().toISOString();
+  const expired = db.prepare(`
+    UPDATE sponsorships
+    SET status = 'expired', updated_at = datetime('now')
+    WHERE status = 'active' AND datetime(expires_at) <= datetime(?)
+  `).run(nowIso);
+
+  const expiringSoon = db.prepare(`
+    SELECT s.*, c.name AS company_name
+    FROM sponsorships s
+    JOIN companies c ON c.id = s.company_id
+    WHERE s.status = 'active'
+      AND s.expiry_notified = 0
+      AND datetime(s.expires_at) > datetime(?)
+      AND datetime(s.expires_at) <= datetime(?, '+3 days')
+  `).all(nowIso, nowIso);
+
+  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
+  const tgChatId = process.env.TELEGRAM_CHAT_ID || process.env.TELEGRAM_HOME_CHANNEL;
+  const adminUrl = process.env.ADMIN_PANEL_URL || 'https://www.aitopindex.com/admin';
+
+  let notified = 0;
+  if (expiringSoon.length > 0 && tgToken && tgChatId) {
+    const lines = [
+      SITE_TAG,
+      `💳 Скоро истекает платное размещение (${expiringSoon.length}):`,
+      '',
+      ...expiringSoon.map((s) => {
+        const scope = [s.scope_type, s.category_id, s.country_code].filter(Boolean).join(' / ');
+        return `• ${s.company_name} — ${s.tier} (${scope}), до ${String(s.expires_at).slice(0, 10)} ($${s.monthly_price_usd}/мес)`;
+      }),
+      '',
+      `Продлить в админке: ${adminUrl}`,
+    ];
+    try {
+      const resp = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: tgChatId,
+          text: lines.join('\n'),
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.ok) {
+        const mark = db.prepare('UPDATE sponsorships SET expiry_notified = 1 WHERE id = ?');
+        for (const s of expiringSoon) {
+          mark.run(s.id);
+          notified++;
+        }
+      }
+    } catch (err) {
+      console.error('[Sponsorship Expiry Notify Error]', err.message);
+    }
+  }
+
+  return { expiredCount: expired.changes || 0, notified };
+}

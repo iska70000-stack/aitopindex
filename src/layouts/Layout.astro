@@ -12,6 +12,7 @@ interface Props {
   canonicalPath?: string;
   alternatePaths?: { en: string; ru: string };
   jsonLd?: object | object[];
+  noindex?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   canonicalPath = langPath(lang, '/'),
   alternatePaths = { en: '/', ru: '/ru/' },
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = `${SITE}${canonicalPath.startsWith('/') ? canonicalPath : '/' + canonicalPath}`;
@@ -79,7 +81,10 @@ const baseJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <meta name="google-site-verification" content="j7G38rAuKObNQSYLNsrgxJemhFGBfQzM5_gPDgTjtm4" />
     <meta name="google-site-verification" content="google4f7a9854ab9c1862" />
 

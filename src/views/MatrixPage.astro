@@ -1,0 +1,304 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AgencyCard from '../components/AgencyCard.astro';
+import SponsoredShowcase from '../components/SponsoredShowcase.astro';
+import RoiCalculator from '../components/RoiCalculator.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import {
+  agenciesForMatrix,
+  categories,
+  countries,
+  getScopedPlacements,
+  categoryPath,
+  countryPath,
+  matrixPath,
+  langPath,
+  latestVerified,
+  formatMonthYear,
+  plural,
+  MIN_INDEX_COUNT,
+  SITE,
+  YEAR,
+  type Category,
+  type CountryConfig,
+  type Lang,
+} from '../lib/data';
+import { getFlagSvg } from '../lib/flags';
+
+interface Props {
+  lang: Lang;
+  cat: Category;
+  country: CountryConfig;
+}
+
+const { lang, cat, country } = Astro.props;
+
+const matrixAgencies = agenciesForMatrix(cat.id, country.code, lang);
+const { spotlight, top3, regular } = getScopedPlacements(matrixAgencies, {
+  scopeType: 'category_country',
+  categoryId: cat.id,
+  countryCode: country.code,
+});
+const hasSponsor = Boolean(spotlight || top3.length > 0);
+const isIndexable = matrixAgencies.length >= MIN_INDEX_COUNT || hasSponsor;
+
+const verifiedStamp = formatMonthYear(latestVerified(), lang);
+const flagSvg = getFlagSvg(country.code);
+
+// Sibling indexed countries for the same category
+const siblingCountries = countries
+  .filter((c) => c.code !== country.code)
+  .map((c) => {
+    const items = agenciesForMatrix(cat.id, c.code, lang);
+    const sc = getScopedPlacements(items, { scopeType: 'category_country', categoryId: cat.id, countryCode: c.code });
+    return { country: c, count: items.length, indexable: items.length >= MIN_INDEX_COUNT || Boolean(sc.spotlight || sc.top3.length) };
+  })
+  .filter((x) => x.indexable)
+  .sort((a, b) => b.count - a.count);
+
+// Sibling indexed categories for the same country
+const siblingCategories = categories
+  .filter((c) => c.id !== cat.id)
+  .map((c) => {
+    const items = agenciesForMatrix(c.id, country.code, lang);
+    const sc = getScopedPlacements(items, { scopeType: 'category_country', categoryId: c.id, countryCode: country.code });
+    return { cat: c, count: items.length, indexable: items.length >= MIN_INDEX_COUNT || Boolean(sc.spotlight || sc.top3.length) };
+  })
+  .filter((x) => x.indexable)
+  .sort((a, b) => b.count - a.count);
+
+const canonicalPath = matrixPath(lang, cat.id, country.slug);
+const alternatePaths = {
+  en: matrixPath('en', cat.id, country.slug),
+  ru: matrixPath('ru', cat.id, country.slug),
+};
+
+const countLabel = plural(
+  lang,
+  matrixAgencies.length,
+  ['Verified Company', 'Verified Companies'],
+  ['проверенная компания', 'проверенные компании', 'проверенных компаний']
+);
+
+const title = lang === 'ru'
+  ? `${cat.title.ru} в ${country.name.ru} (${YEAR}) | Top Index`
+  : `Top ${cat.short.en} Agencies in ${country.name.en} (${YEAR}) | Top Index`;
+
+const description = lang === 'ru'
+  ? `${matrixAgencies.length} проверенных компаний по направлению «${cat.title.ru}» в ${country.name.ru}. Сравните технологический стек, специализацию и бюджет внедрения.`
+  : `Compare ${matrixAgencies.length} verified ${cat.title.en} companies and platforms in ${country.name.en}. Verified domains, tech stacks, and indicative budgets.`;
+
+const orderedForSchema = [...(spotlight ? [spotlight] : []), ...top3, ...regular];
+
+const collectionPageJsonLd = {
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${SITE}${canonicalPath}`,
+  about: [
+    { '@type': 'Thing', name: cat.title[lang] },
+    { '@type': 'Country', name: country.name[lang] },
+  ],
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'ru' ? 'Главная' : 'Home', item: `${SITE}${langPath(lang, '/')}` },
+    { '@type': 'ListItem', position: 2, name: cat.short[lang], item: `${SITE}${categoryPath(lang, cat.id)}` },
+    { '@type': 'ListItem', position: 3, name: country.name[lang], item: `${SITE}${canonicalPath}` },
+  ],
+};
+
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  name: lang === 'ru' ? `${cat.short.ru} — ${country.name.ru}` : `${cat.short.en} in ${country.name.en}`,
+  numberOfItems: orderedForSchema.length,
+  itemListElement: orderedForSchema.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': a.type === 'platform' ? 'SoftwareApplication' : 'ProfessionalService',
+      name: a.name,
+      url: a.website,
+      sameAs: [a.website],
+      priceRange: a.minProjectBudget[lang],
+      areaServed: country.name.en,
+      knowsAbout: a.techStack,
+      description: a.description[lang],
+    },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  noindex={!isIndexable}
+  jsonLd={[collectionPageJsonLd, breadcrumbJsonLd, itemListJsonLd]}
+>
+  <div class="wrap pt-6 pb-14">
+    <!-- 3-Level Breadcrumbs -->
+    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#59617e] mb-5">
+      <a href={langPath(lang, '/')} class="hover:text-[#6336ed] transition">
+        {lang === 'ru' ? 'Главная' : 'Home'}
+      </a>
+      <span>/</span>
+      <a href={categoryPath(lang, cat.id)} class="hover:text-[#6336ed] transition">
+        {cat.short[lang]}
+      </a>
+      <span>/</span>
+      <a href={countryPath(lang, country.slug)} class="text-[#17172c] font-bold hover:text-[#6336ed] transition">
+        {country.name[lang]}
+      </a>
+    </nav>
+
+    <!-- Matrix Hero -->
+    <section class="pb-8 border-b border-[#e9ebf4]">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#ded6ff] bg-[#f0edff] px-3.5 py-1 text-xs font-semibold text-[#6336ed] mb-4">
+        <span class="inline-flex shrink-0" set:html={flagSvg} />
+        <span>{matrixAgencies.length} {countLabel}</span>
+        <span class="text-[#cbd1e2]">•</span>
+        <span class="text-[#59617e]">{lang === 'ru' ? 'Актуально на' : 'Updated'} {verifiedStamp}</span>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0edff] text-[#6336ed]">
+          <CategoryIcon category={cat.id} class="h-8 w-8" />
+        </div>
+        <div class="max-w-3xl">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#17172c]">
+            {lang === 'ru'
+              ? `${cat.title.ru} — ${country.name.ru}`
+              : `${cat.title.en} in ${country.name.en}`}
+          </h1>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#59617e]">
+            {cat.intro[lang]}
+          </p>
+        </div>
+      </div>
+
+      <!-- Cross-navigation pills -->
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-xs">
+        <a
+          href={categoryPath(lang, cat.id)}
+          class="rounded-full border border-[#e2e5f2] bg-white px-3 py-1 font-semibold text-[#59617e] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+        >
+          ← {lang === 'ru' ? `Все страны: ${cat.short.ru}` : `All countries: ${cat.short.en}`}
+        </a>
+        <a
+          href={countryPath(lang, country.slug)}
+          class="rounded-full border border-[#e2e5f2] bg-white px-3 py-1 font-semibold text-[#59617e] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+        >
+          {lang === 'ru' ? `Все направления в ${country.name.ru}` : `All AI verticals in ${country.name.en}`} →
+        </a>
+      </div>
+    </section>
+
+    <!-- Sponsored Showcase (#1 Spotlight + Featured Top 3) -->
+    <div class="pt-7">
+      <SponsoredShowcase
+        lang={lang}
+        mode="scoped"
+        spotlight={spotlight}
+        top3={top3}
+        scopeLabel={`${cat.short[lang]} · ${country.name[lang]}`}
+      />
+    </div>
+
+    <!-- Organic Listings -->
+    <section class="py-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-[#17172c]">
+          {hasSponsor
+            ? (lang === 'ru' ? 'Все проверенные компании' : 'All Verified Organizations')
+            : (lang === 'ru' ? 'Проверенные компании и платформы' : 'Verified Companies & Platforms')}
+        </h2>
+        <span class="text-xs text-[#59617e]">
+          {regular.length} {plural(lang, regular.length, ['listing', 'listings'], ['компания', 'компании', 'компаний'])} · {lang === 'ru' ? 'По алфавиту' : 'Alphabetical'}
+        </span>
+      </div>
+
+      {regular.length > 0 && (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {regular.map((agency) => (
+            <AgencyCard agency={agency} lang={lang} />
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- Sponsorship CTA for this exact Skill × Country cell -->
+    <section class="mt-10 rounded-2xl border border-[#e5e7f3] bg-[#f8f9fe] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="text-sm font-bold text-[#17172c]">
+          {lang === 'ru'
+            ? `Хотите закрепиться на #1 месте в «${cat.short.ru} — ${country.name.ru}»?`
+            : `Want #1 Spotlight in ${cat.short.en} — ${country.name.en}?`}
+        </div>
+        <p class="mt-1 text-xs text-[#59617e]">
+          {lang === 'ru'
+            ? 'Доступны слоты #1 Spotlight ($99/мес) и Featured Top 3 ($49/мес) с прямым переходом на ваш сайт.'
+            : 'Reserve exclusive #1 Spotlight ($99/mo) or Featured Top 3 ($49/mo) placement with direct website CTA.'}
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick={`window.openContactUsModal && window.openContactUsModal('Slot Sponsorship: ${cat.short.en} in ${country.name.en}')`}
+        class="btn-primary px-4 py-2 text-xs font-bold shrink-0"
+      >
+        {lang === 'ru' ? '★ Забронировать слот' : '★ Reserve This Slot'}
+      </button>
+    </section>
+
+    <!-- Category ROI Calculator -->
+    <RoiCalculator lang={lang} initialCategoryId={cat.id} />
+
+    <!-- Sibling Matrix Links -->
+    {(siblingCountries.length > 0 || siblingCategories.length > 0) && (
+      <section class="mt-10 pt-8 border-t border-[#e9ebf4] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {siblingCountries.length > 0 && (
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#59617e] mb-3">
+              {lang === 'ru' ? `${cat.short.ru} в других странах` : `${cat.short.en} in Other Countries`}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {siblingCountries.map(({ country: c, count }) => (
+                <a
+                  href={matrixPath(lang, cat.id, c.slug)}
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7f3] bg-white px-3 py-1.5 text-xs font-medium text-[#17172c] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+                >
+                  <span class="inline-flex shrink-0" set:html={getFlagSvg(c.code)} />
+                  <span>{c.name[lang]}</span>
+                  <span class="text-[11px] text-[#7e86a4]">({count})</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {siblingCategories.length > 0 && (
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#59617e] mb-3">
+              {lang === 'ru' ? `Другие направления ИИ в ${country.name.ru}` : `Other AI Verticals in ${country.name.en}`}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {siblingCategories.map(({ cat: c, count }) => (
+                <a
+                  href={matrixPath(lang, c.id, country.slug)}
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7f3] bg-white px-3 py-1.5 text-xs font-medium text-[#17172c] hover:border-[#6336ed] hover:text-[#6336ed] transition"
+                >
+                  <span>{c.short[lang]}</span>
+                  <span class="text-[11px] text-[#7e86a4]">({count})</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    )}
+  </div>
+</Layout>

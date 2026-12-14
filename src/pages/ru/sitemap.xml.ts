@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { agencies, categories, SITE } from '../../lib/data';
+import { agencies, categories, getCountryPages, getMatrixPages, SITE } from '../../lib/data';
 
 export const GET: APIRoute = async () => {
   const today = new Date().toISOString().slice(0, 10);
@@ -54,6 +54,18 @@ export const GET: APIRoute = async () => {
       changefreq: 'weekly',
       lastmod: today,
     });
+  }
+
+  for (const { country } of getCountryPages().filter((x) => x.indexable)) {
+    const enUrl = `${SITE}/country/${country.slug}/`;
+    const ruUrl = `${SITE}/ru/country/${country.slug}/`;
+    entries.push({ loc: ruUrl, en: enUrl, ru: ruUrl, priority: '0.85', changefreq: 'weekly', lastmod: today });
+  }
+
+  for (const { category, country } of getMatrixPages().filter((x) => x.indexable)) {
+    const enUrl = `${SITE}/${category.slug.en}/${country.slug}/`;
+    const ruUrl = `${SITE}/ru/${category.slug.ru}/${country.slug}/`;
+    entries.push({ loc: ruUrl, en: enUrl, ru: ruUrl, priority: '0.8', changefreq: 'weekly', lastmod: today });
   }
 
   for (const a of agencies) {

@@ -2,7 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import {
   categoryById,
+  countryByCode,
+  countryPath,
   formatDate,
+  getAgencyCountryCode,
+  hasAnyActiveSponsorship,
   langPath,
   type Agency,
   type Lang,
@@ -31,6 +35,9 @@ const canonicalPath = langPath(lang, `/agency/${agency.id}/`);
 
 const primaryCategory = agency.categories[0] || 'sales';
 const catMetrics = CATEGORY_METRICS[primaryCategory] || CATEGORY_METRICS.sales;
+const activeSponsor = hasAnyActiveSponsorship(agency);
+const agencyCountryCode = getAgencyCountryCode(agency);
+const agencyCountry = agencyCountryCode ? countryByCode(agencyCountryCode) : undefined;
 
 // Clean Agency JSON-LD matching 100% visible page data
 const agencyJsonLd = {
@@ -90,6 +97,13 @@ const agencyJsonLd = {
             <span class="rounded-full border border-[#a7e8c6] bg-[#e6f7ef] px-3 py-1 font-mono text-xs text-[#009e54] font-bold">
               ✓ {lang === 'ru' ? 'Верифицировано' : 'Verified'}
             </span>
+            {activeSponsor && (
+              <span class="rounded-full bg-[#6336ed] px-3 py-1 font-mono text-xs text-white font-bold shadow-xs">
+                ★ {activeSponsor.tier === 'spotlight'
+                  ? (lang === 'ru' ? '#1 Выбор редакции' : '#1 Spotlight')
+                  : (lang === 'ru' ? 'Рекомендуемый партнёр' : 'Featured Partner')}
+              </span>
+            )}
             <span class="rounded-full border border-[#ded6ff] bg-[#f0edff] px-3 py-1 font-mono text-xs text-[#6336ed] font-semibold">
               {agency.entityType === 'platform'
                 ? lang === 'ru' ? 'ИИ-Платформа / Вендор' : 'Enterprise AI Platform'
@@ -103,19 +117,32 @@ const agencyJsonLd = {
             </span>
             <span class="text-[#cbd1e2]">•</span>
             <span class="text-[#17172c] font-semibold text-xs">
-              {agency.id === 'eteya-consulting-ab'
-                ? 'Small & Medium Businesses (Sweden)'
-                : agency.region === 'global' ? (lang === 'ru' ? 'Международная' : 'Global') : agency.region === 'cis-mena' ? (lang === 'ru' ? 'СНГ / Россия / ОАЭ' : 'CIS / Russia / MENA') : (lang === 'ru' ? 'США и Европа' : 'USA & Europe')}
+              {agency.customRegionLabel
+                ? agency.customRegionLabel
+                : agency.id === 'eteya-consulting-ab'
+                  ? 'Small & Medium Businesses (Sweden)'
+                  : agency.region === 'global' ? (lang === 'ru' ? 'Международная' : 'Global') : agency.region === 'cis-mena' ? (lang === 'ru' ? 'СНГ / Россия / ОАЭ' : 'CIS / Russia / MENA') : (lang === 'ru' ? 'США и Европа' : 'USA & Europe')}
             </span>
+            {agencyCountry && (
+              <>
+                <span class="text-[#cbd1e2]">•</span>
+                <a
+                  href={countryPath(lang, agencyCountry.slug)}
+                  class="text-xs font-semibold text-[#6336ed] hover:underline"
+                >
+                  {lang === 'ru' ? `Все компании: ${agencyCountry.name.ru} →` : `All in ${agencyCountry.name.en} →`}
+                </a>
+              </>
+            )}
           </p>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
           <button
             type="button"
             data-profile-name={agency.name}
             onclick="window.openContactUsModal?.(this.dataset.profileName)"
-            class="cta secondary text-xs py-2.5 px-3.5"
+            class="cta secondary text-xs py-2.5 px-3.5 justify-center"
           >
             <span>{lang === 'ru' ? 'Запросить правку профиля' : 'Request a Profile Update'}</span>
           </button>
@@ -124,7 +151,7 @@ const agencyJsonLd = {
             href={agency.website}
             target="_blank"
             rel="noopener noreferrer"
-            class="cta text-xs sm:text-sm py-2.5 px-4"
+            class="cta text-xs sm:text-sm py-2.5 px-4 justify-center"
           >
             <span>{lang === 'ru' ? 'Перейти на сайт ↗' : 'Visit Official Website ↗'}</span>
           </a>
@@ -177,20 +204,22 @@ const agencyJsonLd = {
         </div>
       </div>
 
-      <!-- Deployed Agents -->
-      <div class="mt-8">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-[#59617e] mb-3">
-          {lang === 'ru' ? 'Внедряемые типы ИИ-агентов:' : 'Deployed AI Agent Types:'}
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {agency.deployedAgents[lang].map((item) => (
-            <div class="rounded-xl border border-[#ded6ff] bg-[#f0edff] p-3 text-xs text-[#6336ed] flex items-center gap-2 font-medium">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#6336ed]"></span>
-              <span>{item}</span>
-            </div>
-          ))}
+      <!-- Deployed Agents (hidden when empty) -->
+      {agency.deployedAgents[lang] && agency.deployedAgents[lang].length > 0 && (
+        <div class="mt-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#59617e] mb-3">
+            {lang === 'ru' ? 'Внедряемые типы ИИ-агентов:' : 'Deployed AI Agent Types:'}
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {agency.deployedAgents[lang].map((item) => (
+              <div class="rounded-xl border border-[#ded6ff] bg-[#f0edff] p-3 text-xs text-[#6336ed] flex items-center gap-2 font-medium">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#6336ed]"></span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <!-- Tech Stack -->
       <div class="mt-8">

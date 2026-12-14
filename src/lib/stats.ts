@@ -1,49 +1,29 @@
-import { agencies, type Agency, type Lang } from '../lib/data';
+import { agencies, getAgencyCountryCode, type Agency, type Lang } from '../lib/data';
 import { categories } from '../data/categories';
+import { countryByCode } from '../data/countries';
 
 export interface CountryMeta {
   code: string;
+  slug: string;
   flag: string;
   name: Record<Lang, string>;
 }
 
-/** Extracts standardized country info from an agency's HQ string */
+/** Extracts standardized country info from an agency's structured countryCode or HQ string */
 export function extractCountry(agency: Agency): CountryMeta {
-  const hq = (agency.hq?.en || '').toLowerCase();
-
-  if (hq.includes('usa') || hq.includes('united states') || hq.includes('san francisco') || hq.includes('new york')) {
-    return { code: 'US', flag: '🇺🇸', name: { en: 'United States', ru: 'США' } };
+  const code = getAgencyCountryCode(agency);
+  const cfg = code ? countryByCode(code) : undefined;
+  if (cfg) {
+    return {
+      code: cfg.code,
+      slug: cfg.slug,
+      flag: cfg.flag,
+      name: cfg.name,
+    };
   }
-  if (hq.includes('uk') || hq.includes('london') || hq.includes('cambridge')) {
-    return { code: 'UK', flag: '🇬🇧', name: { en: 'United Kingdom', ru: 'Великобритания' } };
-  }
-  if (hq.includes('russia') || hq.includes('moscow') || hq.includes('petersburg') || hq.includes('yekaterinburg') || hq.includes('chelyabinsk') || hq.includes('izhevsk')) {
-    return { code: 'RU', flag: '🇷🇺', name: { en: 'Russia', ru: 'Россия' } };
-  }
-  if (hq.includes('canada') || hq.includes('toronto')) {
-    return { code: 'CA', flag: '🇨🇦', name: { en: 'Canada', ru: 'Канада' } };
-  }
-  if (hq.includes('germany') || hq.includes('berlin')) {
-    return { code: 'DE', flag: '🇩🇪', name: { en: 'Germany', ru: 'Германия' } };
-  }
-  if (hq.includes('poland') || hq.includes('wrocław')) {
-    return { code: 'PL', flag: '🇵🇱', name: { en: 'Poland', ru: 'Польша' } };
-  }
-  if (hq.includes('cyprus') || hq.includes('nicosia')) {
-    return { code: 'CY', flag: '🇨🇾', name: { en: 'Cyprus', ru: 'Кипр' } };
-  }
-  if (hq.includes('israel') || hq.includes('tel aviv')) {
-    return { code: 'IL', flag: '🇮🇱', name: { en: 'Israel', ru: 'Израиль' } };
-  }
-  if (hq.includes('australia') || hq.includes('sydney')) {
-    return { code: 'AU', flag: '🇦🇺', name: { en: 'Australia', ru: 'Австралия' } };
-  }
-  if (hq.includes('india') || hq.includes('bengaluru') || hq.includes('bangalore')) {
-    return { code: 'IN', flag: '🇮🇳', name: { en: 'India', ru: 'Индия' } };
-  }
-
   return {
     code: 'GLOBAL',
+    slug: '',
     flag: '🌐',
     name: { en: 'International', ru: 'Международная' },
   };
@@ -60,6 +40,7 @@ export interface PlatformStats {
   countriesCount: number;
   countryBreakdown: Array<{
     code: string;
+    slug: string;
     flag: string;
     name: Record<Lang, string>;
     count: number;
@@ -89,7 +70,7 @@ export function getPlatformStats(): PlatformStats {
     }
   }
 
-  const countryMap = new Map<string, { code: string; flag: string; name: Record<Lang, string>; count: number }>();
+  const countryMap = new Map<string, { code: string; slug: string; flag: string; name: Record<Lang, string>; count: number }>();
 
   let integratorsCount = 0;
   let platformsCount = 0;

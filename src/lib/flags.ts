@@ -27,6 +27,26 @@ export const FLAG_SVGS: Record<string, string> = {
 
   IN: `<svg ${BASE_ATTR}><rect width="24" height="5.34" y="0" fill="#ff9933"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#138808"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width="0.7"/><circle cx="12" cy="8" r="0.45" fill="#000080"/></svg>`,
 
+  SE: `<svg ${BASE_ATTR}><rect width="24" height="16" fill="#006aa7"/><rect x="7" y="0" width="3.2" height="16" fill="#fecc02"/><rect x="0" y="6.4" width="24" height="3.2" fill="#fecc02"/></svg>`,
+
+  AE: `<svg ${BASE_ATTR}><rect width="24" height="5.34" y="0" fill="#00732f"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#111111"/><rect width="6" height="16" x="0" fill="#ff0000"/></svg>`,
+
+  IE: `<svg ${BASE_ATTR}><rect width="8" height="16" x="0" fill="#169b62"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ff883e"/></svg>`,
+
+  AT: `<svg ${BASE_ATTR}><rect width="24" height="5.34" y="0" fill="#ed2939"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#ed2939"/></svg>`,
+
+  AR: `<svg ${BASE_ATTR}><rect width="24" height="5.34" y="0" fill="#74acdf"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#74acdf"/><circle cx="12" cy="8" r="1.6" fill="#f6b40e"/></svg>`,
+
+  BR: `<svg ${BASE_ATTR}><rect width="24" height="16" fill="#009b3a"/><polygon points="12,2 21,8 12,14 3,8" fill="#fedf00"/><circle cx="12" cy="8" r="3" fill="#002776"/></svg>`,
+
+  FR: `<svg ${BASE_ATTR}><rect width="8" height="16" x="0" fill="#002395"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ed2939"/></svg>`,
+
+  NL: `<svg ${BASE_ATTR}><rect width="24" height="5.34" y="0" fill="#ae1c28"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#21468b"/></svg>`,
+
+  ES: `<svg ${BASE_ATTR}><rect width="24" height="4" y="0" fill="#aa151b"/><rect width="24" height="8" y="4" fill="#f1bf00"/><rect width="24" height="4" y="12" fill="#aa151b"/></svg>`,
+
+  SG: `<svg ${BASE_ATTR}><rect width="24" height="8" y="0" fill="#ef3340"/><rect width="24" height="8" y="8" fill="#ffffff"/><circle cx="6" cy="4" r="2.2" fill="#ffffff"/><circle cx="7" cy="4" r="2" fill="#ef3340"/></svg>`,
+
   GLOBAL: `<svg class="inline-block w-[16px] h-[16px] text-[#6336ed] shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg>`,
 };
 
