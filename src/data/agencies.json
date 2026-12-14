@@ -908,6 +908,52 @@
     "status": "verified"
   },
   {
+    "id": "daily-needs-association",
+    "name": "Daily Needs Association",
+    "website": "https://dailyneedsassociation.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Claude API",
+      "Gemini API",
+      "Shopify API",
+      "Meta Ads API",
+      "Stripe API",
+      "Slack"
+    ],
+    "description": {
+      "en": "DNA builds AI that knows your products, customers and decisions, connects to the tools you already use, and keeps you in control.",
+      "ru": "DNA builds AI that knows your products, customers and decisions, connects to the tools you already use, and keeps you in control."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "directum",
     "name": "Directum",
     "website": "https://www.directum.ru",
