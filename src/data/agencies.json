@@ -2190,6 +2190,50 @@
     "status": "verified"
   },
   {
+    "id": "leaduno",
+    "name": "LeadUno",
+    "website": "https://leaduno.tech",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "amoCRM",
+      "ChatApp",
+      "Gemini API",
+      "Telegram Bot API"
+    ],
+    "description": {
+      "en": "Внедряем amoCRM и настраиваем ИИ-проверку переписок отдела продаж. Подключаем чаты через ChatApp, согласуем критерии с руководителем и автоматизируем постановку задач. LeadUno показывает, на какой вопрос клиента менеджер не ответил, и приводит цитату для проверки.",
+      "ru": "Внедряем amoCRM и настраиваем ИИ-проверку переписок отдела продаж. Подключаем чаты через ChatApp, согласуем критерии с руководителем и автоматизируем постановку задач. LeadUno показывает, на какой вопрос клиента менеджер не ответил, и приводит цитату для проверки."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "leewayhertz",
     "name": "LeewayHertz",
     "website": "https://www.leewayhertz.com",
