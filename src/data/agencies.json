@@ -1211,7 +1211,7 @@
     "website": "https://eteya.ai",
     "type": "agency",
     "entityType": "integrator",
-    "region": "global",
+    "region": "usa-eu",
     "categories": [
       "workflow"
     ],
@@ -1220,8 +1220,8 @@
       "en"
     ],
     "hq": {
-      "en": "",
-      "ru": ""
+      "en": "Karlskoga, Sweden",
+      "ru": "Карлскуга, Швеция"
     },
     "minProjectBudget": {
       "en": "Upon request",
