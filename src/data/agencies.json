@@ -4866,7 +4866,7 @@
     "website": "https://utlyze.com",
     "type": "agency",
     "entityType": "integrator",
-    "region": "global",
+    "region": "usa-eu",
     "categories": [
       "sales"
     ],
@@ -4875,8 +4875,8 @@
       "en"
     ],
     "hq": {
-      "en": "",
-      "ru": ""
+      "en": "Lehi, Utah, United States",
+      "ru": "Лихай, Юта, США"
     },
     "minProjectBudget": {
       "en": "Upon request",
@@ -4899,7 +4899,7 @@
     ],
     "description": {
       "en": "Utlyze builds and runs custom AI workflows for service businesses. For example, when an HVAC company misses a call, the system can capture the request, assign follow-up and flag estimates that still need a reply. Staff review the customer message before it goes out.",
-      "ru": "Utlyze builds and runs custom AI workflows for service businesses. For example, when an HVAC company misses a call, the system can capture the request, assign follow-up and flag estimates that still need a reply. Staff review the customer message before it goes out."
+      "ru": "Utlyze — компания по разработке ПО и внедрению кастомных ИИ-процессов для сервисного бизнеса. Например, при пропущенном звонке в HVAC-компании система фиксирует заявку, назначает дожим и отмечает сметы без ответа; сотрудники проверяют сообщение клиенту перед отправкой."
     },
     "score": 0,
     "verifiedDate": "2026-12-13",
