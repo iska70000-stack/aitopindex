@@ -3212,6 +3212,52 @@
     "status": "verified"
   },
   {
+    "id": "nexstair-ai",
+    "name": "Nexstair AI",
+    "website": "https://nexstairai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI API",
+      "Shopify",
+      "WordPress",
+      "Intercom",
+      "Slack",
+      "Notion"
+    ],
+    "description": {
+      "en": "Nexstair AI is a US-based AI platform (Casper, Wyoming) for e-commerce stores and small and mid-sized businesses. It builds AI chatbots and virtual AI assistants trained on a company's own help content and documents, and produces AI-generated technical SEO audit reports covering crawl issues, ranking opportunities and AI search (GEO) readiness. Chatbots answer customer questions 24/7, capture leads and hand complex conversations to human staff.",
+      "ru": "Nexstair AI is a US-based AI platform (Casper, Wyoming) for e-commerce stores and small and mid-sized businesses. It builds AI chatbots and virtual AI assistants trained on a company's own help content and documents, and produces AI-generated technical SEO audit reports covering crawl issues, ranking opportunities and AI search (GEO) readiness. Chatbots answer customer questions 24/7, capture leads and hand complex conversations to human staff."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "notable",
     "name": "Notable",
     "website": "https://www.notablehealth.com",
