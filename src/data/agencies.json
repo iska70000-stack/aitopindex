@@ -3258,6 +3258,53 @@
     "status": "verified"
   },
   {
+    "id": "nexstair-technologies",
+    "name": "Nexstair Technologies",
+    "website": "https://nexstair.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WordPress",
+      "Google Ads",
+      "Google Analytics 4",
+      "Search Console",
+      "Flutter",
+      "React Native",
+      "OpenAI API"
+    ],
+    "description": {
+      "en": "Nexstair Technologies is a US-registered (Casper, Wyoming) AI-powered digital marketing and development agency. It offers AI SEO services that target both Google rankings and AI search answers, AI web development (WordPress and custom builds), mobile app development, PPC advertising with conversion tracking, and AI automation for small and mid-sized businesses.",
+      "ru": "Nexstair Technologies is a US-registered (Casper, Wyoming) AI-powered digital marketing and development agency. It offers AI SEO services that target both Google rankings and AI search answers, AI web development (WordPress and custom builds), mobile app development, PPC advertising with conversion tracking, and AI automation for small and mid-sized businesses."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "notable",
     "name": "Notable",
     "website": "https://www.notablehealth.com",
