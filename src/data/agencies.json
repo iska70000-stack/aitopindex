@@ -549,6 +549,49 @@
     "status": "verified"
   },
   {
+    "id": "capslock-ai-agents",
+    "name": "CapsLock AI Agents",
+    "website": "https://capslock.pk",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Custom AI agents",
+      "chatbots",
+      "workflow automation"
+    ],
+    "description": {
+      "en": "CapsLock is a Lahore-based software and digital agency building websites, mobile apps, custom software and AI automation for businesses since 2016. Our AI agents and chatbots and workflow automation work serves clients in Pakistan and worldwide.",
+      "ru": "CapsLock is a Lahore-based software and digital agency building websites, mobile apps, custom software and AI automation for businesses since 2016. Our AI agents and chatbots and workflow automation work serves clients in Pakistan and worldwide."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-14",
+    "status": "verified"
+  },
+  {
     "id": "capslock-agency",
     "name": "Capslock Agency",
     "website": "https://capslockagency.com",
