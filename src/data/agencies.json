@@ -248,6 +248,50 @@
     "countryCode": "AU"
   },
   {
+    "id": "appliedagents",
+    "name": "AppliedAgents",
+    "website": "https://appliedagents.com.au",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI",
+      "ChatGPT",
+      "Claude",
+      "JavaScript"
+    ],
+    "description": {
+      "en": "When a potential customer asks ChatGPT for a local recommendation, a business owner needs to know what it says and where the answer came from. AppliedAgents built a free AI Visibility Checker that runs six live questions, shows sources and tests how easily search and AI crawlers can read a website. Results can vary with each run.\n\nOur Sydney team helps Australian businesses use that evidence to improve service pages, explain their work clearly and connect the enquiries those pages generate to their existing follow-up process. We can hand the workflow over to staff or manage agreed search and content tasks.",
+      "ru": "When a potential customer asks ChatGPT for a local recommendation, a business owner needs to know what it says and where the answer came from. AppliedAgents built a free AI Visibility Checker that runs six live questions, shows sources and tests how easily search and AI crawlers can read a website. Results can vary with each run.\n\nOur Sydney team helps Australian businesses use that evidence to improve service pages, explain their work clearly and connect the enquiries those pages generate to their existing follow-up process. We can hand the workflow over to staff or manage agreed search and content tasks."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-15",
+    "status": "verified"
+  },
+  {
     "id": "artisan",
     "name": "Artisan AI",
     "website": "https://www.artisan.co",
