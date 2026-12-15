@@ -93,6 +93,50 @@
     "status": "verified"
   },
   {
+    "id": "ai-deployment-authority",
+    "name": "AI Deployment Authority",
+    "website": "https://aideploymentauthority.org",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Zapier",
+      "GPT",
+      "Claude",
+      "Gemini"
+    ],
+    "description": {
+      "en": "AI Deployment Authority (TA Labs LLC) builds one live workflow in 30 days for service businesses and B2B teams across the U.S. and Canada. The team connects the tools the client already uses, tests exceptions, and measures results against a baseline. In one staffing engagement, preparing recruiting outreach went from 13 clicks to 3 while recruiters still reviewed and sent each email. Registered headquarters: Sheridan, Wyoming; delivery is remote. Fixed-scope implementation starts at $7,500 USD.",
+      "ru": "AI Deployment Authority (TA Labs LLC) builds one live workflow in 30 days for service businesses and B2B teams across the U.S. and Canada. The team connects the tools the client already uses, tests exceptions, and measures results against a baseline. In one staffing engagement, preparing recruiting outreach went from 13 clicks to 3 while recruiters still reviewed and sent each email. Registered headquarters: Sheridan, Wyoming; delivery is remote. Fixed-scope implementation starts at $7,500 USD."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-15",
+    "status": "verified"
+  },
+  {
     "id": "abridge",
     "name": "Abridge",
     "website": "https://www.abridge.com",
