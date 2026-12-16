@@ -2878,6 +2878,51 @@
     "countryCode": "RU"
   },
   {
+    "id": "mainland-labs",
+    "name": "Mainland Labs",
+    "website": "https://mainlandlabs.ca",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Gmail",
+      "Outlook",
+      "Google Sheets",
+      "Microsoft Excel",
+      "Microsoft Teams"
+    ],
+    "description": {
+      "en": "Mainland Labs builds AI agents that turn email enquiries into assigned quote requests, update customer records and flag overdue follow-ups for staff review. We integrate business software and train teams of all sizes on site in Vancouver and BC’s Lower Mainland, in Toronto and the Greater Toronto Area, and remotely across Canada.",
+      "ru": "Mainland Labs builds AI agents that turn email enquiries into assigned quote requests, update customer records and flag overdue follow-ups for staff review. We integrate business software and train teams of all sizes on site in Vancouver and BC’s Lower Mainland, in Toronto and the Greater Toronto Area, and remotely across Canada."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "markovate",
     "name": "Markovate",
     "website": "https://markovate.com",
