@@ -189,6 +189,54 @@
     "countryCode": "US"
   },
   {
+    "id": "agencies365",
+    "name": "Agencies365",
+    "website": "https://agencies365pk.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "We use TikTok Ads Manager",
+      "TikTok Business Center",
+      "Meta Ads Manager",
+      "Shopify",
+      "Google Analytics",
+      "Canva",
+      "and AI-powered marketing tools to manage advertising campaigns",
+      "analyze performance"
+    ],
+    "description": {
+      "en": "Agencies365 is a digital advertising and performance marketing agency specializing in TikTok Ads Agency Accounts, TikTok Business Center Solutions, TikTok Ads Management, TikTok Shop, and Meta Ads. We help eCommerce brands and businesses generate leads, increase sales, and grow worldwide.",
+      "ru": "Agencies365 is a digital advertising and performance marketing agency specializing in TikTok Ads Agency Accounts, TikTok Business Center Solutions, TikTok Ads Management, TikTok Shop, and Meta Ads. We help eCommerce brands and businesses generate leads, increase sales, and grow worldwide."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "albato",
     "name": "Albato",
     "website": "https://albato.ru",
