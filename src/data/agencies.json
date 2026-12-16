@@ -189,6 +189,52 @@
     "countryCode": "US"
   },
   {
+    "id": "aethon-automation",
+    "name": "Aethon Automation",
+    "website": "https://aethonautomation.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Supabase",
+      "Claude",
+      "Google Workspace",
+      "Cloudflare",
+      "WhatsApp"
+    ],
+    "description": {
+      "en": "Aethon Automation designs and builds workflow automations and AI agents on platforms such as n8n, Supabase, Claude, Google Workspace, Cloudflare and WhatsApp. We know these tools from daily use: the agency runs a self-hosted n8n instance with more than 150 workflows for its own work. Clients are small and mid-sized businesses in the US and Australia that want their existing tools joined up, without hiring an engineer.",
+      "ru": "Aethon Automation designs and builds workflow automations and AI agents on platforms such as n8n, Supabase, Claude, Google Workspace, Cloudflare and WhatsApp. We know these tools from daily use: the agency runs a self-hosted n8n instance with more than 150 workflows for its own work. Clients are small and mid-sized businesses in the US and Australia that want their existing tools joined up, without hiring an engineer."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "agencies365",
     "name": "Agencies365",
     "website": "https://agencies365pk.com",
