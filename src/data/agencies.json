@@ -3138,6 +3138,49 @@
     "countryCode": "UK"
   },
   {
+    "id": "mindlyflow",
+    "name": "MindlyFlow",
+    "website": "https://mindlyflow.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "MindlyFlow web studio (AI photo/video/music/voice)",
+      "собственные шаблоны генерации",
+      "Celestia assistant"
+    ],
+    "description": {
+      "en": "MindlyFlow — российская браузерная AI-студия: фото, видео, музыка, голос и ассистент Celestia в одном окне. 900+ готовых шаблонов (нейрофотосессия, анимация лица, видео-тренды, смена образа), замена лица в видео, клонирование голоса. Оплата токенами без подписки, 35 токенов в подарок новым пользователям. Работает без VPN, оплата из РФ.",
+      "ru": "MindlyFlow — российская браузерная AI-студия: фото, видео, музыка, голос и ассистент Celestia в одном окне. 900+ готовых шаблонов (нейрофотосессия, анимация лица, видео-тренды, смена образа), замена лица в видео, клонирование голоса. Оплата токенами без подписки, 35 токенов в подарок новым пользователям. Работает без VPN, оплата из РФ."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "nora-digital",
     "name": "NORA Digital",
     "website": "https://noradigital.com",
