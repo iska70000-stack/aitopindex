@@ -6010,6 +6010,51 @@
     "countryCode": "US"
   },
   {
+    "id": "zanric-co",
+    "name": "Zanric.co",
+    "website": "https://zanric.co",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Meta Ads Manager",
+      "Google Ads",
+      "Google Search Console",
+      "Ahrefs",
+      "WhatsApp Business"
+    ],
+    "description": {
+      "en": "Zanric is a performance marketing agency based in Lahore, Pakistan, offering Meta Ads, Google Ads, SEO, Website Development, WhatsApp Marketing and Local SEO for Pakistani and international brands, including AI-assisted marketing and AI search visibility. Founded 2026, team of 2-5, custom quotes, no guaranteed results.",
+      "ru": "Zanric is a performance marketing agency based in Lahore, Pakistan, offering Meta Ads, Google Ads, SEO, Website Development, WhatsApp Marketing and Local SEO for Pakistani and international brands, including AI-assisted marketing and AI search visibility. Founded 2026, team of 2-5, custom quotes, no guaranteed results."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-17",
+    "status": "verified"
+  },
+  {
     "id": "ipullrank",
     "name": "iPullRank",
     "website": "https://ipullrank.com",
