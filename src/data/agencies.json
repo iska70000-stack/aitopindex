@@ -1235,6 +1235,48 @@
     "status": "verified"
   },
   {
+    "id": "denton-dynamics-limited",
+    "name": "Denton Dynamics Limited",
+    "website": "https://dentondynamics.co.uk",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Claude"
+    ],
+    "description": {
+      "en": "Denton Dynamics builds custom software and automates everyday work for UK businesses. We use n8n to connect booking systems, websites and customer databases, and Claude to help teams handle enquiries. We also build AI chatbots and work remotely or at client sites across the UK.",
+      "ru": "Denton Dynamics builds custom software and automates everyday work for UK businesses. We use n8n to connect booking systems, websites and customer databases, and Claude to help teams handle enquiries. We also build AI chatbots and work remotely or at client sites across the UK."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-18",
+    "status": "verified"
+  },
+  {
     "id": "directum",
     "name": "Directum",
     "website": "https://www.directum.ru",
