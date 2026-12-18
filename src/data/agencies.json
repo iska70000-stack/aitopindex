@@ -835,6 +835,48 @@
     "countryCode": "US"
   },
   {
+    "id": "chabria-infotech-pvt-ltd",
+    "name": "Chabria Infotech Pvt Ltd",
+    "website": "https://chabria.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WhatsApp",
+      "Slack"
+    ],
+    "description": {
+      "en": "Chabria Infotech builds private AI agents that track commitments in WhatsApp and Slack, remind sales teams when quotes are due, follow up on unpaid invoices and turn meeting threads into tasks with owners and dates. Teams can run the agent on their own server.",
+      "ru": "Chabria Infotech builds private AI agents that track commitments in WhatsApp and Slack, remind sales teams when quotes are due, follow up on unpaid invoices and turn meeting threads into tasks with owners and dates. Teams can run the agent on their own server."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-18",
+    "status": "verified"
+  },
+  {
     "id": "clipcraft",
     "name": "ClipCraft",
     "website": "https://clipcraft-chat.pages.dev",
