@@ -2431,6 +2431,50 @@
     "countryCode": "RU"
   },
   {
+    "id": "justvideos-ai",
+    "name": "JustVideos.ai",
+    "website": "https://justvideos.ai",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ComfyUI",
+      "Claude",
+      "ChatGPT",
+      "MCP"
+    ],
+    "description": {
+      "en": "JustVideos.ai is an AI filmmaking platform for creators. Filmmakers break scripts into shots, reuse characters and locations across scenes, edit footage with visual effects, and add voices and music. They can also turn a clip into a vertical reel with an AI agent.",
+      "ru": "JustVideos.ai is an AI filmmaking platform for creators. Filmmakers break scripts into shots, reuse characters and locations across scenes, edit footage with visual effects, and add voices and music. They can also turn a clip into a vertical reel with an AI agent."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-18",
+    "status": "verified"
+  },
+  {
     "id": "kt-team",
     "name": "KT.Team",
     "website": "https://kt.team",
