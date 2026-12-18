@@ -5721,6 +5721,53 @@
     "status": "verified"
   },
   {
+    "id": "wealplan",
+    "name": "Wealplan",
+    "website": "https://wealplan.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Custom code",
+      "REST APIs and webhooks",
+      "document processing",
+      "CRM and email connectors",
+      "workflow automation",
+      "RPA",
+      "reporting dashboards"
+    ],
+    "description": {
+      "en": "Wealplan is a Singapore services company that builds AI assistants, document workflows, workflow automation and custom software for business teams. Projects begin with a mapped process and a written scope, move through short build and test steps, and end with documentation, a named owner and a support plan. Common work includes reading incoming documents and routing exceptions to a person, connecting CRM, email, finance and booking systems through APIs, and replacing month-end spreadsheet assembly with scheduled reporting. The team is based in Singapore.",
+      "ru": "Wealplan is a Singapore services company that builds AI assistants, document workflows, workflow automation and custom software for business teams. Projects begin with a mapped process and a written scope, move through short build and test steps, and end with documentation, a named owner and a support plan. Common work includes reading incoming documents and routing exceptions to a person, connecting CRM, email, finance and booking systems through APIs, and replacing month-end spreadsheet assembly with scheduled reporting. The team is based in Singapore."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-18",
+    "status": "verified"
+  },
+  {
     "id": "weave",
     "name": "Weave",
     "website": "https://www.getweave.com",
