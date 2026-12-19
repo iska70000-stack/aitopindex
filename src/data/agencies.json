@@ -6176,6 +6176,51 @@
     "countryCode": "US"
   },
   {
+    "id": "yms-venture",
+    "name": "YMS Venture",
+    "website": "https://ymsventure.pages.dev",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Python",
+      "C++",
+      "Linux",
+      "Slurm",
+      "AI coding assistants"
+    ],
+    "description": {
+      "en": "YMS Venture builds AI-assisted workflows for software and operations teams. We connect source data, apply rules, and send exceptions to a human reviewer. Our invoice automation brief illustrates how to test matching accuracy and quantify manual effort before rollout.",
+      "ru": "YMS Venture builds AI-assisted workflows for software and operations teams. We connect source data, apply rules, and send exceptions to a human reviewer. Our invoice automation brief illustrates how to test matching accuracy and quantify manual effort before rollout."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-19",
+    "status": "verified"
+  },
+  {
     "id": "ylopo",
     "name": "Ylopo",
     "website": "https://www.ylopo.com",
