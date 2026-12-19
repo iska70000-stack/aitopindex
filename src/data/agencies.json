@@ -5209,6 +5209,50 @@
     "countryCode": "US"
   },
   {
+    "id": "suntandem-ai",
+    "name": "SunTandem AI",
+    "website": "https://suntandemai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Google Sheets",
+      "Gmail",
+      "ElevenLabs"
+    ],
+    "description": {
+      "en": "SunTandem AI builds enquiry and quotation workflows for manufacturers, contractors and distributors. We use n8n to route enquiries, flag missing RFQ details and draft follow-ups for staff approval. We also build AI voice receptionists and CRM integrations.",
+      "ru": "SunTandem AI builds enquiry and quotation workflows for manufacturers, contractors and distributors. We use n8n to route enquiries, flag missing RFQ details and draft follow-ups for staff approval. We also build AI voice receptionists and CRM integrations."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-19",
+    "status": "verified"
+  },
+  {
     "id": "sympane-pty-ltd",
     "name": "Sympane Pty Ltd",
     "website": "https://sympane.com",
