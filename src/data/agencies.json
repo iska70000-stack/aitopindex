@@ -4894,6 +4894,53 @@
     "countryCode": "RU"
   },
   {
+    "id": "salesagent",
+    "name": "SalesAgent",
+    "website": "https://sales-agent.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "SalesAgent",
+      "Битрикс24",
+      "amoCRM",
+      "Telegram",
+      "WhatsApp",
+      "Hollihop",
+      "YCLIENTS"
+    ],
+    "description": {
+      "en": "SalesAgent разрабатывает ИИ-продавца для сайтов и мессенджеров. Агент уточняет задачу и бюджет покупателя, сравнивает товары по характеристикам и передаёт заявки в CRM. Для запуска сервис собирает базу знаний и каталог по ссылке на сайт. В Битрикс24 диалоги поступают в Открытые линии, а контакты клиентов сохраняются в CRM.",
+      "ru": "SalesAgent разрабатывает ИИ-продавца для сайтов и мессенджеров. Агент уточняет задачу и бюджет покупателя, сравнивает товары по характеристикам и передаёт заявки в CRM. Для запуска сервис собирает базу знаний и каталог по ссылке на сайт. В Битрикс24 диалоги поступают в Открытые линии, а контакты клиентов сохраняются в CRM."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-19",
+    "status": "verified"
+  },
+  {
     "id": "secret-level",
     "name": "Secret Level",
     "website": "https://www.secretlevel.co",
