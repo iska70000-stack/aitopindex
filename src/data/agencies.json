@@ -2572,6 +2572,52 @@
     "countryCode": "RU"
   },
   {
+    "id": "kanexio",
+    "name": "Kanexio",
+    "website": "https://kanexio.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Neorma",
+      "Google Search Console",
+      "Google Analytics 4",
+      "ChatGPT",
+      "Astro",
+      "JSON-LD"
+    ],
+    "description": {
+      "en": "Kanexio is a digital strategy consultancy in Uccle, Brussels. Hani Kanaftchian designs multilingual websites for independent professionals and small businesses in Belgium. He checks how AI assistants describe a service, which pages they cite and whether prices, locations or conditions change between languages. He then revises page content, internal links and structured data where the evidence points to a gap. Neorma, a custom dashboard built by Kanexio, illustrates how a team can review AI visibility alongside enquiries and bookings.",
+      "ru": "Kanexio is a digital strategy consultancy in Uccle, Brussels. Hani Kanaftchian designs multilingual websites for independent professionals and small businesses in Belgium. He checks how AI assistants describe a service, which pages they cite and whether prices, locations or conditions change between languages. He then revises page content, internal links and structured data where the evidence points to a gap. Neorma, a custom dashboard built by Kanexio, illustrates how a team can review AI visibility alongside enquiries and bookings."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-19",
+    "status": "verified"
+  },
+  {
     "id": "klevu",
     "name": "Klevu",
     "website": "https://www.klevu.com",
