@@ -5302,6 +5302,50 @@
     "countryCode": "US"
   },
   {
+    "id": "stuweb-servicios-inform-ticos",
+    "name": "Stuweb Servicios Informáticos",
+    "website": "https://stuia.es",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ChatGPT",
+      "Gemini",
+      "Google Search Console",
+      "WordPress"
+    ],
+    "description": {
+      "en": "Stuweb Servicios Informáticos is a Madrid-based web agency. Through StuIA, its AI brand, the team helps Spanish businesses improve how their websites answer customer questions. It reviews the sources cited by ChatGPT and Gemini, adapts product and service pages, and builds chatbots for online shops.",
+      "ru": "Stuweb Servicios Informáticos is a Madrid-based web agency. Through StuIA, its AI brand, the team helps Spanish businesses improve how their websites answer customer questions. It reviews the sources cited by ChatGPT and Gemini, adapts product and service pages, and builds chatbots for online shops."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-20",
+    "status": "verified"
+  },
+  {
     "id": "suntandem-ai",
     "name": "SunTandem AI",
     "website": "https://suntandemai.com",
