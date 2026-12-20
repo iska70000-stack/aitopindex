@@ -2770,6 +2770,52 @@
     "countryCode": "US"
   },
   {
+    "id": "litspark-solutions",
+    "name": "LitSpark Solutions",
+    "website": "https://litspark.solutions",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI",
+      "Claude",
+      "Gemini",
+      "WhatsApp",
+      "HubSpot",
+      "Zoho"
+    ],
+    "description": {
+      "en": "LitSpark Solutions is a Bengaluru software agency that builds AI automation, web and mobile apps, and MVPs for startups and SMEs in 20+ countries. We have delivered 100+ projects, including NFC access and smart-locker systems, and offer a USD 999 MVP in 2 weeks.",
+      "ru": "LitSpark Solutions is a Bengaluru software agency that builds AI automation, web and mobile apps, and MVPs for startups and SMEs in 20+ countries. We have delivered 100+ projects, including NFC access and smart-locker systems, and offer a USD 999 MVP in 2 weeks."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-20",
+    "status": "verified"
+  },
+  {
     "id": "lofty",
     "name": "Lofty",
     "website": "https://lofty.com",
