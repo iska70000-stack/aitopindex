@@ -1635,6 +1635,50 @@
     "countryCode": "US"
   },
   {
+    "id": "futuro-digital-consultancy",
+    "name": "Futuro Digital Consultancy",
+    "website": "https://futurodigitalconsultancy.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ElevenLabs",
+      "Zoho CRM",
+      "WordPress",
+      "Google Calendar"
+    ],
+    "description": {
+      "en": "We set up AI receptionists for UK service businesses. They answer routine questions, take messages and arrange consultations using agreed booking rules. We connect enquiries to Zoho CRM and define when staff should take over. Our live demo lets visitors test the conversation with fictional details. Bespoke implementation is priced on request.",
+      "ru": "We set up AI receptionists for UK service businesses. They answer routine questions, take messages and arrange consultations using agreed booking rules. We connect enquiries to Zoho CRM and define when staff should take over. Our live demo lets visitors test the conversation with fictional details. Bespoke implementation is priced on request."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-21",
+    "status": "verified"
+  },
+  {
     "id": "glean",
     "name": "Glean",
     "website": "https://www.glean.com",
