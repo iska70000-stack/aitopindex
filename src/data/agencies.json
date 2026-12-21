@@ -2812,6 +2812,50 @@
     "countryCode": "US"
   },
   {
+    "id": "limit",
+    "name": "LiMiT",
+    "website": "https://limit.ro",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI API",
+      "ChatGPT",
+      "REST APIs",
+      "Model Context Protocol"
+    ],
+    "description": {
+      "en": "LiMiT is a software studio in Oradea, Romania. We integrate the OpenAI API with CRM and ERP systems to help sales teams prepare quotes. The workflow draws on customer requests and inventory records, with staff checking prices and stock before sending an offer. Our product portfolio also includes public REST APIs and MCP servers.",
+      "ru": "LiMiT is a software studio in Oradea, Romania. We integrate the OpenAI API with CRM and ERP systems to help sales teams prepare quotes. The workflow draws on customer requests and inventory records, with staff checking prices and stock before sending an offer. Our product portfolio also includes public REST APIs and MCP servers."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-21",
+    "status": "verified"
+  },
+  {
     "id": "litspark-solutions",
     "name": "LitSpark Solutions",
     "website": "https://litspark.solutions",
