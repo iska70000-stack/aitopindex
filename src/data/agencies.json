@@ -4987,6 +4987,50 @@
     "status": "verified"
   },
   {
+    "id": "santiago-ponce-consultor-de-ia-y-cto-externo",
+    "name": "Santiago Ponce (Consultor de IA y CTO externo)",
+    "website": "https://santiagoponce.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "LLM workflows",
+      "internal knowledge assistants",
+      "ERP/CRM process integration",
+      "process automation"
+    ],
+    "description": {
+      "en": "AI consultant and fractional CTO for SMEs (5 to 50 employees) in Spain. Through the DETOX Method we first organize business processes and data, then implement practical AI systems that save hours and costs. Over 20 years of technology leadership experience. Head of the AI vertical at ARABAN. Based in Zaragoza (Etopia) and working remotely across Spain.",
+      "ru": "AI consultant and fractional CTO for SMEs (5 to 50 employees) in Spain. Through the DETOX Method we first organize business processes and data, then implement practical AI systems that save hours and costs. Over 20 years of technology leadership experience. Head of the AI vertical at ARABAN. Based in Zaragoza (Etopia) and working remotely across Spain."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-21",
+    "status": "verified"
+  },
+  {
     "id": "secret-level",
     "name": "Secret Level",
     "website": "https://www.secretlevel.co",
