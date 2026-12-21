@@ -189,6 +189,48 @@
     "countryCode": "US"
   },
   {
+    "id": "adtakes-ai",
+    "name": "AdTakes AI",
+    "website": "https://adtakesai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Seedance",
+      "Google Veo 3.1"
+    ],
+    "description": {
+      "en": "AdTakes AI produces short video ads for hotels, real estate teams and product brands. Our studio works remotely from Rome and Tel Aviv. We plan shots from existing photographs and architectural renderings, generate motion with AI, then edit picture and sound by hand. Our portfolio includes seven independent concept films.",
+      "ru": "AdTakes AI produces short video ads for hotels, real estate teams and product brands. Our studio works remotely from Rome and Tel Aviv. We plan shots from existing photographs and architectural renderings, generate motion with AI, then edit picture and sound by hand. Our portfolio includes seven independent concept films."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-21",
+    "status": "verified"
+  },
+  {
     "id": "aethon-automation",
     "name": "Aethon Automation",
     "website": "https://aethonautomation.com",
