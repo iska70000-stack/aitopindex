@@ -1635,6 +1635,52 @@
     "countryCode": "US"
   },
   {
+    "id": "flowtellis-ai",
+    "name": "FlowTellis AI",
+    "website": "https://flowtellis.pages.dev",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "JavaScript",
+      "Web Speech API",
+      "Cloudflare D1"
+    ],
+    "description": {
+      "en": "We build voice receptionists, workflow routing, lead follow-up and customer support systems for service businesses. Our sample booking demo lets visitors choose a time and confirm an appointment without placing a real call.",
+      "ru": "We build voice receptionists, workflow routing, lead follow-up and customer support systems for service businesses. Our sample booking demo lets visitors choose a time and confirm an appointment without placing a real call."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-22",
+    "status": "verified"
+  },
+  {
     "id": "futuro-digital-consultancy",
     "name": "Futuro Digital Consultancy",
     "website": "https://futurodigitalconsultancy.com",
