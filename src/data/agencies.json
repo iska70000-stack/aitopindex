@@ -3675,6 +3675,52 @@
     "countryCode": "UK"
   },
   {
+    "id": "metrage",
+    "name": "Metrage",
+    "website": "https://metrage.ai",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Cloudflare Pages",
+      "REST APIs",
+      "Shopware 6"
+    ],
+    "description": {
+      "en": "Metrage builds software for e-commerce and operations teams. We connect stores, warehouses and carriers so an AI assistant can check delivery enquiries against order and shipment data. The support team sees the sources behind each draft and reviews the answer before it goes out. Our interactive demo shows how the workflow handles conflicting delivery dates.",
+      "ru": "Metrage builds software for e-commerce and operations teams. We connect stores, warehouses and carriers so an AI assistant can check delivery enquiries against order and shipment data. The support team sees the sources behind each draft and reviews the answer before it goes out. Our interactive demo shows how the workflow handles conflicting delivery dates."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-22",
+    "status": "verified"
+  },
+  {
     "id": "mindlyflow",
     "name": "MindlyFlow",
     "website": "https://mindlyflow.com",
