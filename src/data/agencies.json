@@ -6189,6 +6189,50 @@
     "status": "verified"
   },
   {
+    "id": "tweenslopvideo",
+    "name": "TweenSlopVideo",
+    "website": "https://tweenslopvideo.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "AI Video Generation",
+      "Beat-Sync Motion Synthesis",
+      "Portrait Animation",
+      "MP4 Video Rendering"
+    ],
+    "description": {
+      "en": "TweenSlopVideo is an AI meme video generator that turns a single portrait photo into beat-synced TweenSlop reaction clips using 4 action templates (Chair, Gamer Rage, Fighting, Head Snap) with 720p/1080p MP4 downloads.",
+      "ru": "TweenSlopVideo is an AI meme video generator that turns a single portrait photo into beat-synced TweenSlop reaction clips using 4 action templates (Chair, Gamer Rage, Fighting, Head Snap) with 720p/1080p MP4 downloads."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-23",
+    "status": "verified"
+  },
+  {
     "id": "utlyze",
     "name": "Utlyze",
     "website": "https://utlyze.com",
