@@ -877,6 +877,50 @@
     "countryCode": "US"
   },
   {
+    "id": "certo-studio",
+    "name": "Certo Studio",
+    "website": "https://certo.studio",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Certo Studio AI Voice Receptionist",
+      "SMS",
+      "CRM",
+      "calendar integration"
+    ],
+    "description": {
+      "en": "Certo Studio sets up AI receptionists for contractors in the UK and US. When a crew is busy or the office is closed, the receptionist asks what the caller needs, checks the job address and offers a visit if the job fits. It can send a booking confirmation by text with the caller’s permission or transfer the call to the office.",
+      "ru": "Certo Studio sets up AI receptionists for contractors in the UK and US. When a crew is busy or the office is closed, the receptionist asks what the caller needs, checks the job address and offers a visit if the job fits. It can send a booking confirmation by text with the caller’s permission or transfer the call to the office."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-23",
+    "status": "verified"
+  },
+  {
     "id": "chabria-infotech-pvt-ltd",
     "name": "Chabria Infotech Pvt Ltd",
     "website": "https://chabria.com",
