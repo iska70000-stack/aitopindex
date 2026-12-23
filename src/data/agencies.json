@@ -4353,6 +4353,48 @@
     "countryCode": "US"
   },
   {
+    "id": "octopus-marketing-agency",
+    "name": "Octopus Marketing Agency",
+    "website": "https://octopusmarketing.agency",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WhatsApp Business API",
+      "Meta Ads Manager"
+    ],
+    "description": {
+      "en": "Octopus Marketing Agency is a Dubai-based agency offering AI-powered CRM workflows, WhatsApp chatbot development and marketing automation for UAE businesses. Its services include lead routing, customer messaging and handoff to human agents.",
+      "ru": "Octopus Marketing Agency is a Dubai-based agency offering AI-powered CRM workflows, WhatsApp chatbot development and marketing automation for UAE businesses. Its services include lead routing, customer messaging and handoff to human agents."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-23",
+    "status": "verified"
+  },
+  {
     "id": "onetech-solutions",
     "name": "OneTech Solutions",
     "website": "https://onetech-site.onrender.com",
