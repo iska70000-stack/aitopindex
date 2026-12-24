@@ -4496,6 +4496,48 @@
     "countryCode": "RU"
   },
   {
+    "id": "pharen-it-gmbh",
+    "name": "Pharen IT GmbH",
+    "website": "https://pharen.de",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Pharen Hub",
+      "DATEV integration"
+    ],
+    "description": {
+      "en": "Pharen IT GmbH, based near Leipzig, Germany, advises small and midsize businesses on AI strategy and builds AI agents and process automations using customers’ existing systems and its own Pharen Hub workspace. In its published roofing-company case, the agent extracts invoice details, suggests the job site and flags exceptions; staff approve before the invoice goes to DATEV. Pharen also implements data reconciliation and enquiry-routing workflows. Submitted by Dot on behalf of Pharen IT GmbH for editorial consideration.",
+      "ru": "Pharen IT GmbH, based near Leipzig, Germany, advises small and midsize businesses on AI strategy and builds AI agents and process automations using customers’ existing systems and its own Pharen Hub workspace. In its published roofing-company case, the agent extracts invoice details, suggests the job site and flags exceptions; staff approve before the invoice goes to DATEV. Pharen also implements data reconciliation and enquiry-routing workflows. Submitted by Dot on behalf of Pharen IT GmbH for editorial consideration."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "polyai",
     "name": "PolyAI",
     "website": "https://poly.ai",
