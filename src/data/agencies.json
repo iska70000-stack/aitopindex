@@ -4920,6 +4920,50 @@
     "countryCode": "US"
   },
   {
+    "id": "remakereel",
+    "name": "RemakeReel",
+    "website": "https://remakereel.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "RemakeReel",
+      "AI photo-to-video generation",
+      "Motion templates",
+      "MP4 video export"
+    ],
+    "description": {
+      "en": "RemakeReel is a self-service AI photo-to-video studio for creators and social media teams. Users choose a template and add one to three photos to make a short vertical video without filming or writing a prompt. The examples gallery pairs source photos with finished clips. One template turns a portrait into a poster coming off an industrial printing press.",
+      "ru": "RemakeReel is a self-service AI photo-to-video studio for creators and social media teams. Users choose a template and add one to three photos to make a short vertical video without filming or writing a prompt. The examples gallery pairs source photos with finished clips. One template turns a portrait into a poster coming off an industrial printing press."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "rep-ai",
     "name": "Rep AI",
     "website": "https://www.hellorep.ai",
