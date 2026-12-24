@@ -137,6 +137,48 @@
     "status": "verified"
   },
   {
+    "id": "ai-shell-studio",
+    "name": "AI Shell Studio",
+    "website": "https://aishell.studio",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "SQLite",
+      "CSV"
+    ],
+    "description": {
+      "en": "Предлагаем пилоты по автоматизации обработки заказов с помощью ИИ. В учебном разборе показали, почему менеджеру стоит перепроверить остатки перед ответом покупателю. Для этого сравнили две синтетические выгрузки в SQLite без подключения к 1С. Клиентских внедрений пока нет.",
+      "ru": "Предлагаем пилоты по автоматизации обработки заказов с помощью ИИ. В учебном разборе показали, почему менеджеру стоит перепроверить остатки перед ответом покупателю. Для этого сравнили две синтетические выгрузки в SQLite без подключения к 1С. Клиентских внедрений пока нет."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "abridge",
     "name": "Abridge",
     "website": "https://www.abridge.com",
