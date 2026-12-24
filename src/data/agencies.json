@@ -6627,6 +6627,50 @@
     "countryCode": "RU"
   },
   {
+    "id": "websi",
+    "name": "Websi",
+    "website": "https://websi.biz",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Node.js"
+    ],
+    "description": {
+      "en": "Websi builds custom software and AI-assisted workflows for businesses worldwide. Its published AI automation services include lead routing into CRM records, reviewable proposal drafts, customer support triage and reporting. Websi also develops business systems including its webCRM product for sales pipelines and customer interactions.",
+      "ru": "Websi builds custom software and AI-assisted workflows for businesses worldwide. Its published AI automation services include lead routing into CRM records, reviewable proposal drafts, customer support triage and reporting. Websi also develops business systems including its webCRM product for sales pipelines and customer interactions."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "webtech-mechanics",
     "name": "Webtech Mechanics",
     "website": "https://webtechmechanics.com",
