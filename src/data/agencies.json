@@ -6559,6 +6559,50 @@
     "status": "verified"
   },
   {
+    "id": "wemaide",
+    "name": "WeMAIde",
+    "website": "https://wemaide.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI API",
+      "Telegram Bot API",
+      "Threads API",
+      "Python"
+    ],
+    "description": {
+      "en": "WeMAIde is an independent Ukrainian AI-native software and web product studio, founded in 2017 and relaunched in 2026. We work remotely with companies on custom websites, web platforms, Telegram bots, mobile apps and API integrations. Our AI workflow development emphasizes validated sources, human approval before publication or irreversible actions, and transparent operating costs. Published examples include Content Operator, ThreadsFlow and Leela AI. We are a development studio rather than a GEO marketing agency; the AI Web Studios part of the selected category is what fits.",
+      "ru": "WeMAIde is an independent Ukrainian AI-native software and web product studio, founded in 2017 and relaunched in 2026. We work remotely with companies on custom websites, web platforms, Telegram bots, mobile apps and API integrations. Our AI workflow development emphasizes validated sources, human approval before publication or irreversible actions, and transparent operating costs. Published examples include Content Operator, ThreadsFlow and Leela AI. We are a development studio rather than a GEO marketing agency; the AI Web Studios part of the selected category is what fits."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "wealplan",
     "name": "Wealplan",
     "website": "https://wealplan.com",
