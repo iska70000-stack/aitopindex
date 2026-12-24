@@ -6987,6 +6987,54 @@
     "status": "verified"
   },
   {
+    "id": "zero-dimensions",
+    "name": "Zero Dimensions",
+    "website": "https://zerodimensions.in",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Claude",
+      "OpenAI",
+      "MCP",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "description": {
+      "en": "Zero Dimensions is a digital marketing and technology team in Ahmedabad, India. It builds AI automation, AI agents and custom software for businesses, with human approval steps and action logs. Its own products include GBP Manager, which drafts Google Business Profile posts and review replies with AI for a person to approve, and a Google Ads MCP server for Claude and ChatGPT. The team also handles SEO, performance marketing, websites and ERP software.",
+      "ru": "Zero Dimensions is a digital marketing and technology team in Ahmedabad, India. It builds AI automation, AI agents and custom software for businesses, with human approval steps and action logs. Its own products include GBP Manager, which drafts Google Business Profile posts and review replies with AI for a person to approve, and a Google Ads MCP server for Claude and ChatGPT. The team also handles SEO, performance marketing, websites and ERP software."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-24",
+    "status": "verified"
+  },
+  {
     "id": "ipullrank",
     "name": "iPullRank",
     "website": "https://ipullrank.com",
