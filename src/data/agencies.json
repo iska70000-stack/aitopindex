@@ -6900,6 +6900,53 @@
     "countryCode": "IN"
   },
   {
+    "id": "wistkey-limited",
+    "name": "Wistkey Limited",
+    "website": "https://wistkey.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "enterprise"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Python",
+      "Qwen-VL",
+      "Azure AI",
+      "FastAPI",
+      "pgvector",
+      "n8n",
+      "Docker"
+    ],
+    "description": {
+      "en": "Wistkey Limited is a Hong Kong technology consultancy. Our Forward Deployment Engineers work with corporates and SMEs to identify practical AI uses, build pilots, and integrate production systems with existing tools. We deliver private AI and retrieval-augmented knowledge search, document processing, and workflow automation. We also run AI adoption workshops and business lectures by request. The Wistkey group portfolio shows examples of OCR and enterprise AI implementations. Contact us for project pricing.",
+      "ru": "Wistkey Limited is a Hong Kong technology consultancy. Our Forward Deployment Engineers work with corporates and SMEs to identify practical AI uses, build pilots, and integrate production systems with existing tools. We deliver private AI and retrieval-augmented knowledge search, document processing, and workflow automation. We also run AI adoption workshops and business lectures by request. The Wistkey group portfolio shows examples of OCR and enterprise AI implementations. Contact us for project pricing."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-25",
+    "status": "verified"
+  },
+  {
     "id": "workato",
     "name": "Workato",
     "website": "https://www.workato.com",
