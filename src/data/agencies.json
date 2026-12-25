@@ -2735,6 +2735,51 @@
     "status": "verified"
   },
   {
+    "id": "kalex-pro",
+    "name": "KALEX PRO",
+    "website": "https://kalex.pro",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Google Search Console",
+      "WordPress",
+      "WooCommerce",
+      "ChatGPT",
+      "Perplexity"
+    ],
+    "description": {
+      "en": "KALEX PRO is a marketing agency in Łódź, Poland, working remotely with businesses across the country. We help companies become easier to find in Google and in AI answers: a one-off GEO audit, repeatable tests of agreed questions in tools such as ChatGPT or Perplexity, clearer service pages and consistent business information. GEO builds on classic SEO, and we do not promise citations. We also build WordPress websites and WooCommerce stores. GEO prices are published on our website, starting with a one-off audit at 490 PLN.",
+      "ru": "KALEX PRO is a marketing agency in Łódź, Poland, working remotely with businesses across the country. We help companies become easier to find in Google and in AI answers: a one-off GEO audit, repeatable tests of agreed questions in tools such as ChatGPT or Perplexity, clearer service pages and consistent business information. GEO builds on classic SEO, and we do not promise citations. We also build WordPress websites and WooCommerce stores. GEO prices are published on our website, starting with a one-off audit at 490 PLN."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-25",
+    "status": "verified"
+  },
+  {
     "id": "kt-team",
     "name": "KT.Team",
     "website": "https://kt.team",
