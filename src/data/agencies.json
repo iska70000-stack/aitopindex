@@ -171,8 +171,8 @@
       "CSV"
     ],
     "description": {
-      "en": "Предлагаем пилоты по автоматизации обработки заказов с помощью ИИ. В учебном разборе показали, почему менеджеру стоит перепроверить остатки перед ответом покупателю. Для этого сравнили две синтетические выгрузки в SQLite без подключения к 1С. Клиентских внедрений пока нет.",
-      "ru": "Предлагаем пилоты по автоматизации обработки заказов с помощью ИИ. В учебном разборе показали, почему менеджеру стоит перепроверить остатки перед ответом покупателю. Для этого сравнили две синтетические выгрузки в SQLite без подключения к 1С. Клиентских внедрений пока нет."
+      "en": "AI Shell Studio builds and deploys AI agents and workplace assistants that handle incoming requests and answer questions using company knowledge bases, with links to the sources (RAG). We integrate these tools with CRM systems, 1C and other business applications. For on-premises AI, we supply servers, workstations and complete hardware and software systems, and deploy models on the customer’s network.",
+      "ru": "AI Shell Studio разрабатывает и внедряет ИИ для бизнеса. Создаём ИИ-агентов и корпоративных ассистентов, которые обрабатывают заявки и находят ответы в базе знаний компании со ссылками на источники (RAG). Интегрируем их с CRM, 1С и другими системами. Для локальной работы с ИИ подбираем и поставляем серверы, рабочие станции и программно-аппаратные комплексы, разворачиваем модели в сети заказчика."
     },
     "score": 0,
     "verifiedDate": "2026-12-24",
