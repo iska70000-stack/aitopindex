@@ -3940,6 +3940,54 @@
     "status": "verified"
   },
   {
+    "id": "mizemedia",
+    "name": "Mizemedia",
+    "website": "https://mizemedia.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Next.js",
+      "NestJS",
+      "n8n",
+      "OpenAI",
+      "Claude",
+      "Gemini",
+      "RAG",
+      "PostgreSQL"
+    ],
+    "description": {
+      "en": "Mizemedia is an Istanbul, Türkiye-based software and digital marketing agency. We develop corporate websites and AI-enabled web experiences, with technical SEO, generative engine optimization, structured data and AI-search content architecture. Our published Sprivox case study describes work on the product storefront, campaign funnel and AI-search content foundation for a Turkish-language AI voice calling platform. We also offer custom API, RAG and workflow automation services.",
+      "ru": "Mizemedia is an Istanbul, Türkiye-based software and digital marketing agency. We develop corporate websites and AI-enabled web experiences, with technical SEO, generative engine optimization, structured data and AI-search content architecture. Our published Sprivox case study describes work on the product storefront, campaign funnel and AI-search content foundation for a Turkish-language AI voice calling platform. We also offer custom API, RAG and workflow automation services."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-26",
+    "status": "verified"
+  },
+  {
     "id": "nora-digital",
     "name": "NORA Digital",
     "website": "https://noradigital.com",
