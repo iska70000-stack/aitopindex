@@ -164,7 +164,9 @@ function moderateLead(db, { lead, newStatus, actor, notes, matched }) {
 }
 
 const db = getDb();
-const submitLimiter = new RateLimiter(15 * 60 * 1000, 8);
+const submitLimiter = new RateLimiter(15 * 60 * 1000, 10);
+const submitDailyLimiter = new RateLimiter(24 * 60 * 60 * 1000, 3);
+const submitGenericBurstLimiter = new RateLimiter(10 * 60 * 1000, 4);
 const loginLimiter = new RateLimiter(15 * 60 * 1000, 10);
 
 function getClientIp(req) {
@@ -279,7 +281,7 @@ export const server = http.createServer(async (req, res) => {
     if (method === 'POST' && pathname === '/api/submissions') {
       const ip = getClientIp(req);
       if (!submitLimiter.check(ip)) {
-        return sendJson(res, 429, { error: 'Too many submissions. Please wait a few minutes.' });
+        return sendJson(res, 429, { error: 'Too many submissions from this IP. Please try again later.' });
       }
 
       const body = await readJsonBody(req);
@@ -351,6 +353,15 @@ export const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: lang === 'ru' ? 'Укажите корректный рабочий email.' : 'Please enter a valid work email address.' });
       }
 
+      // Guard against rotating-IP SEO farms submitting batches of support@<domain>
+      if (workEmail === `support@${normDomain}` && !submitGenericBurstLimiter.check('global_support_burst')) {
+        return sendJson(res, 429, {
+          error: lang === 'ru'
+            ? 'Слишком много однотипных заявок подряд. Попробуйте позже или напишите на hello@aitopindex.com.'
+            : 'Too many automated-style submissions received. Please try again later or email hello@aitopindex.com.',
+        });
+      }
+
       // Duplicate check against published/draft companies & active submissions
       const existingCompany = db.prepare('SELECT id, name, publication_status FROM companies WHERE normalized_domain = ?').get(normDomain);
       const existingSubmission = db.prepare("SELECT submission_uid, status FROM submissions WHERE normalized_domain = ? AND status IN ('pending', 'under_review')").get(normDomain);
@@ -370,6 +381,15 @@ export const server = http.createServer(async (req, res) => {
             ? `Заявка для домена ${normDomain} уже находится на рассмотрении (ID: ${existingSubmission.submission_uid}).`
             : `A submission for ${normDomain} is already under review (ID: ${existingSubmission.submission_uid}).`,
           code: 'DUPLICATE_SUBMISSION',
+        });
+      }
+
+      // Enforce daily per-IP limit only for valid non-duplicate submissions (so typo retries never lock out real founders)
+      if (!submitDailyLimiter.check(ip)) {
+        return sendJson(res, 429, {
+          error: lang === 'ru'
+            ? 'Превышен суточный лимит заявок с вашего IP. Напишите нам на hello@aitopindex.com, если нужно добавить ещё компанию.'
+            : 'Daily submission limit reached for this IP. Please email hello@aitopindex.com to submit additional organizations.',
         });
       }
 
