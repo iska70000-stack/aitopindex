@@ -179,6 +179,50 @@
     "status": "verified"
   },
   {
+    "id": "aidevexpert",
+    "name": "AIDevExpert",
+    "website": "https://aidevexpert.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "AI chatbot development",
+      "AI virtual assistants",
+      "web design and development",
+      "SEO and AI search optimization"
+    ],
+    "description": {
+      "en": "AIDevExpert builds AI chatbots, AI virtual assistants, websites and SEO/AI-search optimization for small and mid-size businesses in the USA and Europe, delivered remotely. Based in Lahore, Pakistan.",
+      "ru": "AIDevExpert builds AI chatbots, AI virtual assistants, websites and SEO/AI-search optimization for small and mid-size businesses in the USA and Europe, delivered remotely. Based in Lahore, Pakistan."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-27",
+    "status": "verified"
+  },
+  {
     "id": "abridge",
     "name": "Abridge",
     "website": "https://www.abridge.com",
