@@ -4482,6 +4482,51 @@
     "status": "verified"
   },
   {
+    "id": "nxfold-technologies-llc",
+    "name": "NxFold Technologies LLC",
+    "website": "https://nxfold.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "Anthropic SDK",
+      "Vercel"
+    ],
+    "description": {
+      "en": "We build AI assistants and CRM integrations for UAE teams handling sales enquiries in Arabic and English. We define which customer details to collect, when to look up a record and when to hand the conversation to a person. Our portfolio example, Leadora, illustrates the CRM side of this work, from enquiry intake and assignment to viewing and deal records. It is an in-house product.",
+      "ru": "We build AI assistants and CRM integrations for UAE teams handling sales enquiries in Arabic and English. We define which customer details to collect, when to look up a record and when to hand the conversation to a person. Our portfolio example, Leadora, illustrates the CRM side of this work, from enquiry intake and assignment to viewing and deal records. It is an in-house product."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-27",
+    "status": "verified"
+  },
+  {
     "id": "octane-ai",
     "name": "Octane AI",
     "website": "https://www.octaneai.com",
