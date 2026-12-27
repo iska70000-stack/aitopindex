@@ -1618,6 +1618,52 @@
     "countryCode": "US"
   },
   {
+    "id": "emble-labs",
+    "name": "Emble Labs",
+    "website": "https://emblelabs.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "LangGraph",
+      "Python",
+      "PostgreSQL",
+      "Odoo",
+      "Gitea"
+    ],
+    "description": {
+      "en": "Emble Labs builds custom AI agents and workflows for enterprise operations teams. We connect email, ticketing and inventory systems so staff can review exceptions before an agent updates a record. In our public n8n and LangGraph test, we sent three fictional emails twelve times. Each workflow passed eight messages downstream when it checked only the current batch and just the three distinct emails when it kept a history of message IDs.",
+      "ru": "Emble Labs builds custom AI agents and workflows for enterprise operations teams. We connect email, ticketing and inventory systems so staff can review exceptions before an agent updates a record. In our public n8n and LangGraph test, we sent three fictional emails twelve times. Each workflow passed eight messages downstream when it checked only the current batch and just the three distinct emails when it kept a history of message IDs."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-27",
+    "status": "verified"
+  },
+  {
     "id": "eteya-consulting-ab",
     "name": "Eteya Consulting AB",
     "website": "https://eteya.ai",
