@@ -1758,6 +1758,50 @@
     "customRegionLabel": "Small & Medium Businesses (Sweden)"
   },
   {
+    "id": "ficaition",
+    "name": "FicAition",
+    "website": "https://ficaition.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WhatsApp",
+      "Telegram",
+      "ERPNext",
+      "HubSpot"
+    ],
+    "description": {
+      "en": "FicAition is a UAE based operator studio, building for clients worldwide since 2023. We design and build custom software, AI Digital Employees and business infrastructure for founders and operators who run live businesses with revenue at stake.\n\nA Digital Employee is software that runs 24/7 on your own hardware and holds a role you'd otherwise hire for: sales, support, operations, reporting or research. It works in your voice, it's built around your workflow instead of a template, and it can be live in 7 days.\n\nFor larger builds we use RAPID, our delivery method. We map where your revenue comes from, pick the three builds that move the number, and you walk out with a fixed price, a scope document and a delivery date. Custom systems ship in 10 weeks. If we miss the deadline, you get 20% off.",
+      "ru": "FicAition is a UAE based operator studio, building for clients worldwide since 2023. We design and build custom software, AI Digital Employees and business infrastructure for founders and operators who run live businesses with revenue at stake.\n\nA Digital Employee is software that runs 24/7 on your own hardware and holds a role you'd otherwise hire for: sales, support, operations, reporting or research. It works in your voice, it's built around your workflow instead of a template, and it can be live in 7 days.\n\nFor larger builds we use RAPID, our delivery method. We map where your revenue comes from, pick the three builds that move the number, and you walk out with a fixed price, a scope document and a delivery date. Custom systems ship in 10 weeks. If we miss the deadline, you get 20% off."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-28",
+    "status": "verified"
+  },
+  {
     "id": "first-page-sage",
     "name": "First Page Sage",
     "website": "https://firstpagesage.com",
