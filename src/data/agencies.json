@@ -5696,6 +5696,50 @@
     "status": "verified"
   },
   {
+    "id": "santafootage",
+    "name": "SantaFootage",
+    "website": "https://santafootage.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Stable Video",
+      "FFmpeg",
+      "Next.js",
+      "OpenAI"
+    ],
+    "description": {
+      "en": "AI holiday video generation platform creating custom Santa Claus video messages, festive scenes, and seasonal commercial footage.",
+      "ru": "AI holiday video generation platform creating custom Santa Claus video messages, festive scenes, and seasonal commercial footage."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-28",
+    "status": "verified"
+  },
+  {
     "id": "santiago-ponce-consultor-de-ia-y-cto-externo",
     "name": "Santiago Ponce (Consultor de IA y CTO externo)",
     "website": "https://santiagoponce.com",
