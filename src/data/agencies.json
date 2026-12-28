@@ -6679,6 +6679,50 @@
     "countryCode": "US"
   },
   {
+    "id": "vekoda",
+    "name": "VEKODA",
+    "website": "https://vekoda.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "1С",
+      "CRM",
+      "ERP",
+      "телефония"
+    ],
+    "description": {
+      "en": "VEKODA разрабатывает и внедряет CRM для бизнеса, подключает ИИ-аналитику и автоматизирует процессы в 1С. Создаёт ассистентов для работы с отчётами, документами и заказами с учётом прав доступа.",
+      "ru": "VEKODA разрабатывает и внедряет CRM для бизнеса, подключает ИИ-аналитику и автоматизирует процессы в 1С. Создаёт ассистентов для работы с отчётами, документами и заказами с учётом прав доступа."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-28",
+    "status": "verified"
+  },
+  {
     "id": "vapi",
     "name": "Vapi",
     "website": "https://vapi.ai",
