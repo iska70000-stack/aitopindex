@@ -223,6 +223,50 @@
     "status": "verified"
   },
   {
+    "id": "autointellia",
+    "name": "AUTOINTELLIA",
+    "website": "https://autointellia.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Power Automate",
+      "OpenAI",
+      "Microsoft Copilot"
+    ],
+    "description": {
+      "en": "AUTOINTELLIA is an AI consultancy in Madrid, Spain. We build AI agents and automate repetitive tasks in order processing, invoicing and customer service with n8n, APIs and CRM integrations. Our team maps each process, tests a pilot with real examples and defines when a person should review the result. We also develop custom software, connect ERP systems and train teams to manage the workflows.",
+      "ru": "AUTOINTELLIA is an AI consultancy in Madrid, Spain. We build AI agents and automate repetitive tasks in order processing, invoicing and customer service with n8n, APIs and CRM integrations. Our team maps each process, tests a pilot with real examples and defines when a person should review the result. We also develop custom software, connect ERP systems and train teams to manage the workflows."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "abridge",
     "name": "Abridge",
     "website": "https://www.abridge.com",
