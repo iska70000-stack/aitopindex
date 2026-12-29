@@ -2243,6 +2243,54 @@
     "countryCode": "US"
   },
   {
+    "id": "green-seo-agency",
+    "name": "Green SEO Agency",
+    "website": "https://greenseo.pk",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WordPress",
+      "WooCommerce",
+      "Shopify",
+      "Google Search Console",
+      "Google Business Profile",
+      "ChatGPT",
+      "Gemini",
+      "Perplexity"
+    ],
+    "description": {
+      "en": "Green SEO Agency is based in Model Town, Lahore, Pakistan, and has worked since 2019. We do GEO and AEO for small and medium businesses: an AI visibility audit with 20 to 40 real customer questions, consistent business facts across the web, answer-first pages, structured data and monthly re-testing in ChatGPT, Gemini, Perplexity and Google AI answers. We also do local and technical SEO, build WordPress, Shopify and WooCommerce websites, and set up AI agents, workflow automation and WhatsApp chatbots. Clients are in Pakistan, the USA, the UK, Canada, Ireland and Italy.",
+      "ru": "Green SEO Agency is based in Model Town, Lahore, Pakistan, and has worked since 2019. We do GEO and AEO for small and medium businesses: an AI visibility audit with 20 to 40 real customer questions, consistent business facts across the web, answer-first pages, structured data and monthly re-testing in ChatGPT, Gemini, Perplexity and Google AI answers. We also do local and technical SEO, build WordPress, Shopify and WooCommerce websites, and set up AI agents, workflow automation and WhatsApp chatbots. Clients are in Pakistan, the USA, the UK, Canada, Ireland and Italy."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "hk-build-gmbh",
     "name": "HK-BUILD GmbH",
     "website": "https://hk-build.de",
