@@ -1598,6 +1598,52 @@
     "countryCode": "RU"
   },
   {
+    "id": "eliseiaverin",
+    "name": "ELISEIAVERIN",
+    "website": "https://eliseiaverin.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Telegram API",
+      "Авито API",
+      "amoCRM",
+      "YandexGPT",
+      "Next.js",
+      "PostgreSQL"
+    ],
+    "description": {
+      "en": "ELISEIAVERIN разрабатывает ИИ-ассистентов для обработки заявок малого и среднего бизнеса. Подключает сайт и мессенджеры к CRM, настраивает ответы на типовые вопросы и передачу сложных обращений сотруднику. Для сети автосервисов студия разработала бота, который уточняет детали обращения и передаёт заявку в amoCRM.",
+      "ru": "ELISEIAVERIN разрабатывает ИИ-ассистентов для обработки заявок малого и среднего бизнеса. Подключает сайт и мессенджеры к CRM, настраивает ответы на типовые вопросы и передачу сложных обращений сотруднику. Для сети автосервисов студия разработала бота, который уточняет детали обращения и передаёт заявку в amoCRM."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "elevenlabs",
     "name": "ElevenLabs",
     "website": "https://elevenlabs.io",
