@@ -8261,6 +8261,50 @@
     "countryCode": "RU"
   },
   {
+    "id": "orkestray",
+    "name": "Оркестрай",
+    "website": "https://orkestrai.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ИИ-агенты",
+      "CRM",
+      "Яндекс Директ",
+      "Telegram"
+    ],
+    "description": {
+      "en": "Одна система связывает заявки, рекламу, склад и документы компании. Утром — готовый отчёт и решения, которые ждут вашего «да». Пилот от 150 000 ₽, от 2 недель.",
+      "ru": "Одна система связывает заявки, рекламу, склад и документы компании. Утром — готовый отчёт и решения, которые ждут вашего «да». Пилот от 150 000 ₽, от 2 недель."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "otklik",
     "name": "Отклик",
     "website": "https://otklick.pro",
