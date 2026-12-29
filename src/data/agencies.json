@@ -1800,6 +1800,54 @@
     "status": "verified"
   },
   {
+    "id": "eloven",
+    "name": "Eloven",
+    "website": "https://eloven.ai",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "Make",
+      "Zapier",
+      "OpenAI",
+      "Claude",
+      "Gemini",
+      "APIs",
+      "CRM"
+    ],
+    "description": {
+      "en": "Eloven is an AI automation and custom software agency founded in 2023. We design and deploy AI agents, workflow automation, API and CRM/ERP integrations, and purpose-built business applications that help small and mid-sized companies reduce manual work. Our approach focuses on existing tools, practical business processes and measurable operational improvements, with transparent one-time project pricing. Public work includes sales automation, travel operations platforms and automated multi-API reporting.",
+      "ru": "Eloven is an AI automation and custom software agency founded in 2023. We design and deploy AI agents, workflow automation, API and CRM/ERP integrations, and purpose-built business applications that help small and mid-sized companies reduce manual work. Our approach focuses on existing tools, practical business processes and measurable operational improvements, with transparent one-time project pricing. Public work includes sales automation, travel operations platforms and automated multi-API reporting."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "emble-labs",
     "name": "Emble Labs",
     "website": "https://emblelabs.com",
