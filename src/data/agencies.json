@@ -3402,6 +3402,49 @@
     "countryCode": "US"
   },
   {
+    "id": "logicpoint-ai",
+    "name": "LogicPoint AI",
+    "website": "https://logicpointsai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "GoHighLevel",
+      "HubSpot",
+      "Zoho"
+    ],
+    "description": {
+      "en": "LogicPoint AI is an AI and automation consultancy founded in 2024 by Tanveer Hussain, based in Albuquerque, New Mexico, serving businesses in the USA, Canada, Australia and the UK. Services include AI Readiness Assessment, CRM automation (GoHighLevel, HubSpot, Zoho), AI agents and chatbots, sales and marketing automation, workflow automation, system and data integration, and secure AI implementation. Team of 1–10, $25/hr, $700 minimum project.",
+      "ru": "LogicPoint AI is an AI and automation consultancy founded in 2024 by Tanveer Hussain, based in Albuquerque, New Mexico, serving businesses in the USA, Canada, Australia and the UK. Services include AI Readiness Assessment, CRM automation (GoHighLevel, HubSpot, Zoho), AI agents and chatbots, sales and marketing automation, workflow automation, system and data integration, and secure AI implementation. Team of 1–10, $25/hr, $700 minimum project."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-29",
+    "status": "verified"
+  },
+  {
     "id": "luminance",
     "name": "Luminance",
     "website": "https://www.luminance.com",
