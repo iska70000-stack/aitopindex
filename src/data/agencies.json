@@ -7072,6 +7072,50 @@
     "countryCode": "US"
   },
   {
+    "id": "textsong-ai",
+    "name": "TextSong AI",
+    "website": "https://textsong.pro",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Text-to-Song AI",
+      "Vocal Synthesis",
+      "AI Lyrics Generation",
+      "Music Production"
+    ],
+    "description": {
+      "en": "TextSong AI is a free text-to-song AI music generator creating complete songs with vocals and lyrics online.",
+      "ru": "TextSong AI is a free text-to-song AI music generator creating complete songs with vocals and lyrics online."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "the-agency",
     "name": "The Agency",
     "website": "https://theagency.io",
