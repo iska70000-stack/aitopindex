@@ -7675,6 +7675,50 @@
     "status": "verified"
   },
   {
+    "id": "wonderscribe",
+    "name": "WonderScribe",
+    "website": "https://wonderscribe.pro",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Автоматическое распознавание речи (ASR)",
+      "диаризация",
+      "SRT",
+      "WebVTT"
+    ],
+    "description": {
+      "en": "WonderScribe (Вондерскрайб) — онлайн-сервис для расшифровки аудио и видео. Он разделяет реплики по спикерам, добавляет таймкоды, готовит субтитры и краткие итоги встреч. Для онлайн-встреч есть бот, который подключается к звонку и записывает его.",
+      "ru": "WonderScribe (Вондерскрайб) — онлайн-сервис для расшифровки аудио и видео. Он разделяет реплики по спикерам, добавляет таймкоды, готовит субтитры и краткие итоги встреч. Для онлайн-встреч есть бот, который подключается к звонку и записывает его."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "workato",
     "name": "Workato",
     "website": "https://www.workato.com",
