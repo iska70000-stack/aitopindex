@@ -4399,6 +4399,49 @@
     "status": "verified"
   },
   {
+    "id": "monk",
+    "name": "Monk",
+    "website": "https://bemonk.ai",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Google Search Console",
+      "Google Analytics",
+      "WordPress"
+    ],
+    "description": {
+      "en": "Monk helps small businesses show up in Google Search and AI answers. Its SEO and GEO agent researches what customers search for, drafts pages and checks whether ChatGPT and Google mention the business. A person on the Monk team reviews each draft before the customer approves it. The examples on the product page use fictional businesses.",
+      "ru": "Monk helps small businesses show up in Google Search and AI answers. Its SEO and GEO agent researches what customers search for, drafts pages and checks whether ChatGPT and Google mention the business. A person on the Monk team reviews each draft before the customer approves it. The examples on the product page use fictional businesses."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "nora-digital",
     "name": "NORA Digital",
     "website": "https://noradigital.com",
