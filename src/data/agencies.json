@@ -4442,6 +4442,54 @@
     "status": "verified"
   },
   {
+    "id": "nerdsey",
+    "name": "NERDSEY",
+    "website": "https://nerdsey.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Google Ads",
+      "Meta Ads",
+      "LinkedIn Ads",
+      "TikTok Ads",
+      "GA4",
+      "Google Search Console",
+      "HubSpot",
+      "Klaviyo"
+    ],
+    "description": {
+      "en": "NERDSEY is the marketing side of growth: a boutique marketing consultancy in the UAE, founded in 2020, built to make businesses number 1 in their market.\n\nWe cover the whole path from being found to being chosen: search engine optimization, answer engine optimization and generative engine optimization, so you show up in search and inside AI answers, plus paid advertising, social media marketing, content and brand strategy, landing pages and conversion rate optimization, email marketing and lead generation.\n\nWork comes in four tiers, from AED 2,500 to AED 40,000 a month: Visibility Starter, Traffic Accelerator, Authority Builder and Market Dominator.\n\nThe team is senior only, with no juniors and no agency behind the agency. We take a maximum of three clients at a time and judge the work by revenue, not reports. Engagements run month to month.",
+      "ru": "NERDSEY is the marketing side of growth: a boutique marketing consultancy in the UAE, founded in 2020, built to make businesses number 1 in their market.\n\nWe cover the whole path from being found to being chosen: search engine optimization, answer engine optimization and generative engine optimization, so you show up in search and inside AI answers, plus paid advertising, social media marketing, content and brand strategy, landing pages and conversion rate optimization, email marketing and lead generation.\n\nWork comes in four tiers, from AED 2,500 to AED 40,000 a month: Visibility Starter, Traffic Accelerator, Authority Builder and Market Dominator.\n\nThe team is senior only, with no juniors and no agency behind the agency. We take a maximum of three clients at a time and judge the work by revenue, not reports. Engagements run month to month."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "nora-digital",
     "name": "NORA Digital",
     "website": "https://noradigital.com",
