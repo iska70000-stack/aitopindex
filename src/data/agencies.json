@@ -4683,6 +4683,50 @@
     "countryCode": "US"
   },
   {
+    "id": "nano-banana-3",
+    "name": "Nano Banana 3",
+    "website": "https://usenanobanana3.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "8K AI Image Generation",
+      "Layer Editing",
+      "Image Segmentation",
+      "In-Browser Design"
+    ],
+    "description": {
+      "en": "Nano Banana 3 is a free online 8K AI image generator and layer editor for creators and designers.",
+      "ru": "Nano Banana 3 is a free online 8K AI image generator and layer editor for creators and designers."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "napoleon-it",
     "name": "Napoleon IT",
     "website": "https://napoleonit.ru",
