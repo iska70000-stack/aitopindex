@@ -6460,6 +6460,51 @@
     "countryCode": "CA"
   },
   {
+    "id": "stanum-llc",
+    "name": "Stanum LLC",
+    "website": "https://stanum.us",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenRouter",
+      "Telegram Bot API",
+      "Node.js",
+      "TypeScript",
+      "Flutter"
+    ],
+    "description": {
+      "en": "Stanum is a product studio building AI features for web and mobile applications and Telegram bots. Our products include Teleo, a teleprompter that follows a speaker’s voice, and Astrolina, a Telegram bot for personalized natal charts. We also help founders test product ideas with focused prototypes.",
+      "ru": "Stanum is a product studio building AI features for web and mobile applications and Telegram bots. Our products include Teleo, a teleprompter that follows a speaker’s voice, and Astrolina, a Telegram bot for personalized natal charts. We also help founders test product ideas with focused prototypes."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "stillmore",
     "name": "Stillmore",
     "website": "https://stillmore.studio",
