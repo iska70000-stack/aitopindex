@@ -2339,6 +2339,49 @@
     "status": "verified"
   },
   {
+    "id": "growth-partners",
+    "name": "Growth Partners",
+    "website": "https://growthpartners.app",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WhatsApp",
+      "OS Growth",
+      "MGP Growth OS"
+    ],
+    "description": {
+      "en": "Growth Partners (MGP) sets up AI chatbots for WhatsApp and connects them to sales teams. OS Growth answers approved questions, qualifies incoming quote requests by product, quantity and timeframe, and routes them to a salesperson for CRM follow-up.",
+      "ru": "Growth Partners (MGP) sets up AI chatbots for WhatsApp and connects them to sales teams. OS Growth answers approved questions, qualifies incoming quote requests by product, quantity and timeframe, and routes them to a salesperson for CRM follow-up."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "hk-build-gmbh",
     "name": "HK-BUILD GmbH",
     "website": "https://hk-build.de",
