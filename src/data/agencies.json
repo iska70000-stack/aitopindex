@@ -6776,6 +6776,49 @@
     "status": "verified"
   },
   {
+    "id": "swift-image-ai",
+    "name": "Swift Image AI",
+    "website": "https://swiftimageai.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "AI Image Generation",
+      "Multi-Image Editing",
+      "In-Browser Rendering"
+    ],
+    "description": {
+      "en": "Swift Image AI is a fast online AI image generator and multi-image editor for crisp visuals directly in your browser.",
+      "ru": "Swift Image AI is a fast online AI image generator and multi-image editor for crisp visuals directly in your browser."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-30",
+    "status": "verified"
+  },
+  {
     "id": "sympane-pty-ltd",
     "name": "Sympane Pty Ltd",
     "website": "https://sympane.com",
