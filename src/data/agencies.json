@@ -1841,54 +1841,6 @@
     "countryCode": "US"
   },
   {
-    "id": "elnova-ai",
-    "name": "Elnova AI",
-    "website": "https://elnovaai.com",
-    "type": "agency",
-    "entityType": "integrator",
-    "region": "global",
-    "categories": [
-      "voice"
-    ],
-    "markets": [
-      "global",
-      "en"
-    ],
-    "hq": {
-      "en": "",
-      "ru": ""
-    },
-    "minProjectBudget": {
-      "en": "Upon request",
-      "ru": "По запросу"
-    },
-    "avgRoiTime": {
-      "en": "TBD",
-      "ru": "Уточняется"
-    },
-    "deployedAgents": {
-      "en": [],
-      "ru": []
-    },
-    "techStack": [
-      "Pipecat",
-      "Sarvam AI (STT and TTS)",
-      "Groq",
-      "Cerebras",
-      "ElevenLabs",
-      "Vobiz telephony",
-      "Google Workspace",
-      "Python"
-    ],
-    "description": {
-      "en": "AI transformation and implementation for business operations. We audit how a company actually runs, then build the system that fixes the expensive part: workflow automation, AI agents, document intelligence, systems integration and custom voice AI agents in English, Hindi and Telugu. Based in Kolkata, India. No client case studies are published yet; the public voice-agent demo linked in field 6 is the work sample.",
-      "ru": "AI transformation and implementation for business operations. We audit how a company actually runs, then build the system that fixes the expensive part: workflow automation, AI agents, document intelligence, systems integration and custom voice AI agents in English, Hindi and Telugu. Based in Kolkata, India. No client case studies are published yet; the public voice-agent demo linked in field 6 is the work sample."
-    },
-    "score": 0,
-    "verifiedDate": "2026-12-28",
-    "status": "verified"
-  },
-  {
     "id": "eloven",
     "name": "Eloven",
     "website": "https://eloven.ai",
