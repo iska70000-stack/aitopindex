@@ -1000,6 +1000,54 @@
     "countryCode": "US"
   },
   {
+    "id": "brightwork-digital",
+    "name": "Brightwork Digital",
+    "website": "https://brightworkdigital.co",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Anthropic Claude",
+      "OpenAI",
+      "n8n",
+      "Node.js",
+      "TypeScript",
+      "Astro",
+      "PostgreSQL",
+      "Vercel"
+    ],
+    "description": {
+      "en": "Brightwork Digital is a small studio based in East Nashville, Tennessee, founded in 2023. We build websites, web and app design, bespoke software, AI automation and managed digital work for small and mid-sized businesses. On the automation side we wire AI into the tools a team already runs: emailed orders read and entered into an ERP, quote and job paperwork drafted for a general contractor's office, and AI assistants that hand off to a named person. Every agent we ship has a human owner and a review step before anything reaches a customer.",
+      "ru": "Brightwork Digital is a small studio based in East Nashville, Tennessee, founded in 2023. We build websites, web and app design, bespoke software, AI automation and managed digital work for small and mid-sized businesses. On the automation side we wire AI into the tools a team already runs: emailed orders read and entered into an ERP, quote and job paperwork drafted for a general contractor's office, and AI assistants that hand off to a named person. Every agent we ship has a human owner and a review step before anything reaches a customer."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-31",
+    "status": "verified"
+  },
+  {
     "id": "capslock-ai-agents",
     "name": "CapsLock AI Agents",
     "website": "https://capslock.pk",
