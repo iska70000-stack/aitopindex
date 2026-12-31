@@ -2082,6 +2082,52 @@
     "countryCode": "US"
   },
   {
+    "id": "fitch-technologies",
+    "name": "Fitch Technologies",
+    "website": "https://fitchtechnologies.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Claude",
+      "OpenAI API",
+      "MCP",
+      "WordPress",
+      "Shopify",
+      "Odoo"
+    ],
+    "description": {
+      "en": "Fitch Technologies is a Dubai digital agency for web design, custom software, AI automation, SEO and AEO, serving the UAE and the wider GCC. We built Fitch AEO, a tool that scores web pages for AI search readiness and drafts the fixes.",
+      "ru": "Fitch Technologies is a Dubai digital agency for web design, custom software, AI automation, SEO and AEO, serving the UAE and the wider GCC. We built Fitch AEO, a tool that scores web pages for AI search readiness and drafts the fixes."
+    },
+    "score": 0,
+    "verifiedDate": "2026-12-31",
+    "status": "verified"
+  },
+  {
     "id": "flowtellis-ai",
     "name": "FlowTellis AI",
     "website": "https://flowtellis.pages.dev",
