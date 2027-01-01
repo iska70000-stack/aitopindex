@@ -3217,6 +3217,49 @@
     "countryCode": "RU"
   },
   {
+    "id": "intellora",
+    "name": "Intellora",
+    "website": "https://intellora.co",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "n8n",
+      "AI voice agents",
+      "calendar integrations"
+    ],
+    "description": {
+      "en": "Intellora builds AI receptionists and chatbots for US service businesses. The receptionist answers inbound calls, collects job details, schedules appointments and routes urgent calls to the team.",
+      "ru": "Intellora builds AI receptionists and chatbots for US service businesses. The receptionist answers inbound calls, collects job details, schedules appointments and routes urgent calls to the team."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "juegotech",
     "name": "JuegoTech",
     "website": "https://juegotech.com",
