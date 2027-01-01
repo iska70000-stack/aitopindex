@@ -8420,6 +8420,51 @@
     "countryCode": "US"
   },
   {
+    "id": "youfeng-cloud-team",
+    "name": "Youfeng Cloud Team (游蜂云团队)",
+    "website": "https://youfengxiezuo.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "workflow"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "PyWebView",
+      "JavaScript",
+      "custom LLM API workflows"
+    ],
+    "description": {
+      "en": "Founded in 2015, Youfeng Cloud Team is a five-person software and AI production studio in Foshan, China. We have completed 50+ custom enterprise AI agent projects and hundreds of custom AI tools; 1,000+ users have used our Youfeng Writing suite. We build custom agents, multistep human-reviewed automation, data validation workflows and Windows/web tools. Our in-house writing and manuscript review products demonstrate structured generation, side-by-side review, selective approval and backup. We also deliver semi-realistic CG motion comics, AI advertisements and motion graphics end to end. English deliverables and written collaboration. Our public example is an in-house commercial software product, not a named client case; client work is confidential.",
+      "ru": "Founded in 2015, Youfeng Cloud Team is a five-person software and AI production studio in Foshan, China. We have completed 50+ custom enterprise AI agent projects and hundreds of custom AI tools; 1,000+ users have used our Youfeng Writing suite. We build custom agents, multistep human-reviewed automation, data validation workflows and Windows/web tools. Our in-house writing and manuscript review products demonstrate structured generation, side-by-side review, selective approval and backup. We also deliver semi-realistic CG motion comics, AI advertisements and motion graphics end to end. English deliverables and written collaboration. Our public example is an in-house commercial software product, not a named client case; client work is confidential."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "zanric-co",
     "name": "Zanric.co",
     "website": "https://zanric.co",
