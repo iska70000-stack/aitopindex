@@ -5153,6 +5153,51 @@
     "status": "verified"
   },
   {
+    "id": "nirmal-gyanwali",
+    "name": "Nirmal Gyanwali",
+    "website": "https://nirmal.com.au",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WordPress",
+      "Shopify",
+      "SEO",
+      "AEO",
+      "GEO"
+    ],
+    "description": {
+      "en": "Nirmal Gyanwali helps Sydney businesses turn website visitors into enquiries and sales. He builds and improves WordPress, AI, Shopify and eCommerce websites with a focus on what happens after the click: clear offers, conversion-focused pages, speed, security and ongoing growth. SEO, AEO and GEO support that goal by helping the right people find the site. On the web since 2005.",
+      "ru": "Nirmal Gyanwali helps Sydney businesses turn website visitors into enquiries and sales. He builds and improves WordPress, AI, Shopify and eCommerce websites with a focus on what happens after the click: clear offers, conversion-focused pages, speed, security and ongoing growth. SEO, AEO and GEO support that goal by helping the right people find the site. On the web since 2005."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "notable",
     "name": "Notable",
     "website": "https://www.notablehealth.com",
