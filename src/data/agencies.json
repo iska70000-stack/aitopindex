@@ -3570,6 +3570,51 @@
     "countryCode": "UK"
   },
   {
+    "id": "laybrij",
+    "name": "LAYBRIJ",
+    "website": "https://laybrij.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "enterprise"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "OpenAI GPT",
+      "large language models (LLMs)",
+      "retrieval-augmented generation (RAG)",
+      "vector search",
+      "API integrations"
+    ],
+    "description": {
+      "en": "LAYBRIJ is a Dubai-based enterprise AI and software engineering company. We build AI agents, RAG-powered enterprise knowledge systems, private LLM solutions and intelligent workflows integrated with business applications. Our work includes the Humatix Salary Report System, where an AI assistant and shared analytics platform help consultants compare compensation data with market benchmarks, explore results and explain findings. We deliver AI consulting, systems design, custom enterprise software and automation for organisations in the UAE and beyond.",
+      "ru": "LAYBRIJ is a Dubai-based enterprise AI and software engineering company. We build AI agents, RAG-powered enterprise knowledge systems, private LLM solutions and intelligent workflows integrated with business applications. Our work includes the Humatix Salary Report System, where an AI assistant and shared analytics platform help consultants compare compensation data with market benchmarks, explore results and explain findings. We deliver AI consulting, systems design, custom enterprise software and automation for organisations in the UAE and beyond."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "leaduno",
     "name": "LeadUno",
     "website": "https://leaduno.tech",
