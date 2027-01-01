@@ -137,6 +137,50 @@
     "status": "verified"
   },
   {
+    "id": "ai-gurus",
+    "name": "AI Gurus",
+    "website": "https://aigurus.solutions",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ChatGPT",
+      "Google AI Mode",
+      "Google Search Console",
+      "Bing Webmaster Tools"
+    ],
+    "description": {
+      "en": "AI Gurus is a Sydney, NSW agency that helps Australian businesses see how their services appear in Google AI Mode and ChatGPT. We review the pages search engines can access, check whether answers describe the business accurately and help teams improve their service pages. Our free AI search visibility tracker records the question, the sources shown and what needs checking next. We also build websites and set up AI chatbots for enquiries.",
+      "ru": "AI Gurus is a Sydney, NSW agency that helps Australian businesses see how their services appear in Google AI Mode and ChatGPT. We review the pages search engines can access, check whether answers describe the business accurately and help teams improve their service pages. Our free AI search visibility tracker records the question, the sources shown and what needs checking next. We also build websites and set up AI chatbots for enquiries."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "ai-shell-studio",
     "name": "AI Shell Studio",
     "website": "https://aishell.studio",
