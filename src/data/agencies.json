@@ -1092,6 +1092,52 @@
     "status": "verified"
   },
   {
+    "id": "burokado",
+    "name": "Burokado",
+    "website": "https://burokado.dev",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "HubSpot",
+      "Pipedrive",
+      "Gmail",
+      "Outlook",
+      "Google Sheets",
+      "Slack"
+    ],
+    "description": {
+      "en": "Burokado develops AI sales agents and CRM workflows for small and midsize businesses. An agent can qualify an inquiry, check for an existing deal and draft a follow-up for approval. We test each workflow with sample requests and measure the time spent checking the output. The linked demo uses adjustable assumptions to illustrate a sales intake process.",
+      "ru": "Burokado develops AI sales agents and CRM workflows for small and midsize businesses. An agent can qualify an inquiry, check for an existing deal and draft a follow-up for approval. We test each workflow with sample requests and measure the time spent checking the output. The linked demo uses adjustable assumptions to illustrate a sales intake process."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-01",
+    "status": "verified"
+  },
+  {
     "id": "capslock-ai-agents",
     "name": "CapsLock AI Agents",
     "website": "https://capslock.pk",
