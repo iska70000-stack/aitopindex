@@ -2734,6 +2734,49 @@
     "status": "verified"
   },
   {
+    "id": "hr-interview",
+    "name": "HR Interview",
+    "website": "https://hrinterview.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "cis-mena",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "ru",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "HR Interview CRM",
+      "голосовой ИИ-рекрутер Алёна",
+      "hh.ru"
+    ],
+    "description": {
+      "en": "HR Interview помогает работодателям автоматизировать подбор персонала. Рекрутер настраивает сценарий обработки отклика с hh.ru. Голосовой ИИ-рекрутер Алёна проводит первое интервью и может разыграть с кандидатом рабочую ситуацию. Например, в роли покупателя она просит скидку. Руководитель видит отчёт, может прослушать ответ кандидата и решить, кого пригласить на встречу.",
+      "ru": "HR Interview помогает работодателям автоматизировать подбор персонала. Рекрутер настраивает сценарий обработки отклика с hh.ru. Голосовой ИИ-рекрутер Алёна проводит первое интервью и может разыграть с кандидатом рабочую ситуацию. Например, в роли покупателя она просит скидку. Руководитель видит отчёт, может прослушать ответ кандидата и решить, кого пригласить на встречу."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "hand-on-web",
     "name": "Hand On Web",
     "website": "https://handonweb.com",
@@ -5744,6 +5787,49 @@
     "status": "verified"
   },
   {
+    "id": "orell-globosoft-technologies-llc",
+    "name": "Orell Globosoft Technologies LLC",
+    "website": "https://globosoft.ae",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "cis-mena",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "ru",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Claude",
+      "OpenAI",
+      "Shopify Plus"
+    ],
+    "description": {
+      "en": "Globosoft develops AI agents for Dubai and UAE businesses. An agent can check stock against a customer enquiry, draft a quote for staff approval and update the CRM. The team also builds ecommerce storefronts. The linked Jawhara Jewellery case study illustrates Shopify Plus development and custom pricing, separate from our AI agent services.",
+      "ru": "Globosoft develops AI agents for Dubai and UAE businesses. An agent can check stock against a customer enquiry, draft a quote for staff approval and update the CRM. The team also builds ecommerce storefronts. The linked Jawhara Jewellery case study illustrates Shopify Plus development and custom pricing, separate from our AI agent services."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "petrick",
     "name": "Petrick Studio",
     "website": "https://petrick.co",
@@ -8315,6 +8401,50 @@
     "countryCode": "US"
   },
   {
+    "id": "web-mage",
+    "name": "Web Mage",
+    "website": "https://webmage.com.au",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "usa-eu",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "WordPress",
+      "WooCommerce",
+      "Shopify",
+      "Astro"
+    ],
+    "description": {
+      "en": "Web development Sydney: Web Mage is a web development agency in Sydney, founded in 2016. We build custom, WordPress, Shopify and AI-built websites, and provide AI automation and website maintenance for businesses in Sydney, Melbourne and Brisbane.",
+      "ru": "Web development Sydney: Web Mage is a web development agency in Sydney, founded in 2016. We build custom, WordPress, Shopify and AI-built websites, and provide AI automation and website maintenance for businesses in Sydney, Melbourne and Brisbane."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "webiomed",
     "name": "Webiomed",
     "website": "https://webiomed.ru",
@@ -9114,6 +9244,47 @@
     "verifiedDate": "2026-10-21",
     "status": "verified",
     "countryCode": "CA"
+  },
+  {
+    "id": "artdia",
+    "name": "АртДиа",
+    "website": "https://artdia.ru",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "cis-mena",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "ru",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "YandexGPT"
+    ],
+    "description": {
+      "en": "Для строительной площадки ВЛЕГРО команда АртДиа встроила ИИ-помощника Виру в чат по заказу. На вопросы отвечает языковая модель. Срок работ приложение может рассчитать отдельно.\n\nВ тесте 21 декабря 2026 года бригаде предстояло оштукатурить 1 200 м² при темпе 90 м² за смену. Оба ответа модели не прошли проверку. Приложение посчитало срок и показало в чате 14 смен. В примере по ссылке можно изменить темп бригады и пересчитать срок.",
+      "ru": "Для строительной площадки ВЛЕГРО команда АртДиа встроила ИИ-помощника Виру в чат по заказу. На вопросы отвечает языковая модель. Срок работ приложение может рассчитать отдельно.\n\nВ тесте 21 декабря 2026 года бригаде предстояло оштукатурить 1 200 м² при темпе 90 м² за смену. Оба ответа модели не прошли проверку. Приложение посчитало срок и показало в чате 14 смен. В примере по ссылке можно изменить темп бригады и пересчитать срок."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
   },
   {
     "id": "ashmanov",
