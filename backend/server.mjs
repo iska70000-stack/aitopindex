@@ -239,7 +239,12 @@ function renderAdminHtml() {
 }
 
 export const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+  let url;
+  try {
+    url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+  } catch {
+    return sendJson(res, 400, { error: 'Malformed request URL' });
+  }
   const pathname = url.pathname;
   const method = req.method || 'GET';
 
@@ -929,7 +934,7 @@ export const server = http.createServer(async (req, res) => {
           entityId: 'agencies.json',
           details: { exportedCount: exported.length },
         });
-        const willDeploy = Boolean(process.env.VERCEL_TOKEN);
+        const willDeploy = process.env.ATI_ENABLE_AUTO_SYNC !== 'false';
         if (willDeploy) {
           setImmediate(() => {
             try {
@@ -1006,7 +1011,7 @@ export const server = http.createServer(async (req, res) => {
                 force: true,
                 actor,
                 verifyBuild: true,
-                deploy: Boolean(process.env.VERCEL_TOKEN),
+                deploy: true,
               });
             } catch (syncErr) {
               console.error('[Telegram Auto-Sync Error]', syncErr.message);

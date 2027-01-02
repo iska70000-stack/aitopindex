@@ -9,6 +9,12 @@ const PROJECT_ROOT = path.resolve(__dirname, '../..');
 const AGENCIES_PATH = path.join(PROJECT_ROOT, 'src/data/agencies.json');
 const BACKUP_PATH = path.join(PROJECT_ROOT, 'src/data/agencies.json.bak');
 
+function redactSecrets(msg) {
+  return String(msg || '')
+    .replace(/(--token\s+["']?)[^\s"']+/gi, '$1***REDACTED***')
+    .replace(/\bvcp_[A-Za-z0-9_-]{10,}\b/g, '***REDACTED***');
+}
+
 export function getCurrentVercelProdUrl(vercelToken) {
   try {
     const out = execSync(`npx vercel ls --prod --token "${vercelToken}"`, {
@@ -96,15 +102,9 @@ export function syncCatalogSafely({
     }
   }
 
-  // 4. Optional production Git push & Vercel deployment with automatic Vercel rollback on failure
+  // 4. Optional production Git push (triggers Vercel Git auto-deploy on main)
   if (deploy) {
-    const vercelToken = process.env.VERCEL_TOKEN;
-    if (!vercelToken) {
-      throw new Error('VERCEL_TOKEN environment variable is required for --deploy');
-    }
-
-    const previousProdUrl = getCurrentVercelProdUrl(vercelToken);
-    let vercelDeployAttempted = false;
+    const deployHookUrl = process.env.VERCEL_DEPLOY_HOOK_URL || '';
 
     try {
       execSync('git add src/data/agencies.json', { cwd: PROJECT_ROOT, stdio: 'pipe' });
@@ -114,8 +114,10 @@ export function syncCatalogSafely({
         execSync('git push origin main', { cwd: PROJECT_ROOT, stdio: 'pipe' });
       }
 
-      vercelDeployAttempted = true;
-      execSync(`npx vercel --prod --token "${vercelToken}" --yes`, { cwd: PROJECT_ROOT, stdio: 'pipe' });
+      // Optional explicit Deploy Hook trigger (never expires) if configured
+      if (deployHookUrl) {
+        execSync(`curl -fsS -X POST "${deployHookUrl}"`, { cwd: PROJECT_ROOT, stdio: 'pipe' });
+      }
 
       // Post-deploy smoke verification
       const smokeOut = execSync('curl -s -o /dev/null -w "%{http_code}" https://www.aitopindex.com/', { encoding: 'utf8' }).trim();
@@ -127,14 +129,7 @@ export function syncCatalogSafely({
         fs.copyFileSync(BACKUP_PATH, AGENCIES_PATH);
         fs.unlinkSync(BACKUP_PATH);
       }
-      if (vercelDeployAttempted && previousProdUrl) {
-        try {
-          rollbackVercelProduction(previousProdUrl, vercelToken);
-        } catch (rbErr) {
-          throw new Error(`Deploy failed (${deployErr.message}) AND Vercel rollback failed (${rbErr.message})`);
-        }
-      }
-      throw new Error(`Deployment failed; rolled back agencies.json${vercelDeployAttempted ? ` and Vercel production to ${previousProdUrl || 'previous'}` : ''}. Details: ${deployErr.message}`);
+      throw new Error(`Deployment failed; rolled back agencies.json. Details: ${redactSecrets(deployErr.message)}`);
     }
   }
 
