@@ -264,6 +264,52 @@
     "status": "verified"
   },
   {
+    "id": "ai-visibility-by-business-intelligence-dna",
+    "name": "AI Visibility by Business Intelligence DNA",
+    "website": "https://businessinteldna.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "geo"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "ChatGPT",
+      "Claude",
+      "Perplexity",
+      "Google Search Console",
+      "Bing Webmaster Tools",
+      "JSON-LD"
+    ],
+    "description": {
+      "en": "AI Visibility (SEO and GEO) for US law firms, roofing and HVAC companies, from Los Angeles. We work to get ChatGPT, Claude, Perplexity and Google to name your business when buyers ask who to call. We write down your buyers' questions, record the answers on day 0, do the work, then ask the same questions on day 45 and day 90. The first 45 days are free, card required. The $1,500 quarter is charged only if, on day 45, ChatGPT, Claude or Perplexity names you in at least 2 repeats of a question where it never named you on day 0.",
+      "ru": "AI Visibility (SEO and GEO) for US law firms, roofing and HVAC companies, from Los Angeles. We work to get ChatGPT, Claude, Perplexity and Google to name your business when buyers ask who to call. We write down your buyers' questions, record the answers on day 0, do the work, then ask the same questions on day 45 and day 90. The first 45 days are free, card required. The $1,500 quarter is charged only if, on day 45, ChatGPT, Claude or Perplexity names you in at least 2 repeats of a question where it never named you on day 0."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "ai-wall-art-generator",
     "name": "AI Wall Art Generator",
     "website": "https://wallartgenerator.app",
