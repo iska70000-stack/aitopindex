@@ -8082,6 +8082,51 @@
     "status": "verified"
   },
   {
+    "id": "voicetestlab",
+    "name": "VoiceTestLab",
+    "website": "https://voicetestlab.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "voice"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Web Audio API",
+      "Cloudflare Workers AI",
+      "Google Gemini",
+      "TypeScript",
+      "Next.js"
+    ],
+    "description": {
+      "en": "VoiceTestLab is a browser-based voice lab offering a free online vocal range test, voice type, voice Hz, pitch, singing, perfect pitch, and tone deaf tests with no sign-up and local audio analysis. It also provides credit-based AI voice feedback (Rate My Voice, Rate My Singing) and an AI voice generator with 15 preset character voices, plus browser voice changers.",
+      "ru": "VoiceTestLab is a browser-based voice lab offering a free online vocal range test, voice type, voice Hz, pitch, singing, perfect pitch, and tone deaf tests with no sign-up and local audio analysis. It also provides credit-based AI voice feedback (Rate My Voice, Rate My Singing) and an AI voice generator with 15 preset character voices, plus browser voice changers."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "wan-3-0-ai-video-generator",
     "name": "Wan 3.0 AI Video Generator",
     "website": "https://wanvideogen.com",
