@@ -4454,6 +4454,50 @@
     "countryCode": "US"
   },
   {
+    "id": "markpholio",
+    "name": "Markpholio",
+    "website": "https://markpholio.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "sales"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "Markpholio Marketing Hub",
+      "CRM and lead-tracking workflows",
+      "reporting tools",
+      "and email and WhatsApp automation."
+    ],
+    "description": {
+      "en": "Markpholio is a Gurugram-based AI automation and digital marketing agency founded by Vinay Singh Tomar, Founder & CEO. We build lead-management workflows, CRM automations, marketing integrations and custom websites for small businesses and agencies.",
+      "ru": "Markpholio is a Gurugram-based AI automation and digital marketing agency founded by Vinay Singh Tomar, Founder & CEO. We build lead-management workflows, CRM automations, marketing integrations and custom websites for small businesses and agencies."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "master-of-code",
     "name": "Master of Code Global",
     "website": "https://masterofcode.com",
