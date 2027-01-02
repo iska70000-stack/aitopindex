@@ -264,6 +264,50 @@
     "status": "verified"
   },
   {
+    "id": "ai-wall-art-generator",
+    "name": "AI Wall Art Generator",
+    "website": "https://wallartgenerator.app",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "ecommerce"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "AI Image Generation",
+      "Next.js",
+      "Tailwind CSS",
+      "Room Frame Preview"
+    ],
+    "description": {
+      "en": "Create original printable wall art with our AI wall art generator. Preview frames in your room free, check 300 DPI print clarity, and download in 2K or 4K.",
+      "ru": "Create original printable wall art with our AI wall art generator. Preview frames in your room free, check 300 DPI print clarity, and download in 2K or 4K."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "ai-kabinet",
     "name": "AI-Кабинет",
     "website": "https://ai-kabinet.ru",
