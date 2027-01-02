@@ -181,6 +181,47 @@
     "status": "verified"
   },
   {
+    "id": "ai-reality-studio",
+    "name": "AI Reality Studio",
+    "website": "https://airealitystudio.com",
+    "type": "agency",
+    "entityType": "integrator",
+    "region": "global",
+    "categories": [
+      "video"
+    ],
+    "markets": [
+      "global",
+      "en"
+    ],
+    "hq": {
+      "en": "",
+      "ru": ""
+    },
+    "minProjectBudget": {
+      "en": "Upon request",
+      "ru": "По запросу"
+    },
+    "avgRoiTime": {
+      "en": "TBD",
+      "ru": "Уточняется"
+    },
+    "deployedAgents": {
+      "en": [],
+      "ru": []
+    },
+    "techStack": [
+      "In house character design and video production workflow"
+    ],
+    "description": {
+      "en": "AI Reality Studio is an AI content studio for brands, founded in 2024, a US studio of Popnest Media Inc. We design AI characters, then produce the finished content they star in: UGC style video, commercials and social content. Brands brief, review and approve. Nothing is published without the brand's sign off.",
+      "ru": "AI Reality Studio is an AI content studio for brands, founded in 2024, a US studio of Popnest Media Inc. We design AI characters, then produce the finished content they star in: UGC style video, commercials and social content. Brands brief, review and approve. Nothing is published without the brand's sign off."
+    },
+    "score": 0,
+    "verifiedDate": "2027-01-02",
+    "status": "verified"
+  },
+  {
     "id": "ai-shell-studio",
     "name": "AI Shell Studio",
     "website": "https://aishell.studio",
